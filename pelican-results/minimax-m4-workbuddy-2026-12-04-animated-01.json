@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "minimax-m4-workbuddy-2026-12-04-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "MiniMax",
+    "name": "MiniMax-M4",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "WorkBuddy",
+    "version": "5.11.3",
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "bash",
+      "python3",
+      "filesystem",
+      "headless Chrome"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-04T21:58:09+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 3,
+    "totalAttempts": 3,
+    "selection": "best-of-n",
+    "parameters": {},
+    "postProcessing": "none",
+    "notes": "模型身份：运行环境的系统提示声明本会话由 MiniMax-M4 驱动，本轮用户亦明确确认；没有 API 返回的模型 ID，故 model.id 为 null，provider 填 MiniMax，两者均未与服务端标识独立核实。运行环境：WorkBuddy 5.11.3（版本取自 /Applications/WorkBuddy.app/Contents/Info.plist 的 CFBundleShortVersionString），agent 模式。本会话第一条用户消息即固定提示词，没有既有对话历史，因此 context 记为 fresh；但 harness 在系统提示中注入了跨会话的长期用户画像与记忆，特此说明。生成方式：未使用外部绘图工具，也未参考其他提交的图形。SVG 由本轮编写的 Python 脚本直接输出文本，脚本计算两段逆运动学（髋固定，中轴半径 34，大腿 92、小腿 90，膝盖朝前），每圈 24 个相位采样写入 CSS @keyframes；踏板组以曲柄速率反向旋转保持水平。车轮 1.2s、曲柄 1.6s，地面标线每 0.48s 左移 196px（约 408px/s），与轮周长 2π·78/1.2s 匹配。次数与选择：本轮共生成 3 次，提交第 3 次（best-of-n）。第 1 次渲染检查后重画了翅膀（由等宽描边改为带羽尖的填充形状）；第 2 次用 headless Chrome 定格截图发现腿部 CSS 类名与 SVG 中的类名不一致（样式表写 .thigh-n，图形写 n-thigh），6 条腿部动画未生效，修正生成器后得到第 3 次。三次都是生成器整体重新输出，没有对已保存的 SVG 做手工编辑，所以 postProcessing 为 none、source 为 null。渲染验证：headless Chrome（--headless=new）在 t=0/400/800/1200ms 定格截图，确认两只脚始终落在各自踏板上；--force-prefers-reduced-motion 下 document.getAnimations() 返回 0 且姿态完整。暂停图：由原图字节移除全部 animation 声明、@keyframes 与 reduced-motion 媒体查询生成，保留第 0 帧姿态；原图字节未改。已知限制（如实记录，未修正）：链条是虚线描边动画而非链节；双腿共用同一屏幕平面，远侧腿仅颜色更深并置于车架之后；髋部固定，身体起伏是装饰性的，与腿部逆运动学无关；车座大部分被身体遮挡；云层在循环接缝处不连续；关键帧为线性插值，采样点之间两脚有亚像素级漂移；SVG 以 <img> 嵌入时 Chromium 不向图片文档暴露 prefers-reduced-motion，该场景依赖页面用 matchMedia 切换暂停图（pelican.js 已实现）。"
+  },
+  "artifact": {
+    "path": "pelican-assets/minimax-m4-workbuddy-2026-12-04-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 520,
+    "sha256": "79c823f55225a8684d5bce269b39a2a0ec6b745b44a255bb78880be071939c08"
+  },
+  "source": null,
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/minimax-m4-workbuddy-2026-12-04-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 520,
+    "sha256": "93efdfad1ff9935b77f1965f5685a71d68f83ba644e4bdad26d66da1425abd22"
+  }
+}
