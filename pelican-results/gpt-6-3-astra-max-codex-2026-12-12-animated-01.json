@@ -1,0 +1,64 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "gpt-6-3-astra-max-codex-2026-12-12-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "OpenAI",
+    "name": "GPT-6.3 Astra max",
+    "id": null,
+    "identitySource": "user-reported"
+  },
+  "harness": {
+    "name": "Codex",
+    "version": "26.1209.21633",
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "functions.exec",
+      "exec_command",
+      "Python 3",
+      "Node.js",
+      "Sharp (librsvg)",
+      "view_image",
+      "xmllint",
+      "PostCSS",
+      "Lightning CSS"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-12T11:10:46+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 2,
+    "totalAttempts": 4,
+    "selection": "best-of-n",
+    "parameters": {},
+    "postProcessing": "edited",
+    "notes": "用户在作品交付后提供了 GPT-6.3 Astra max 这一名称，具体型号和档位未经独立核实。版本号取自 Codex 桌面客户端。固定提示词是新对话的首条用户消息，绘制时未参考其他参测作品。手写矢量图形，使用 Python 按两段式逆运动学计算每圈 48 组髋、膝角度，以 CSS 驱动。绘制过程中调整了羽毛、围巾、眼部和膝踝衔接。按起始曲柄角度区分四个完整动画候选（50°、119°、25°、113°），选用第二个，两次重复导出同一 119° 版本及静态分帧检查不另计。选定后增加自适应尺寸、画布裁切和标识符前缀，并归并 defs。source 由原生成器按所选角度复现，重新执行上述整理后与首次交付的 artifact 逐字节一致。暂停图取自交付版，去除动画样式并更新无障碍描述。使用离线渲染和关键帧采样检查，交付前未能在浏览器中实测播放。"
+  },
+  "artifact": {
+    "path": "pelican-assets/gpt-6-3-astra-max-codex-2026-12-12-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 1200,
+    "height": 900,
+    "sha256": "b4e88709a03137f873dc5ada64aee43b4eb6ac6a9d7da2b081fb331ef45df842"
+  },
+  "source": {
+    "path": "pelican-assets/gpt-6-3-astra-max-codex-2026-12-12-animated-01-source.svg",
+    "mediaType": "image/svg+xml",
+    "width": 1200,
+    "height": 900,
+    "sha256": "378cb091f557f54e0d8794f8007fbd92a3e9f99ea637b89dcd9f0531ce4ed5d0"
+  },
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/gpt-6-3-astra-max-codex-2026-12-12-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 1200,
+    "height": 900,
+    "sha256": "72b90d32b57a1abe49ee29aa01268a8460d4ecfe59f69f04b2774761fac9a8f3"
+  }
+}

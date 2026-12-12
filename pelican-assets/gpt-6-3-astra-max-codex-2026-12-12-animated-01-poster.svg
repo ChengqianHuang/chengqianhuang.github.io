@@ -1,0 +1,516 @@
+<svg id="pelican-ride" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="pe-title pe-desc"
+     stroke-linecap="round" stroke-linejoin="round">
+  <title id="pe-title">The Pelican Express (still)</title>
+  <desc id="pe-desc">A white pelican wearing a blue cycling cap and a flying red scarf pedals a scarlet bicycle along a sunny shore. Its orange webbed feet rest on the pedals of the bicycle.</desc>
+  <style>svg:root { width: 100%; height: 100% }</style>
+  <defs>
+    <clipPath id="pe-view"><rect width="1200" height="900"/></clipPath>
+    <linearGradient id="pe-sky" x2="0" y2="1">
+      <stop stop-color="#80d9e9"/>
+      <stop offset=".56" stop-color="#b9ecea"/>
+      <stop offset="1" stop-color="#fff1cb"/>
+    </linearGradient>
+    <linearGradient id="pe-sun" x2="0" y2="1">
+      <stop stop-color="#ffdb72"/>
+      <stop offset="1" stop-color="#ffaa52"/>
+    </linearGradient>
+    <linearGradient id="pe-water" x2="0" y2="1">
+      <stop stop-color="#45bdcc"/>
+      <stop offset="1" stop-color="#9aebd9"/>
+    </linearGradient>
+    <linearGradient id="pe-pavement" x2="0" y2="1">
+      <stop stop-color="#ffebbe"/>
+      <stop offset="1" stop-color="#ffe0a4"/>
+    </linearGradient>
+    <pattern id="pe-sun-fleck" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2" cy="2" r="1.4" fill="#ffef96"/>
+    </pattern>
+    <path id="pe-gull" fill="#347186" d="M-34-8Q-15-13 0-1Q12-15 32-14Q12-10 1 6Q-12-6-34-8Z"/>
+    <g id="pe-foam" stroke="#fffbe6" stroke-width="4" stroke-linecap="round" opacity=".81" fill="none">
+      <path d="M8 546h57m11 0h18m138 7h66m29-8h114m-36 13h26m91-9h43m12 0h10M50 566h126m19 0h20m69 4h24m152-2h58M9 601h48m-22 8h97m81-16h41m39 8h45m10 0h12m81-8h56m15 0h11m18 22h45M165 621h76m16 0h22m83 2h68m19 0h18M41 643h23m69 6h124m65-7h82m80-1h56"/>
+      <path d="M123 582h50m11 0h8m198 2h57M70 627h63m198 30h49m39-45h50" opacity=".58"/>
+    </g>
+    <g id="pe-road-marks" fill="none" stroke-linecap="round">
+      <path d="M2 758h65m29-34h102m37 28h22m43 32h73m-85-66h34m199 25h65m34 20h13m103-43h98m57 48h44M54 852h137m87 20h44m86-16h78m125 10h93m93-20h104" stroke="#e4a366" stroke-width="4" opacity=".5"/>
+      <path d="M111 780h104m206-54h64m146 64h108m72-50h72M1 876h30m330-36h31m88 41h82m123-35h51m177 22h38" stroke="#fff4d4" stroke-width="6"/>
+      <path d="M73 724h5m132 0h5m-48 118h5m38 10h12m109-68h18m70-28h8m32 100h3m127-103h14m93 7h12m14 105h14m135-82h13m9 66h22" stroke="#d8955a" stroke-width="3" opacity=".58"/>
+    </g>
+    <g id="pe-rushes">
+      <path fill="#309996" d="M-6 2L-3-135Q15-99 13-66Q18-103 48-130Q32-92 33-62Q55-97 84-99Q56-75 51-43Q88-64 117-61Q95-54 78-23Q113-33 148-13L172 3Z"/>
+      <path fill="#176875" d="M-5-86Q20-60 23-27Q22-62 46-80Q34-51 41-25Q67-54 100-49Q73-36 58-6Q94-34 140-11L175 2H-6Z"/>
+      <path fill="none" stroke="#206e6b" stroke-width="4" d="M56 0Q43-45 58-120M64-5Q75-50 111-75M31-13Q31-68 22-87"/>
+      <g fill="#ef8945">
+        <ellipse cx="59" cy="-119" rx="6" ry="15" transform="rotate(16 59 -119)"/>
+        <ellipse cx="110" cy="-74" rx="6" ry="13" transform="rotate(50 110 -74)"/>
+        <ellipse cx="21" cy="-91" rx="5" ry="10" transform="rotate(-17 21 -91)"/>
+      </g>
+      <path fill="#f5be50" d="M15-91Q13-99 20-101Q25-102 26-97Q19-97 15-91M55-118Q50-130 63-134Q69-131 65-125Q61-128 55-118M103-73Q104-85 118-84Q124-80 118-76Q113-81 103-73Z"/>
+      <path fill="#61b698" d="M0 0L-3-56Q17-39 18-13Q23-32 37-36L31-6Q56-31 73-30L52 0M74 0Q114-29 157 0"/>
+    </g>
+
+    <linearGradient id="pe-rubber" x2=".3" y2="1">
+      <stop stop-color="#28485d"/>
+      <stop offset=".65" stop-color="#19374c"/>
+      <stop offset="1" stop-color="#0e273a"/>
+    </linearGradient>
+    <linearGradient id="pe-enamel" x2=".1" y2="1">
+      <stop stop-color="#ff7751"/>
+      <stop offset=".67" stop-color="#f54e35"/>
+      <stop offset="1" stop-color="#ce3540"/>
+    </linearGradient>
+    <linearGradient id="pe-brass" x2=".45" y2="1">
+      <stop stop-color="#fff1a5"/>
+      <stop offset=".5" stop-color="#ffbf39"/>
+      <stop offset="1" stop-color="#ef772a"/>
+    </linearGradient>
+    <linearGradient id="pe-leather" x2="0" y2="1">
+      <stop stop-color="#b95939"/>
+      <stop offset=".67" stop-color="#913a32"/>
+      <stop offset="1" stop-color="#612e30"/>
+    </linearGradient>
+    <g id="pe-wire" fill="none">
+      <path d="M0-133V133" stroke="#244b5a" stroke-width="3.8"/>
+      <path d="M0-131V131" stroke="#a6c7c4" stroke-width="1.5"/>
+      <path d="M0-133v7M0 133v-7" stroke="#254054" stroke-width="5"/>
+    </g>
+    <g id="pe-spokes">
+      <use xlink:href="#pe-wire"/>
+      <use xlink:href="#pe-wire" transform="rotate(30)"/>
+      <use xlink:href="#pe-wire" transform="rotate(60)"/>
+      <use xlink:href="#pe-wire" transform="rotate(90)"/>
+      <use xlink:href="#pe-wire" transform="rotate(120)"/>
+      <use xlink:href="#pe-wire" transform="rotate(150)"/>
+      <path d="M-14-95Q0-99 14-95L11-81Q0-79-11-81Z" fill="#ffa728" stroke="#173447" stroke-width="4"/>
+      <path d="M-7-91H6" stroke="#fff1a5" stroke-width="3.6"/>
+      <path d="M0 129v-11" stroke="#142e3f" stroke-width="5"/>
+      <circle fill="none" r="149" stroke="#698897" stroke-width="3" stroke-dasharray="37 13 7 98 9 146"/>
+    </g>
+    <g id="pe-tire" stroke="#142f43">
+      <circle r="143" fill="none" stroke-width="26"/>
+      <circle r="144" fill="none" stroke="url(#pe-rubber)" stroke-width="19"/>
+      <circle r="140" fill="none" stroke="#ffedc6" stroke-width="8"/>
+      <circle r="134" fill="none" stroke="#152e3e" stroke-width="5"/>
+      <circle r="135" fill="none" stroke="#8ebac4" stroke-width="2"/>
+      <path d="M-135-67A151 151 0 0 1-114-99M-109-104A151 151 0 0 1-44-144M60-138A151 151 0 0 1 116-97" fill="none" stroke="#517082" stroke-width="3.5"/>
+    </g>
+    <g id="pe-hub">
+      <circle r="17" fill="#7497a8" stroke="#112e41" stroke-width="5"/>
+      <circle r="11" fill="#fff4d5"/>
+      <circle r="6.5" fill="#142f43"/>
+      <circle cx="-1.5" cy="-2.5" r="2" fill="#a2bdc7"/>
+    </g>
+    <path id="pe-rear-guard" d="M177 644a166 166 0 0 1 280-102" fill="none"/>
+    <path id="pe-front-guard" d="M719 699A166 166 0 0 1 997 544" fill="none"/>
+    <path id="pe-chain" d="M341 642.5a18.56 18.56 0 0 0 0 37l247 18.5a37.12 37.12 0 1 0 0-74Z" fill="none"/>
+    <path id="pe-seat-stay" d="M342 661L504 516" fill="none"/>
+    <path id="pe-frame" d="M591 661L504 516 791 489M591 661L809 535" fill="none"/>
+    <path id="pe-fork" d="M806 526L858 638Q863 649 880 661" fill="none"/>
+    <path id="pe-bars" d="M781 462L756 409Q749 390 732 390H712" fill="none"/>
+    <path id="pe-seat-post" d="M505 520L475 467" fill="none"/>
+    <g id="pe-crankarm">
+      <path fill="#a8ccd1" d="M-1-10 62-6Q70-6 70 0T62 7L-1 10A10 10 0 0 1-1-10Z" stroke="#142f43" stroke-width="5"/>
+      <path d="M10-4 55-2" fill="none" stroke="#fffbec" stroke-width="3.5"/>
+    </g>
+    <g id="pe-crankwheel" stroke="#142f43">
+      <circle r="37" fill="#365468" stroke-width="6"/>
+      <circle r="32" fill="#204053" stroke="#aecdd0" stroke-width="3"/>
+      <path d="M0-31V31M-29-10 29 10M-29 10 29-10" stroke-width="7" stroke="#8aabb4"/>
+      <circle r="14" fill="#f67647" stroke-width="4"/>
+      <circle r="27" fill="none" stroke="#ffefc5" stroke-width="4.5" stroke-dasharray=".75 27.525"/>
+    </g>
+
+    <linearGradient id="pe-webbing" x1="0" y1=".2" x2=".15" y2="1">
+      <stop stop-color="#ffbf37"/>
+      <stop offset=".53" stop-color="#ff992b"/>
+      <stop offset="1" stop-color="#fc672d"/>
+    </linearGradient>
+    <g id="pe-pedal">
+      <rect x="-31" y="-7" width="62" height="15" rx="5" fill="#224559" stroke="#132d42" stroke-width="5"/>
+      <path stroke="#ffbd42" stroke-width="5" d="M-22 1h14M8 1h14"/>
+      <circle r="3.8" fill="#e8f3e8"/>
+    </g>
+    <g id="pe-foot" stroke="#142f43">
+      <use xlink:href="#pe-pedal"/>
+      <path d="M-32-28Q-32-7-20-7L30-7Q51-7 44-18Q60-19 50-29Q62-44 38-40Q8-38-10-30" fill="url(#pe-webbing)" stroke-width="6"/>
+      <path fill="#f05e2a" stroke="none" d="M-25-16Q-17-12 14-15L41-14Q42-9 29-10H-19Q-25-11-25-16Z"/>
+      <path d="M44-18Q35-21 12-20M50-29Q37-31 21-28" stroke="#943e28" stroke-width="3.6" fill="none"/>
+      <path d="M-11-23q7-5 19-6M29-35l9-1" fill="none" stroke="#ffe07b" stroke-width="4.3"/>
+    </g>
+    <!-- Both leg segments point along +x before their local rotations. -->
+    <g id="pe-shin-shape">
+      <path d="M0-16Q21-17 39-13L134-11Q150-15 157-8Q165 1 156 9Q150 14 137 11L40 13Q18 17 0 16C-21 16-23-15 0-16Z" stroke="#142f43" stroke-width="6.5" fill="currentColor"/>
+      <path d="M-12 0Q-4 9 23 7L151 6L145 9Q99 8 36 10Q-9 17-12 0Z" fill="#d95328"/>
+      <path d="M10-9l18 1m15 1 69 1" stroke="#ffe584" stroke-width="4" opacity=".77"/>
+      <path d="M114-4l-1 8m10-8-1 8" stroke="#c45b26" fill="none" stroke-width="3"/>
+    </g>
+    <g id="pe-haunch">
+      <path d="M90 0H122" stroke="currentColor" stroke-width="31"/>
+      <path d="M114-9q5-1 9 0" stroke-width="4" stroke="#ffe485"/>
+      <path d="M-4-25Q36-40 83-25Q103-19 112-7L105-5Q108 7 112 11L101 13L106 21Q53 32 15 28Q-1 25-9 15Q-23-9-4-25Z" fill="url(#pe-feathers)" stroke="#142f43" stroke-width="6.5"/>
+      <path d="M12-20Q20 13 70 14L98 11L93 16Q47 29 9 23Q-9 17-8-6Z" fill="#aad8e0"/>
+      <path d="M78-7q9 9 19 8M72 3l11 5" stroke="#82bacc" fill="none" stroke-width="4"/>
+    </g>
+
+    <linearGradient id="pe-feathers" x1="0" y1="0" x2=".16" y2="1">
+      <stop stop-color="#fffef3"/>
+      <stop offset=".62" stop-color="#fffdf3"/>
+      <stop offset="1" stop-color="#d6eff0"/>
+    </linearGradient>
+    <linearGradient id="pe-pouch" x1=".35" y1="0" x2=".27" y2="1">
+      <stop stop-color="#ffb942"/>
+      <stop offset=".65" stop-color="#ff8a3c"/>
+      <stop offset="1" stop-color="#fa6535"/>
+    </linearGradient>
+    <linearGradient id="pe-bill" x1="0" y1="0" x2=".8" y2=".35">
+      <stop stop-color="#ffaf2c"/>
+      <stop offset=".49" stop-color="#ffdb52"/>
+      <stop offset="1" stop-color="#ffbb32"/>
+    </linearGradient>
+    <linearGradient id="pe-cap" x2=".4" y2="1">
+      <stop stop-color="#32809a"/>
+      <stop offset=".55" stop-color="#215575"/>
+      <stop offset="1" stop-color="#113c59"/>
+    </linearGradient>
+    <linearGradient id="pe-scarf" x2="0" y2="1">
+      <stop stop-color="#ff7044"/>
+      <stop offset=".6" stop-color="#f33d32"/>
+      <stop offset="1" stop-color="#bc2c3a"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#pe-view)">
+    <!-- A narrow coastal road below the lighthouse. -->
+    <g id="pe-coast">
+      <path fill="url(#pe-sky)" d="M0 0h1200v541H0z"/>
+      <circle cx="250" cy="221" r="143" fill="#ffefae" opacity=".3"/>
+      <circle cx="250" cy="221" r="126" fill="url(#pe-sun)"/>
+      <circle cx="250" cy="221" r="126" fill="url(#pe-sun-fleck)" opacity=".42"/>
+      <g fill="#fffcdf">
+        <path d="M-5 188V98q19-17 55-8c14-36 72-37 85 8q27-6 42 18h52q23 0 23 11H122q-24 1-24 11t23 11h42q26 0 30 12H65q-19 0-19 9t18 9h9q16 0 18 9Z"/>
+        <path d="M790 150q4-10 21-10h79q20-1 20-9t-22-10h-21q0-9 19-9h77q11-19 38-18c8-25 35-45 63-42 36 2 58 24 63 53q19-10 36-4 12-35 44-37v86Z"/>
+        <path d="M953 168h152q33 0 39 10H970q-17 0-17-10M-6 361h32q15-31 49-21 12-21 45-19t43 35q22-1 32 19H-6ZM1104 286h102v-64q-38-2-51 33-29-2-36 16h-15q-20 0-20 8t20 7"/>
+      </g>
+      <g stroke="#fffce6" stroke-linecap="round" fill="none">
+        <path stroke-width="8" d="M280 126h44M97 184h17m202-7h89m395-61h37m307 190h51M34 391h94m31 0h19"/>
+        <path stroke-width="4" d="M349 126h7m-42 65h41m-20-110h64m-378 207h89m24 0h23m972 30h36m-227-145h-47m-105-90h52"/>
+      </g>
+      <g opacity=".9">
+        <use xlink:href="#pe-gull" transform="translate(1033 215) rotate(8) scale(1.12)"/>
+        <use xlink:href="#pe-gull" transform="translate(1101 249) rotate(-9) scale(.73)"/>
+        <use xlink:href="#pe-gull" transform="translate(106 270) rotate(-8) scale(.74)"/>
+        <use xlink:href="#pe-gull" transform="translate(65 243) rotate(12) scale(.46)"/>
+      </g>
+      <path fill="#8acbc6" d="M0 481q18 4 40-5t44 4l32 15 44 5 31 17 94 13 40 10H0ZM442 540l42-11 72-4 87-33q27-8 74 3l23-8q42-18 93-7l84-28q56-19 121 18l162-19v90Z"/>
+      <path fill="#64bbb5" d="M0 492q58 1 79 18 52 5 67 18l62 13H0Zm702 47 74-25 83-12 48-15q60-21 113-6t77 3l103-9v65Z"/>
+      <g id="pe-light-station">
+        <path fill="#45a79d" d="M910 526q36-16 93-50 41-30 103-27l94-34v116Z"/>
+        <path fill="#f28758" d="M1118 464v-36l18-16 21 16v36Z"/>
+        <path fill="#fff2c7" d="M1118 464v-36l18-16 20 16v36Z"/>
+        <path fill="#d56043" d="M1111 433l24-24 26 24h-9l-17-15-17 15z"/>
+        <path fill="#306e77" d="M1130 438h10v21h-10Z"/>
+        <path fill="#367b80" d="M1085 374v-17h20v17ZM1078 377v-5h34v5l-5 6h-24Z"/>
+        <path fill="#fff29e" d="M1089 361h12v10h-12z"/>
+        <path fill="#fff6d9" d="M1085 381h20l9 82h-38Z"/>
+        <path fill="#ee7049" d="M1079 359l16-13 16 13ZM1083 394h24l3 21h-30ZM1078 434h34l3 27h-40Z"/>
+        <path fill="#305969" opacity=".2" d="M1097 381h8l10 80h-16Z"/>
+        <path stroke="#306e77" stroke-width="3" fill="none" stroke-linecap="round" d="M1095 351v-12m-18 34v-9h5m31 9v-9h-5m-15 37v6m-1 14v6"/>
+        <path fill="#2d797c" d="M1087 461v-10q4-8 9 0v10Z"/>
+        <path fill="#368e81" d="M1172 465q-7-47 8-89 11 34 9 58 0-27 12-41v72zM1016 475q-1-22 7-43 5 18 5 24l9-14 2 21 8-7 6 18Z"/>
+        <path fill="#3b8582" d="M928 543l15-29 37-13 36-32 47-6 27-9 58-8 52-21v118Z"/>
+        <path fill="#266e7a" d="M956 542l28-18 28 1 19-23 32-4 11 10 29-14h25l41-24 31 9v64Z"/>
+        <path fill="#7bb275" d="M972 501l22-25 34-15 23-1 28-8 29 1 28-7 16 2 48-25v27l-22 6-28 11-20-3-43 8-18 9-38-1z"/>
+      </g>
+      <path fill="url(#pe-water)" d="M0 537h1200v147H0Z"/>
+      <path fill="#fff4b1" opacity=".78" d="M101 538h300l-43 7-100 3 90 8-132 1 112 7-167 3 47-7-83-3 63-7-87-5ZM128 575h52l85-6 123 8-98 2 29 5-128-2-50 3 72-8ZM90 605l59-7 122 1 93-4 14 7-132 2 61 8-103-4-28 5ZM133 632l70-8 100 2-21 5-68 1 16 6Z"/>
+      <path fill="#35aeba" opacity=".65" d="M0 582h97l-35 6H0Zm1200-28-110 6-154-6 90-3zm-636 25 145-6h131l-123 7ZM0 636l89-6 117 1-43 6zm1200-20-140-8-111 7 145 4-30 5 136 2ZM465 632l155-5h151l-111 7h-44l48 5H538Z"/>
+      <path fill="#fff7d9" d="M0 535h1200v4H0z"/>
+      <g class="pe-ripples">
+        <use xlink:href="#pe-foam"/>
+        <use xlink:href="#pe-foam" x="600"/>
+        <use xlink:href="#pe-foam" x="1200"/>
+      </g>
+      <g transform="translate(102 561)">
+        <path stroke="#32727f" stroke-width="3" d="M0-74V0"/>
+        <path fill="#fff8d5" d="M-6-66Q-39-22-39-11H-6ZM5-50Q27-26 30-13H5Z"/>
+        <path fill="#f78c53" d="M-6-46Q-14-34-21-22H-6ZM0-73l-19 5 19 5Z"/>
+        <path fill="#39778a" d="M-46-7h86L29 2h-62Z"/>
+        <path fill="#e2fff1" d="M-68 4h120L18 8h-58Z"/>
+      </g>
+      <path fill="#ffeaba" d="M0 662H1200V715H0z"/>
+      <path d="M0 663q45-15 102 0t98-4q58-18 117-3 52 10 91 4t112 4q77-13 139-4 61 11 128 0 58-7 133 2 59 3 121-7t159 4v29H0Z" fill="#fff9d7"/>
+      <path d="M0 687h1200v27H0z" fill="#f0b473"/>
+      <path d="M0 699h1200v201H0z" fill="url(#pe-pavement)"/>
+      <path d="M0 698h1200" stroke="#d79162" stroke-width="4"/>
+      <g class="pe-asphalt">
+        <use xlink:href="#pe-road-marks"/>
+        <use xlink:href="#pe-road-marks" x="960"/>
+        <use xlink:href="#pe-road-marks" x="1920"/>
+      </g>
+      <ellipse cx="605" cy="818" rx="458" ry="20" fill="#c87a57" opacity=".34"/>
+      <ellipse cx="342" cy="817" rx="106" ry="8" fill="#8d5649" opacity=".46"/>
+      <ellipse cx="880" cy="817" rx="106" ry="8" fill="#8d5649" opacity=".46"/>
+      <use xlink:href="#pe-rushes" transform="translate(0 900)"/>
+      <use xlink:href="#pe-rushes" transform="translate(1200 900) scale(-.87 .85)"/>
+    </g>
+
+    <!-- Rotating wheel parts sit inside local, axle-centred coordinate systems. -->
+    <g id="pe-wheels">
+      <g transform="translate(342 661)">
+        <use xlink:href="#pe-tire"/>
+        <g class="pe-wheel-spin"><use xlink:href="#pe-spokes" transform="rotate(-63)"/></g>
+      </g>
+      <g transform="translate(880 661)">
+        <use xlink:href="#pe-tire"/>
+        <g class="pe-wheel-spin"><use xlink:href="#pe-spokes" transform="rotate(64)"/></g>
+      </g>
+    </g>
+
+    <g id="pe-far-crank" transform="translate(591 661)">
+      <g transform="rotate(299)">
+        <g class="pe-turn">
+          <use xlink:href="#pe-crankarm"/>
+        </g>
+      </g>
+    </g>
+    <g id="pe-far-leg" color="#ec7627" transform="translate(512 442)">
+      <g class="pe-thigh" transform="rotate(-3.962)">
+        <path d="M90 0H122" stroke="#142f43" stroke-width="38"/>
+        <g transform="translate(122 0)">
+          <g class="pe-shin" transform="rotate(106.838)">
+            <use xlink:href="#pe-shin-shape"/>
+          </g>
+        </g>
+        <use xlink:href="#pe-haunch"/>
+      </g>
+    </g>
+    <g id="pe-far-foot" transform="translate(591 661) rotate(299)">
+      <g class="pe-turn">
+        <g transform="translate(62 0)">
+          <g class="pe-level">
+            <g transform="rotate(-299)">
+              <use xlink:href="#pe-foot"/>
+              <path fill="#2b384b" opacity=".17" d="M-24-23Q4-34 39-39Q56-41 49-28Q58-20 43-19Q48-7 33-7H-21L-31-12Z"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- Mudguards and frame. -->
+    <g id="pe-bicycle" stroke="#142f43" fill="none">
+      <path d="M185 602 342 661M725 633 880 661" stroke-width="6"/>
+      <path d="M185 601 342 660M725 632 880 660" stroke-width="2.2" stroke="#9cb9bc"/>
+      <g stroke-width="19">
+        <use xlink:href="#pe-rear-guard"/>
+        <use xlink:href="#pe-front-guard"/>
+      </g>
+      <g stroke-width="10" stroke="#f1503e">
+        <use xlink:href="#pe-rear-guard"/>
+        <use xlink:href="#pe-front-guard"/>
+      </g>
+      <path d="M185 608A168 168 0 0 1 276 506M291 501A168 168 0 0 1 334 493M714 640A168 168 0 0 1 774 531M847 496A168 168 0 0 1 968 518M977 524l7 5" stroke="#ffab69" stroke-width="4"/>
+      <path d="M177 602l-13-3q-7-1-5-10l5-13q2-6 9-4l14 6Z" fill="#fd4934" stroke-width="5"/>
+      <path d="M169 580l-4 11" stroke="#ffbf73" stroke-width="3"/>
+      <g stroke-width="16">
+        <use xlink:href="#pe-seat-stay"/>
+        <path d="M342 661H591"/>
+      </g>
+      <g stroke-width="8" stroke="#f5513c">
+        <use xlink:href="#pe-seat-stay"/>
+        <path d="M342 661H591"/>
+      </g>
+      <path d="M363 639l80-71M363 659h126" stroke="#ffb777" stroke-width="2.7"/>
+      <use xlink:href="#pe-seat-post" stroke-width="20"/>
+      <use xlink:href="#pe-seat-post" stroke-width="10" stroke="#83abb7"/>
+      <path d="M495 508 479 480" stroke-width="3" stroke="#fffcea"/>
+      <g id="pe-saddle" stroke-width="6">
+        <path d="M437 449Q449 472 453 476L505 471 529 457" fill="#8dabb4"/>
+        <path d="M415 439C433 432 449 435 466 439Q480 442 521 440C542 439 552 447 545 457Q541 462 510 462L455 470Q418 476 409 451Q406 443 415 439Z" fill="url(#pe-leather)"/>
+        <path d="M418 455Q427 468 457 462" stroke="#e69760" stroke-width="3"/>
+        <circle cx="434" cy="456" r="3.7" fill="#ffcb6c" stroke="none"/>
+      </g>
+      <use xlink:href="#pe-frame" stroke-width="25"/>
+      <use xlink:href="#pe-frame" stroke-width="15" stroke="#f04c39"/>
+      <path stroke="#ff9760" stroke-width="4.5" d="M516 512L776 487M523 537l65 109M592 655 790 540"/>
+      <path stroke="#ffedb8" stroke-width="12" stroke-linecap="butt" d="M707 497L746 493M751 493l5-.6M684 608 742 574m7-4 5-3"/>
+      <path d="M496 515l-5-10 20-11 6 11Z" stroke-width="4" fill="#f0c85c"/>
+      <use xlink:href="#pe-fork" stroke-width="22"/>
+      <use xlink:href="#pe-fork" stroke-width="12" stroke="#eb493c"/>
+      <path d="M816 541l40 87q6 17 17 22" stroke="#ff9662" stroke-width="4"/>
+      <use xlink:href="#pe-bars" stroke-width="21"/>
+      <use xlink:href="#pe-bars" stroke-width="11" stroke="#a8c9ce"/>
+      <path d="M775 457 755 411Q749 394 739 393" stroke="#fffae8" stroke-width="4"/>
+      <path d="M762 462l29-13 38 88-29 12Z" fill="url(#pe-enamel)" stroke-width="6"/>
+      <path d="M771 465l27 63" stroke="#ff9e61" stroke-width="5"/>
+      <path d="M761 461l31-14 5 11-31 14ZM794 539l33-14 5 12-33 15Z" stroke-width="5" fill="#ffd480"/>
+      <path d="M791 487l12 6-2 13-11-7Z" fill="#fff4bb" stroke-width="2.5"/>
+      <path d="M730 390q52 2 97 26c31 17 15 72-10 97" stroke-width="5"/>
+      <g id="pe-headlight" transform="translate(852 447) rotate(-8)" stroke-width="5">
+        <path d="M-56 22h33Q-12 22-12 7" stroke-width="11"/>
+        <path d="M-52 21h29Q-12 21-12 7" stroke-width="4" stroke="#aed1ce"/>
+        <path d="M11-21C-26-21-37-11-37 0S-19 22 11 20Z" fill="#23556b"/>
+        <path d="M-29-6q7-8 24-8" stroke="#78a7af" stroke-width="4"/>
+        <ellipse cx="9" cy="0" rx="11" ry="22" fill="url(#pe-brass)"/>
+        <path d="M8-14Q14-13 13 1" stroke="#fff3c8" stroke-width="5"/>
+      </g>
+      <path d="M703 390h50" stroke-width="27"/>
+      <path d="M703 390h50" stroke-width="16" stroke="#a24d35"/>
+      <path d="M748 382l-4 16M757 382l-4 15" stroke-width="3" stroke="#e38451"/>
+      <g id="pe-bell" transform="translate(781 381) rotate(8)" stroke-width="5">
+        <path d="M-4 10v7l-15 5" stroke-width="9"/>
+        <path d="M-17-8l-10-9" stroke-width="4"/>
+        <circle cx="-28" cy="-18" r="3.5" fill="#183f51"/>
+        <path d="M-19 5A19 19 0 0 1 19 5L22 9H-22Z" fill="url(#pe-brass)"/>
+        <path d="M-12-3q3-6 10-6" stroke="#fff5c3" stroke-width="4"/>
+        <path d="M-19 3h38" stroke="#a35a2b" stroke-width="2.5"/>
+      </g>
+      <g id="pe-drive">
+        <use xlink:href="#pe-chain" stroke-width="8"/>
+        <use xlink:href="#pe-chain" stroke="#90aab5" stroke-width="2.5" class="pe-links" stroke-dasharray="3.25 8.376"/>
+        <use xlink:href="#pe-hub" x="342" y="661"/>
+        <use xlink:href="#pe-hub" x="880" y="661"/>
+        <g transform="translate(591 661)">
+          <g class="pe-turn"><use xlink:href="#pe-crankwheel"/></g>
+        </g>
+      </g>
+    </g>
+
+    <g id="pe-near-crank" transform="translate(591 661)">
+      <g transform="rotate(119)">
+        <g class="pe-turn">
+          <use xlink:href="#pe-crankarm"/>
+        </g>
+      </g>
+      <circle r="10" stroke="#142f43" stroke-width="5" fill="#c7dedd"/>
+      <circle r="4" fill="#19354a"/>
+    </g>
+    <g id="pe-near-leg" color="#ffa426" transform="translate(512 442)">
+      <g class="pe-thigh" transform="rotate(56.332)">
+        <path d="M90 0H122" stroke="#142f43" stroke-width="38"/>
+        <g transform="translate(122 0)">
+          <g class="pe-shin" transform="rotate(48.908)">
+            <use xlink:href="#pe-shin-shape"/>
+          </g>
+        </g>
+        <use xlink:href="#pe-haunch"/>
+      </g>
+    </g>
+    <g id="pe-near-foot" transform="translate(591 661) rotate(119)">
+      <g class="pe-turn">
+        <g transform="translate(62 0)">
+          <g class="pe-level">
+            <g transform="rotate(-119)">
+              <use xlink:href="#pe-foot"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="pe-pelican" stroke="#142f43" stroke-width="7" fill="none">
+      <g transform="translate(484 448)">
+        <g class="pe-breathe">
+          <g transform="translate(-484 -448)">
+            <!-- The two ends of the neckerchief flutter independently. -->
+            <g transform="translate(477 265)">
+              <g class="pe-ribbon-back">
+                <g transform="translate(-477 -265)">
+                  <path fill="#d43539" d="M479 260C405 221 384 298 319 272Q288 260 259 266L213 299Q267 288 298 304C376 343 411 256 470 287Z"/>
+                  <path fill="#ffb865" stroke="none" d="M271 268Q257 282 251 292L268 292Q272 283 286 269ZM293 269Q282 281 276 293L283 295Q286 285 299 271Z"/>
+                  <path stroke="#8f2d37" stroke-width="4" d="M378 299Q400 274 433 271"/>
+                </g>
+              </g>
+              <g class="pe-ribbon-front">
+                <g transform="translate(-477 -265)">
+                  <path fill="url(#pe-scarf)" d="M481 257C427 200 380 214 338 221C257 234 275 178 170 209L198 231L163 259Q210 237 259 258C338 296 397 221 468 277Z"/>
+                  <path fill="#ff7651" stroke="none" d="M182 211Q225 198 270 217T356 223Q390 216 411 224Q376 222 330 235C265 252 239 199 190 219Z"/>
+                  <path fill="#ffefaa" stroke="none" d="M231 202Q251 221 228 247L245 250Q265 226 248 206ZM257 209Q274 233 254 252L262 255Q280 231 266 213Z"/>
+                  <path d="M306 259Q335 260 367 247M418 239q20 4 36 17" stroke="#b82e36" stroke-width="4"/>
+                  <path d="M203 217q8-3 17-2M279 225q15 7 35 7" stroke="#ffa36c" stroke-width="4"/>
+                </g>
+              </g>
+            </g>
+            <!-- Swept black flight feathers. -->
+            <path fill="#1a435b" d="M354 344Q283 331 219 310Q220 329 252 348Q227 350 218 344Q226 376 279 382L244 388Q275 417 353 406Z"/>
+            <path fill="#37677b" stroke="none" d="M228 318Q271 332 311 340L296 355Q253 341 228 318M231 354Q256 359 299 359L302 375Q260 371 231 354Z"/>
+            <path d="M255 349q15 6 40 10m-23 22 35 3" stroke-width="5"/>
+            <!-- The head, neck and body form one outline. -->
+            <path fill="url(#pe-feathers)" d="M661 196C661 140 633 98 579 96C539 94 507 121 488 149Q475 169 445 169Q456 193 487 190Q473 206 452 208Q473 225 503 214L490 234Q506 233 523 221C518 252 494 278 460 289C407 309 344 294 292 327Q269 342 239 336Q251 357 278 366L253 368Q267 388 308 398Q346 416 369 426C427 453 484 464 539 454C607 443 648 383 606 329C579 294 604 264 628 243Q659 223 661 196Z"/>
+            <path fill="#afd8df" stroke="none" d="M647 202C643 244 592 259 592 303C590 327 633 354 611 401C593 435 560 452 521 451L491 414Q566 398 558 354C550 311 580 274 599 257Q579 255 554 237Q592 245 606 216Z"/>
+            <path fill="#e4f5f0" stroke="none" d="M513 215Q503 228 498 228L524 215Q532 237 504 270Q540 258 556 226Q566 227 578 221Q541 224 530 201Z"/>
+            <path fill="#a3d0dc" stroke="none" d="M258 370Q322 382 382 359Q393 398 446 408Q520 420 594 415Q567 459 476 452Q412 446 347 410L304 394Q276 389 258 370Z"/>
+            <path fill="#7eb8ca" stroke="none" d="M295 387Q338 397 396 377L418 408 479 434Q377 423 295 387Z"/>
+            <path fill="#234861" d="M440 330C399 320 348 338 311 342Q286 345 261 339Q276 356 300 361L270 361Q285 382 326 384L305 392Q347 414 404 397L435 390Z"/>
+            <path fill="#416c84" stroke="none" d="M280 347Q292 353 348 346L359 357Q299 368 265 342M285 368Q311 373 337 365L361 374Q315 387 285 368M323 393Q353 394 366 382L382 394Q347 402 323 393Z"/>
+            <path fill="#c4e5e7" stroke-width="5.5" d="M443 310Q375 310 330 342L303 348Q325 367 362 354L338 370Q363 381 394 366L375 384Q401 393 437 373L469 348Z"/>
+            <path fill="#fffdf2" stroke="none" d="M445 301Q384 302 335 336L318 346Q336 347 360 339L352 348Q381 349 404 335L390 351Q433 345 461 326Z"/>
+            <path stroke="#87c2cc" stroke-width="4.5" d="M360 325q21-1 26-9m2 14q19 1 27-9m-44 24q12-1 16-5"/>
+            <path fill="#f9f9eb" stroke="none" d="M491 164Q528 110 611 120L644 139Q625 146 598 144Q546 134 506 193Q477 202 465 184Q483 184 491 164Z"/>
+            <path d="M493 178q11-10 13-21m-19 47q18-2 28-18" stroke="#99cdd4" stroke-width="5"/>
+            <!-- Neckerchief and knot. -->
+            <path fill="url(#pe-scarf)" d="M512 235C540 260 571 264 606 256Q616 273 599 300Q554 319 484 273Q482 251 512 235Z"/>
+            <path d="M526 254q22 24 66 18" stroke="#ff9c69" stroke-width="5"/>
+            <path d="M511 274q39 23 75 16" stroke="#c02e38" stroke-width="5"/>
+            <path fill="#fff0a2" stroke="none" d="M576 264Q580 284 570 300L581 300Q591 282 586 264Z"/>
+            <path fill="url(#pe-scarf)" d="M466 243Q493 226 512 243Q520 253 506 279Q497 296 476 284L460 266Q453 253 466 243Z"/>
+            <path d="M469 254q11-13 26-11" stroke="#ffac6d" stroke-width="5"/>
+            <path d="M499 258q-7 1-13 11" stroke="#b62f37" stroke-width="4"/>
+            <!-- A deep, pleated throat pouch and the hooked upper bill. -->
+            <path fill="url(#pe-pouch)" d="M616 203C628 238 686 293 747 317C823 347 907 282 964 225L713 188Z"/>
+            <path fill="#f05732" stroke="none" d="M644 236Q731 315 782 311Q867 305 935 247Q829 354 748 313Q685 286 644 236Z"/>
+            <path fill="#ffbe4d" stroke="none" d="M649 227Q763 249 922 239Q848 261 720 253Q684 251 649 227Z"/>
+            <path d="M675 241Q737 291 779 298M726 259Q773 284 802 282M838 283q20-7 43-23" stroke="#da582c" stroke-width="4.4"/>
+            <path d="M734 302q28 14 45 13m12 0 9-1" stroke="#ffa04e" stroke-width="5"/>
+            <path fill="url(#pe-bill)" d="M624 186Q635 157 661 163C759 172 917 186 962 205Q992 218 975 250Q962 234 941 231C841 224 731 233 652 219Q631 216 614 201Z"/>
+            <path fill="#fff09a" stroke="none" d="M642 177Q653 165 686 171C773 181 910 190 949 207Q844 195 696 189Q667 188 642 177Z"/>
+            <path fill="#f48c27" stroke="none" d="M628 204Q687 219 769 218L930 226Q713 226 654 216Z"/>
+            <path d="M726 184q61 4 115 11M855 197l14 1" stroke="#fff9c6" stroke-width="5"/>
+            <path d="M946 203Q992 211 975 250Q965 236 942 231Q939 215 946 203Z" fill="#fa6039" stroke-width="5.5"/>
+            <path d="M954 211q12 2 16 10" stroke="#ffa968" stroke-width="5"/>
+            <path fill="#974429" stroke="none" d="M668 181q13-4 26 7-17 2-27-2-4-3 1-5Z"/>
+            <path d="M601 196q7 16 39 20m-43-14q0-9 11-12" stroke-width="6"/>
+            <!-- Eye, loral patch and cheek. -->
+            <path fill="#ffcd50" stroke="none" d="M573 163C575 137 595 125 616 132Q641 137 645 162L628 178Q621 188 607 190Q582 195 573 163Z"/>
+            <g transform="translate(605 163)">
+              <path d="M-21-1Q-5 6 21-2" stroke-width="5.5"/>
+              <g class="pe-look">
+                <ellipse rx="23" ry="26" fill="#fffef5" stroke-width="5.8"/>
+                <ellipse cx="5" cy="3" rx="14.5" ry="18.5" fill="#102f46" stroke="none"/>
+                <circle cx="10" cy="-5" r="5.6" fill="#fff" stroke="none"/>
+                <circle cx="1" cy="10" r="2.5" fill="#67cacf" stroke="none"/>
+              </g>
+            </g>
+            <path d="M571 139q9-17 28-15" stroke-width="6"/>
+            <ellipse cx="565" cy="196" rx="23" ry="13" fill="#ffc2a0" stroke="none" transform="rotate(9 565 196)"/>
+            <path d="M558 191l-5 7m16-7-5 9m15-6-3 6" stroke="#f28761" stroke-width="3.8"/>
+            <!-- Racing cap, with a gull on the side. -->
+            <g transform="rotate(-6 559 118)">
+              <path d="M496 129Q584 89 650 91Q719 90 717 108Q713 122 653 123L566 115Z" fill="#14374c"/>
+              <path d="M602 103Q696 96 708 104" stroke-width="4" stroke="#4d8592"/>
+              <ellipse cx="552" cy="51" rx="15" ry="9" fill="#ff5a3b" stroke-width="5.5"/>
+              <path d="M471 137C466 93 503 54 550 54Q619 49 653 113Q559 94 481 145Z" fill="url(#pe-cap)"/>
+              <path stroke="#142f43" stroke-width="3.5" d="M549 58Q530 88 540 118"/>
+              <path d="M551 58Q596 57 632 107L610 105Q584 65 551 58Z" fill="#ffc94e" stroke="none"/>
+              <path d="M570 61Q603 68 632 107L625 106Q604 74 570 61Z" fill="#ff6644" stroke="none"/>
+              <path d="M535 63Q495 77 484 106" stroke="#58a1b0" stroke-width="5.5"/>
+              <path fill="#fff1c9" stroke="none" d="M488 104Q502 99 512 104Q520 91 535 90Q521 96 515 113Q503 105 488 104Z"/>
+              <path d="M473 133Q553 89 651 109L659 119Q571 99 483 148Q474 146 473 133Z" stroke-width="5.5" fill="#22536b"/>
+              <path d="M486 136Q513 121 539 117" stroke="#5796a3" stroke-width="3.5"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <!-- The near wing stays planted on the wrapped grip. -->
+      <g id="pe-steering-wing">
+        <path d="M440 334Q494 291 542 328C596 364 615 388 663 372Q710 353 724 374Q739 395 715 406C674 414 658 439 575 424Q480 416 440 381" fill="#90bfce" stroke="#77acbe" stroke-width="5"/>
+        <path d="M597 370Q636 379 682 366Q715 355 730 371Q742 390 727 401Q721 406 712 401C708 410 697 412 689 406Q671 420 658 410Q630 417 609 409Z" fill="#1b455d" stroke-width="6"/>
+        <path d="M639 379Q684 367 700 368Q724 364 728 381Q715 370 698 378L657 392Z" fill="#426c81" stroke="none"/>
+        <path d="M712 401q5-11 0-18m-23 23q7-10 3-20m-34 24 9-15" stroke-width="5.5"/>
+        <path d="M427 343C458 309 498 307 534 324Q594 353 638 364Q650 367 674 366Q667 383 645 388Q659 390 672 386Q658 405 626 405Q639 411 649 411C610 433 489 409 442 375" fill="url(#pe-feathers)" stroke-width="6.5"/>
+        <path fill="#c3e6ed" stroke="none" d="M441 369Q509 398 580 394Q622 395 655 379Q650 386 620 390L635 398Q614 403 596 402Q608 411 631 412C587 421 492 403 441 369Z"/>
+        <path fill="#fffef4" stroke="none" d="M390 340Q434 315 473 353Q477 381 458 383Q432 379 390 340Z"/>
+        <path d="M427 343C458 309 498 307 534 324M503 363Q520 380 547 375M548 359Q571 375 591 371M473 348Q484 357 497 353" stroke-width="5"/>
+        <path d="M544 392q15 6 33 4M460 368q14 10 25 10" stroke="#85bbc9" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+</svg>
