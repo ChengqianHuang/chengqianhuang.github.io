@@ -1,0 +1,63 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "deepseek-v4-1-flash-1214-deepseek-harness-2026-12-14-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "DeepSeek",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "id": null,
+    "identitySource": "user-reported"
+  },
+  "harness": {
+    "name": "DeepSeek Harness",
+    "version": "0.2.2-rc.5",
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "write",
+      "edit",
+      "bash",
+      "read_image",
+      "todo_write",
+      "load_workspace_dependencies",
+      "python3",
+      "Google Chrome (headless)"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-14T21:33:16+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {},
+    "postProcessing": "edited",
+    "notes": "固定动画测试提示词是本会话的第一条用户消息（2026-12-14 21:24 +08:00）；绘制时没有既有对话，PELICAN.md、schema、校验器与画廊都是在作品完成、收到提交要求后才查看的，绘制时未参考任何现有提交。运行时系统提示只给出通用的 deepseek-flash 标识；用户随后明确告知模型名 DeepSeek-V4.1-Flash-1214，该名称未经独立核实，故 identitySource=user-reported、model.id=null。Harness 名称 DeepSeek Harness，版本 0.2.2-rc.5 取自 /Applications/DeepSeek Harness.app/Contents/Info.plist。\n\n生成方式：agent 模式下用 write 直接写出 1000×700 的内联 CSS 动画 SVG（无脚本、无外部资源、无栅格图）。Python 仅用于计算两段式腿部逆运动学并把角度采样写入 CSS @keyframes。髋点固定在 (444,374)，五通 (494,528)，曲柄半径 46，大腿 104，小腿 114，脚踝抬高 12px；曲柄周期 3.2s，采样 36 个相位，双腿相位差 180°，踏板组反向自转保持水平，脚掌随小腿反向旋转保持水平。车轮 2.8s 一周，另有链节、棋盘路、围巾、尾羽、眼睑、点头、云、海浪、远鸟和速度线。正常模式共 33 个 CSS 动画；@media (prefers-reduced-motion: reduce) 将 SVG 内动画全部移除并隐藏速度线，回退到曲柄约 40°/220° 的静态踩踏姿势。无头 Chrome 实测：--force-prefers-reduced-motion=reduce 时 document.getAnimations() 返回 0、near-crank 计算变换为 40° 基础旋转；定格 t=0/400/800/1200/1600/2000/2400/2800ms 检查双脚均落在各自踏板上；分别以独立 SVG 和 <img> 嵌入渲染确认可显示。\n\n编辑与来源：首次写入（21:29:08）后在同一文件上经过 24 次 edit 调整（修正云朵缩放被动画覆盖的问题与第二只鸟的延迟对象；重做围巾的造型、配色和位置；放大眼睛、收窄腿部、增强接触阴影等），最终编辑完成于 21:33:16，因此 postProcessing=edited。source 为编辑前的首次生成 SVG，编辑完成后从会话记录中的首次写入与关键帧注入原样恢复保存（40349 字节，与首次落盘大小一致）。提交的 artifact 是最终编辑版，之后未再改动。poster 由 artifact 自动转换：去掉所有 animation 声明、@keyframes、reduced-motion 媒体查询与 animation-delay 内联样式，只保留静态基态变换，并把 desc 改为静态说明；无任何几何改动，渲染结果与 artifact 开启 reduced-motion 时逐像素一致。\n\n已知限制：车轮 2.8s、曲柄 3.2s、地面接缝 160px/0.75s 的速度为插画式近似，不构成严格传动比；链节以虚线描边表示；双腿共用同一髋点且远侧腿仅以较暗配色区分并置于车架之后；关键帧为 10° 采样线性插值，两脚在采样点之间有亚像素漂移；CSS transform 行为在当前 Chromium 中验证，未在 Firefox/Safari 实测。另：在当前 Chromium 158 的无头测试中，直接打开、内联和通过 <img> 加载该 SVG 都会响应 prefers-reduced-motion（reduce 下 <img> 的 900ms 与 1600ms 截图逐像素一致，正常模式则不同）；画廊另外在系统减少动态效果时通过 matchMedia 切换到 poster。生成参数未知，留空。"
+  },
+  "artifact": {
+    "path": "pelican-assets/deepseek-v4-1-flash-1214-deepseek-harness-2026-12-14-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 1000,
+    "height": 700,
+    "sha256": "4c833adf176760957ad623c65fa16cfcc2d63b74ac164f1d3cfdae367f6b5edb"
+  },
+  "source": {
+    "path": "pelican-assets/deepseek-v4-1-flash-1214-deepseek-harness-2026-12-14-animated-01-source.svg",
+    "mediaType": "image/svg+xml",
+    "width": 1000,
+    "height": 700,
+    "sha256": "025fb3f2271645e394819dfb0b8c919d0ed7908d8f072423f5709fb64cd25d75"
+  },
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/deepseek-v4-1-flash-1214-deepseek-harness-2026-12-14-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 1000,
+    "height": 700,
+    "sha256": "87adaa4a419e26f756204d4794b4850b3fffb96a546dea1a0b0ad2baf0eebd5b"
+  }
+}
