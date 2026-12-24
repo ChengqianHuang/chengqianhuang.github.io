@@ -1,6 +1,7 @@
 {
   "prompt": "Draw an SVG of a pelican riding a bicycle.",
   "results": [
+    "pelican-results/gemini-hydrogen-medium-antigravity-2026-12-24-animated-01.json",
     "pelican-results/qwen4-max-workbuddy-2026-12-24-animated-01.json",
     "pelican-results/gemini-helium-medium-antigravity-2026-12-24-animated-01.json",
     "pelican-results/step-5-workbuddy-2026-12-24-animated-01.json",
