@@ -31,6 +31,9 @@
     if (window.hljs) {
       el.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
     }
+    // 笔记可以直达长文中的一节，初次导航时正文尚未加载。
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && el.contains(target)) target.scrollIntoView({ behavior: 'instant' });
   } catch (err) {
     el.innerHTML = '<p>文章加载失败。</p><p><a href="/">← 返回首页</a></p>';
     console.error(err);

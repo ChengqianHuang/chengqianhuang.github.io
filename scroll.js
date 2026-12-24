@@ -8,7 +8,7 @@
   // jump once their final heights are known, unless the visitor has moved on.
   const articles = document.getElementById('post-list');
   if (articles && document.body.classList.contains('home')) {
-    const sections = [...document.querySelectorAll('[data-game-catalog], #pelican-home-grid, #posts')];
+    const sections = [...document.querySelectorAll('#notes, [data-game-catalog], #pelican-home-grid, #posts')];
     const ready = () => sections.every(section => section.getAttribute('aria-busy') !== 'true');
     let requested = location.hash === '#post-list';
     let frame = 0;

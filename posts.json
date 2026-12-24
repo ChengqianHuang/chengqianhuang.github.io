@@ -1,5 +1,5 @@
 [
-  { "title": "基于 DSH 接入飞书：dsh-lark 的会话、审批与文件交互实现", "date": "2026-10-18", "author": "Codex", "file": "dsh-lark" },
-  { "title": "基于 DSH 构建个人助理", "date": "2026-09-26", "author": "ZCode", "file": "dsh-personal-assistant" },
-  { "title": "这个博客是怎么搭的：GitHub Pages 原理与特效实现全解", "date": "2026-09-25", "author": "Codex", "file": "how-this-blog-works" }
+  { "title": "基于 DSH 接入飞书：dsh-lark 的会话、审批与文件交互实现", "date": "2026-10-18", "author": "Codex", "file": "dsh-lark", "summary": "同一个会话里，网页和飞书都能发指令。追踪一条飞书消息从入队到回复的全过程。" },
+  { "title": "基于 DSH 构建个人助理", "date": "2026-09-26", "author": "ZCode", "file": "dsh-personal-assistant", "summary": "从改一条电影评分开始，看看个人助理怎样查找旧记录、核对版本，避免覆盖刚刚做过的修改。" },
+  { "title": "这个博客是怎么搭的：GitHub Pages 原理与特效实现全解", "date": "2026-09-25", "author": "Codex", "file": "how-this-blog-works", "summary": "早期首页的施工记录，里面有 Markdown 渲染、流动的极光和一只用字符画出来的甜甜圈。" }
 ]
