@@ -1,0 +1,59 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "kimi-k3-2-flash-workbuddy-2026-12-24-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "Moonshot AI",
+    "name": "Kimi-K3.2-Flash",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "WorkBuddy",
+    "version": "5.13.2",
+    "mode": "agent",
+    "context": "existing-conversation",
+    "tools": [
+      "widget_guidelines",
+      "show_widget",
+      "bash",
+      "python3"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-24T21:52:00+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {},
+    "postProcessing": "edited",
+    "notes": "固定动画测试提示词是本会话第一条用户消息（2026-12-24 21:48 +08:00 之后），首次输出即提交本作品；生成前未读取本仓库 PELICAN.md、schema、校验器或任何既有鹈鹕作品，生成时仅用 Python 计算腿部逆运动学关键帧。会话为 agent 模式并注入了宿主身份文件与跨项目记忆，故 harness.context 如实记为 existing-conversation；generatedAt 为近似分钟。模型名 Kimi-K3.2-Flash 同时由运行时系统提示（This conversation is powered by Kimi-K3.2-Flash）与用户在提交消息中明确指定，具体 API model ID 未独立核实，故 model.id=null、identitySource=system-reported。Harness 版本 5.13.2 取自 /Applications/WorkBuddy.app/Contents/Info.plist 的 CFBundleShortVersionString。\n\n绘制机制：680x440 内联 CSS 动画 SVG，无脚本、无外部资源、无嵌入图片。髋点 (286,208)，五通 (330,300)，曲柄半径 26，大腿 68、小腿 72，Python 计算 16 相位两段式逆运动学（thigh/shin）并反算脚掌角度（foot）保持脚掌水平贴踏板；双腿用 animation-delay:-0.8s 相差 180°。车轮 0.8s 一周顺时针，曲柄与踏板反向自转 1.6s 一周，链条与路面虚线平移；另有车身起伏、围巾摆动与喉囊轻晃。@media (prefers-reduced-motion:reduce) 关闭全部 animation!important，回退到内联静态基态 transform（对应 0% 与远侧 50% 关键帧），双脚停在踏板上。\n\n后处理与来源：原图按宿主 Visualizer 规范使用 var(--foreground)、var(--viz-series-*) 等主题变量且 width=\"100%\"，在 <img> 独立加载时没有宿主变量定义。artifact 仅把 8 个变量替换为固定色值并把尺寸显式化为 680x440，几何与动画规则零改动；原始生成字节原样保留在 source。poster 由 artifact 移除全部 @keyframes、animation 声明和 reduced-motion 媒体查询生成，仅保留 transform-origin:0 0 规则与各关节内联静态角度（与踏板位置一致），无任何动画声明。\n\n已知限制：非全新对话（系统注入记忆与身份）；双腿共用一个髋点，远侧腿用 0.85 不透明度与车架层级区分；16 相位线性插值在关键帧之间与曲柄圆周运动存在轻微近似偏差；生成参数未知留空 {}。已在本地 Chrome 渲染核对画面。"
+  },
+  "artifact": {
+    "path": "pelican-assets/kimi-k3-2-flash-workbuddy-2026-12-24-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 440,
+    "sha256": "2725a9566e1af1cdb000279ad9bcc9d516d643b99aada1d1d1a5fd24e7cae29c"
+  },
+  "source": {
+    "path": "pelican-assets/kimi-k3-2-flash-workbuddy-2026-12-24-animated-01-source.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 440,
+    "sha256": "ef9378cbebf0dd1d1d2ced1802785e97d81041c66663f9ec05caef8d1d59803d"
+  },
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/kimi-k3-2-flash-workbuddy-2026-12-24-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 440,
+    "sha256": "f00fd017d222979462e06c3751f1884226ba22277d3c9cfc522a69600ce86eaa"
+  }
+}
