@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "gemini-hydrogen-medium-antigravity-2026-12-24-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "Google",
+    "name": "Gemini Hydrogen (Medium)",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "Antigravity",
+    "version": null,
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "run_command",
+      "write_file"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-24T22:18:22+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {
+      "effort": "medium"
+    },
+    "postProcessing": "none",
+    "notes": "固定动画测试提示词为新对话首条用户消息。模型标识 Gemini Hydrogen (Medium) 来自 Antigravity 会话设置声明（用户后续提交指令中也说明为 Gemini Hydrogen），底层 API 模型 ID 与 Antigravity 版本号未知，保持 null。\n\n绘制与动画机制：520x380 纯内联 CSS 动画 SVG，无脚本、无外部资源、无嵌入图片。使用 Python 计算两段式逆运动学 8 步关键帧（1.5s 踏频周期，nested thigh -> shin -> foot 分组，远侧腿通过 animation-delay: -0.75s 实现 180° 反相），使双脚在踩踏全程贴合反向保持水平的踏板；双轮（0.9s/圈）与曲柄顺时针旋转，附带海岸背景、飘动云层、滚动路面虚线、微幅身体起伏与飘动围巾。@media (prefers-reduced-motion: reduce) 对全部动画类设置 animation: none !important。artifact 为原始生成 SVG 字节，未做修改；poster 由 artifact 移除 style 块并将 t=0 腿部姿态内联为 SVG transform 属性生成。\n\n验证与限制：通过 XML 解析、validate_pelican.py 与单元测试；未在浏览器中实测帧率。"
+  },
+  "artifact": {
+    "path": "pelican-assets/gemini-hydrogen-medium-antigravity-2026-12-24-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 520,
+    "height": 380,
+    "sha256": "cf16a5612824616431dbc253210200378542bc6855459513c8274918fbd232dc"
+  },
+  "source": null,
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/gemini-hydrogen-medium-antigravity-2026-12-24-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 520,
+    "height": 380,
+    "sha256": "44d85f0ea2f99e3af4998ffbc803d098bc69a0fbb3cea42afb9378b8894de6fc"
+  }
+}
