@@ -1,0 +1,54 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "qwen4-max-workbuddy-2026-12-24-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "Alibaba",
+    "name": "Qwen4-Max",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "WorkBuddy",
+    "version": "5.13.2",
+    "mode": "agent",
+    "context": "existing-conversation",
+    "tools": [
+      "write",
+      "edit",
+      "read",
+      "bash",
+      "view_image"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-24T22:09:43+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 2,
+    "totalAttempts": 2,
+    "selection": "best-of-n",
+    "parameters": {},
+    "postProcessing": "none",
+    "notes": "固定动画提示词是本会话第一条用户消息。会话注入了宿主身份文件与跨项目记忆，因此 harness.context 如实记为 existing-conversation。模型名 Qwen4-Max 由当前系统提示声明、并在提交消息中由用户明确；provider Alibaba 依模型归属记录，未做 API 独立核实，model.id=null，identitySource=system-reported。WorkBuddy 版本 5.13.2 读取自 /Applications/WorkBuddy.app/Contents/Info.plist。\n\n绘制机制：800x500 内联 CSS 动画 SVG，无脚本、外部资源或嵌入图片。图形由自写 Node 生成器（gen-pelican-svg.mjs）程序化绘制，非外部绘图工具或图像模型。前后轮以 1.0125 秒一周顺时针旋转（16T/9T 传动比，曲柄 1.8 秒一周）；曲柄同周期旋转；远近两条腿为髋-膝-踝两杆逆运动学链（大腿 78 / 小腿 82 / 曲柄 38），每圈烘焙 24 个关键帧，踝关节精确落在踏板圆周（数值误差 <1e-6），膝盖恒朝前、无分支跳变；脚掌随踏板平移保持水平；链条与路面虚线按轮速同步左移，身体以 0.9 秒周期轻微起伏。@media (prefers-reduced-motion:reduce) 对全部动画设置 animation:none!important。\n\n两次完整生成：第 1 版动画正确，但 reduced-motion 静止 fallback 有 bug——肢体几何以局部 (0,0) 绘制、仅靠关键帧 translate 定位，animation:none 时塌缩到画布原点（腿脚消失、左上角出现残影）；第 2 版把曲柄 0 度姿态烘焙为基础 transform 属性修复（动画运行时覆盖它，关闭时即正确静止帧），图形本身未改动。选中第 2 版，故 selection=best-of-n、postProcessing=none、source=null。\n\n验证：headless Chrome 渲染曲柄 0/90/270 度静态姿态，核对脚与踏板贴合、膝盖朝前、轮辐同步；把 CSS 动画暂停锁定在 90 度的截图与同角度静态烘焙逐字节一致（MD5 相同），确认关键帧生效；--force-prefers-reduced-motion 渲染为完整静止姿态。poster 由 artifact 仅移除 style 块派生，保留静态初始姿态，不含任何动画声明。推理参数未知。"
+  },
+  "artifact": {
+    "path": "pelican-assets/qwen4-max-workbuddy-2026-12-24-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 500,
+    "sha256": "2d3d22f30448f9c1e16d854cbe5ade8c61cefc3c7b9b3716c01dbab01530565b"
+  },
+  "source": null,
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/qwen4-max-workbuddy-2026-12-24-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 500,
+    "sha256": "d2ba1a4e678fe551424ff445d9e0659057afaefa2bc92c0cec5f6ca47f619609"
+  }
+}
