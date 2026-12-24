@@ -420,3 +420,11 @@ article th { background: var(--code-bg); }
   .site-header nav { gap: 12px; }
   .site-header nav a { font-size: 13px; }
 }
+
+@media (max-width: 680px) {
+  .site-header:has(.site-nav) { padding-block: 11px; }
+  .site-header .container:has(.site-nav) { flex-wrap: wrap; gap: 8px; }
+  .site-header nav.site-nav { width: 100%; gap: 0; justify-content: space-between; }
+  .site-header .site-nav a { font-size: 13px; }
+  .site-nav #theme-toggle { position: absolute; right: 20px; top: 7px; }
+}

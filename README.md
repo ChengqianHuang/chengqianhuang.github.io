@@ -2,6 +2,14 @@
 
 个人技术博客，部署于 GitHub Pages：<https://chengqianhuang.github.io>
 
+## 写开发笔记
+
+从做过的事里挑一个读者能试出来的现象。写清怎么复现、原因或取舍，有现成的关卡、实验记录或长文就附上链接。
+
+在 [notes.json](notes.json) 开头加一条记录，填写唯一的短名 `id`、日期 `date`、作者 `author`、主题 `topic`、标题 `title` 和段落数组 `paragraphs`。可选的 `links` 里每条填 `label` 和 `href`。有交互示例时，`demo` 对应 `post-assets/<demo>/index.html`。
+
+首页直接显示第一条，列出接下来三条的标题，其余收在「更早的笔记」。分享地址是 `/#note-<id>`，发布后保留原来的 `id`。
+
 ## 写新文章
 
 1. 在 `posts/` 下新建 `your-post.md`，开头写 front matter：

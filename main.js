@@ -20,6 +20,7 @@ async function renderPosts() {
       .map(p => `
         <li class="tilt reveal">
           <a href="post.html?post=${encodeURIComponent(p.file.endsWith('.md') ? p.file : p.file + '.md')}">${escapeHtml(p.title)}</a>
+          ${p.summary ? '<p class="post-summary">' + escapeHtml(p.summary) + '</p>' : ''}
           <span class="post-meta">${escapeHtml(p.date)}${p.author ? ' · 作者：' + escapeHtml(p.author) : ''}</span>
         </li>`)
       .join('');

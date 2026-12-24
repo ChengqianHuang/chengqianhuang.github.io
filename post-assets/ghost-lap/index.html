@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>港区环线 · 幽灵车回放</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      background: #112722;
+      color: white;
+      font: 14px -apple-system, "PingFang SC", sans-serif;
+    }
+    .track { width: 100%; height: 100%; display: block; }
+    .modes {
+      position: absolute;
+      display: flex;
+      top: 4vw;
+      left: 4vw;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid #fff3;
+      background: #0c2628e8;
+      border-radius: 9px;
+      box-shadow: 0 2px 6px #091e2226;
+    }
+    button { cursor: pointer; color: inherit; font: inherit; background: none; padding: 0; border: 0; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #ffbf6d; outline-offset: 3px; }
+    .modes button { padding: 7px 12px; border-radius: 6px; font-size: clamp(12px, 2.4vw, 14px); }
+    .modes button[aria-pressed="true"] { background: #f7f5e9; color: #142c29; font-weight: 600; }
+    .controls { display: flex; height: clamp(42px, 10vw, 58px); gap: 3vw; align-items: center; padding: 0 4vw 0 2.4vw; }
+    #play { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 100%; }
+    #play:hover { background: #ffffff20; }
+    input { min-width: 0; flex: 1; accent-color: #ffac64; cursor: pointer; margin: 0; height: 30px; }
+    output { font: 500 clamp(12px, 2.6vw, 15px) ui-monospace, Menlo, monospace; color: #fffbf4; white-space: nowrap; }
+    .speed { color: #adbfbc; font-size: clamp(11px, 2.3vw, 13px); }
+    @media (max-width: 360px) { .modes button { padding: 5px 8px; } .speed { display:none; } }
+  </style>
+</head>
+<body>
+  <svg class="track" viewBox="0 0 800 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="橙色的车沿港区环线过弯，白点表示每隔 0.1 秒记录的车位，浅蓝色的车影标出先前的位置。">
+    <defs>
+      <pattern id="grass" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+        <rect width="160" height="160" fill="#7aaa82"/>
+        <rect width="80" height="160" fill="#6da17c"/>
+        <path d="M0 0V160M80 0V160" stroke="#214c3d" opacity=".1" stroke-width="3"/>
+      </pattern>
+      <pattern id="paint" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <rect width="30" height="30" fill="#307974"/>
+        <path d="M6 0V30" stroke="#5caca0" stroke-width="10"/>
+      </pattern>
+      <linearGradient id="tar" x2=".7" y2="1">
+        <stop stop-color="#344852"/>
+        <stop offset=".8" stop-color="#26353c"/>
+      </linearGradient>
+      <linearGradient id="bodywork" x2="0" y2="1">
+        <stop stop-color="#ffd684"/>
+        <stop offset=".16" stop-color="#ff963b"/>
+        <stop offset=".56" stop-color="#fa6023"/>
+        <stop offset=".9" stop-color="#d73815"/>
+        <stop offset="1" stop-color="#91280e"/>
+      </linearGradient>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <path id="turn" d="M-160 325 C90 325 231 315 382 254 S632 126 746 8 L900 -134"/>
+      <g id="tree">
+        <ellipse cx="15" cy="21" rx="32" ry="27" fill="#122d2e" opacity=".34"/>
+        <path fill="#245448" d="M-30 6L-24 -20L0 -29L27 -15L32 8L17 29L-9 31Z"/>
+        <path fill="#39775a" d="M-31 -5L-16 -26L7 -32L27 -15L22 8L1 20L-20 14Z"/>
+        <path fill="#569265" d="M-28 -12L-16 -26L7 -32L16 -22L-1 -16L-8 -3Z"/>
+        <path fill="#3f845f" d="M8 -11L24 -18L21 4L-1 10Z"/>
+      </g>
+      <path id="shell" d="M-54 -23 Q-42 -28 -21 -25 L13 -24 Q43 -28 53 -17 Q59 0 53 17 Q43 28 13 24 L-21 25 Q-42 28 -54 23 Q-59 0 -54 -23Z"/>
+      <path id="glass" d="M-36 -16 Q-9 -26 17 -18 L26 -13 Q31 0 26 13 L17 18 Q-10 26 -36 16Z"/>
+      <g id="ghost">
+        <use href="#shell" fill="#6de5dc" fill-opacity=".35" stroke="#96fff8" stroke-width="2"/>
+        <use href="#glass" fill="none" stroke="#a1fff3" stroke-width="1.6"/>
+        <path d="M-17 -17L-19 17H8L11 0L8 -17Z M-50 -22V22 M36 -15L49 -12 M36 15L49 12" fill="none" stroke="#a1fff3" stroke-width="2"/>
+      </g>
+      <g id="car">
+        <use href="#shell" transform="translate(0 6) scale(1.04)" fill="#081315" opacity=".55"/>
+        <use href="#shell" fill="url(#bodywork)" stroke="#551f0d" stroke-width="1.8"/>
+        <path d="M-54 -19Q-45 -24 -24 -22L22 -21Q38 -24 48 -18" fill="none" stroke="#ffcf86" stroke-width="2"/>
+        <path d="M-55 -6H55V6H-55Z" fill="#fff2d6"/>
+        <path d="M-55 0H55" stroke="#e45c26" stroke-width="2.3"/>
+        <path d="M10 -18L18 -30L23 -30L21 -26L15 -19M10 18L18 30H23L21 26L15 19" fill="#fa8324" stroke="#542914"/>
+        <use href="#glass" fill="#101f29" stroke="#ffbb60" stroke-width="1"/>
+        <path d="M-33 -14L-22 -16V16L-33 14ZM11 -16L24 -12Q28 0 24 12L11 16Q16 0 11 -16" fill="#2e4656"/>
+        <path d="M13 -14L23 -11L25 -4L14 -7ZM-33 -13L-25 -15L-26 -9L-33 -5" fill="#608294"/>
+        <rect x="-20" y="-16" width="30" height="32" rx="5" fill="#ff6d22"/>
+        <path d="M-20 -6H10V6H-20Z" fill="#fff2d6"/>
+        <path d="M-20 0H10" stroke="#e45c26" stroke-width="2.3"/>
+        <path d="M32 -13L42 -12M32 13L42 12M-42 -15V15" fill="none" stroke="#7e240f" stroke-width="3"/>
+        <path d="M47 -20L50 -10M47 20L50 10" stroke="#fff6b0" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-55" y="-25" width="8" height="50" rx="2" fill="#111e24"/>
+        <path d="M-52 -22V22" stroke="#587580" stroke-width="2"/>
+        <path d="M-55 -18V-8M-55 18V8" stroke="#ff4534" stroke-width="3"/>
+      </g>
+    </defs>
+    <rect width="800" height="430" fill="url(#grass)"/>
+    <g fill="none">
+      <use href="#turn" stroke="#143d38" stroke-width="392"/>
+      <use href="#turn" stroke="#dce3c8" stroke-width="382"/>
+      <use href="#turn" stroke="#307974" stroke-width="369"/>
+      <use href="#turn" stroke="url(#paint)" stroke-width="346"/>
+      <use href="#turn" stroke="#205d5a" stroke-width="294"/>
+      <use href="#turn" stroke="#f5edd5" stroke-width="281"/>
+      <use href="#turn" stroke="#d65738" stroke-width="279" stroke-dasharray="31 31"/>
+      <use href="#turn" stroke="#23313a" stroke-width="237"/>
+      <use href="#turn" stroke="#dddcc9" stroke-width="220"/>
+      <use href="#turn" stroke="url(#tar)" stroke-width="211"/>
+      <g stroke="#0d191e" opacity=".23">
+        <use href="#turn" stroke-width="67"/>
+        <use href="#turn" stroke="url(#tar)" stroke-width="44"/>
+        <path d="M-10 349Q551 373 848 -68M-20 373Q551 396 866 -55" stroke-width="5"/>
+        <path d="M30 280Q489 285 794 -91M6 251Q489 262 779 -116" stroke-width="4"/>
+      </g>
+      <use href="#turn" stroke="#f0ebd6" stroke-width="2" opacity=".42" stroke-dasharray="6 9"/>
+    </g>
+    <g>
+      <use href="#tree" transform="translate(6 54) scale(1.7)"/>
+      <use href="#tree" transform="translate(114 -18) scale(1.7)"/>
+      <use href="#tree" transform="translate(225 17) scale(1.45)"/>
+      <use href="#tree" transform="translate(296 -8) scale(1.22)"/>
+      <use href="#tree" transform="translate(365 9) scale(.72)"/>
+      <use href="#tree" transform="translate(629 433) scale(1.35)"/>
+      <use href="#tree" transform="translate(712 401) scale(1.65)"/>
+      <use href="#tree" transform="translate(776 330) scale(1.5)"/>
+      <use href="#tree" transform="translate(800 422) scale(1.3)"/>
+    </g>
+    <rect width="800" height="430" filter="url(#grain)" opacity=".14" style="mix-blend-mode:overlay"/>
+    <g id="samples" fill="#fdf2c9"></g>
+    <use href="#ghost" id="earlier" opacity=".43"/>
+    <use href="#ghost" id="previous" opacity=".8"/>
+    <use href="#car" id="current"/>
+  </svg>
+  <div class="modes" role="group" aria-label="回放方式">
+    <button id="smooth" aria-pressed="true">插值回放</button>
+    <button id="raw" aria-pressed="false">原始采样</button>
+  </div>
+  <div class="controls">
+    <button id="play" aria-label="播放回放">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path id="icon" d="M6 4L20 12L6 20Z"/>
+      </svg>
+    </button>
+    <input type="range" id="scrub" aria-label="回放时间（秒）" min="7.8" max="9.5" step="0.01" value="8.65">
+    <output for="scrub" id="time" aria-live="off">8.65 s</output>
+    <span class="speed">0.5×</span>
+  </div>
+  <script src="replay.js"></script>
+</body>
+</html>
