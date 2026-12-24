@@ -1,0 +1,886 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Pelican Riding a Bicycle</title>
+  <desc id="desc">An animated illustration of a cheerful pelican pedaling a coral-red bicycle along a sunny coastal road, with spinning wheels, turning pedals, moving chain, fluttering scarf, and drifting clouds. Respects prefers-reduced-motion.</desc>
+
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9E3F5"/>
+      <stop offset="58%" stop-color="#E1F2F7"/>
+      <stop offset="100%" stop-color="#FDF1D4"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7CE" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#FFE48A" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFE48A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6CB9C9"/>
+      <stop offset="100%" stop-color="#4A99AD"/>
+    </linearGradient>
+
+    <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6E7885"/>
+      <stop offset="100%" stop-color="#4C5561"/>
+    </linearGradient>
+
+    <linearGradient id="bodyGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F6F3EC"/>
+      <stop offset="100%" stop-color="#D7E2E9"/>
+    </linearGradient>
+
+    <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#F7C948"/>
+      <stop offset="85%" stop-color="#EEAA2B"/>
+      <stop offset="100%" stop-color="#DE6B35"/>
+    </linearGradient>
+
+    <linearGradient id="pouchGrad" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#F6B254"/>
+      <stop offset="100%" stop-color="#E47E2B"/>
+    </linearGradient>
+
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#879CAC"/>
+      <stop offset="65%" stop-color="#5B7080"/>
+      <stop offset="100%" stop-color="#3B4B59"/>
+    </linearGradient>
+
+    <clipPath id="sceneClip">
+      <rect x="0" y="0" width="800" height="500"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    /* -----------------------------------------------------------
+       Motion classes (all smoothly disabled under reduced motion)
+       ----------------------------------------------------------- */
+    .wheel-spin {
+      animation: spin-cw 0.63s linear infinite;
+      transform-origin: 0px 0px;
+    }
+
+    .crank-spin {
+      animation: spin-cw 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+
+    .pedal-level {
+      animation: spin-ccw 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+
+    .chain-top-move {
+      animation: chain-forward 0.45s linear infinite;
+    }
+
+    .chain-bot-move {
+      animation: chain-backward 0.45s linear infinite;
+    }
+
+    .leg-near-thigh {
+      transform: rotate(15.66deg);
+      animation: leg-near-thigh 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+    .leg-near-shin {
+      transform: rotate(71.53deg);
+      animation: leg-near-shin 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+    .leg-near-foot {
+      transform: rotate(-89.59deg);
+      animation: leg-near-foot 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+
+    .leg-far-thigh {
+      transform: rotate(34.26deg);
+      animation: leg-far-thigh 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+    .leg-far-shin {
+      transform: rotate(97.72deg);
+      animation: leg-far-shin 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+    .leg-far-foot {
+      transform: rotate(-129.58deg);
+      animation: leg-far-foot 1.2s linear infinite;
+      transform-origin: 0px 0px;
+    }
+
+    .pelican-bob {
+      animation: body-bob 0.6s ease-in-out infinite;
+    }
+
+    .pouch-jiggle {
+      animation: pouch-bounce 0.6s ease-in-out infinite;
+      transform-origin: 432px 136px;
+    }
+
+    .scarf-wave {
+      animation: scarf-flutter 0.55s ease-in-out infinite alternate;
+      transform-origin: 392px 168px;
+    }
+
+    .road-dashes {
+      animation: road-scroll 0.9s linear infinite;
+    }
+
+    .grass-scroll {
+      animation: grass-scroll 4.5s linear infinite;
+    }
+
+    .cloud-slow {
+      animation: cloud-drift-slow 34s linear infinite;
+    }
+
+    .cloud-fast {
+      animation: cloud-drift-fast 22s linear infinite;
+    }
+
+    .shadow-pulse {
+      animation: shadow-breathe 0.6s ease-in-out infinite;
+      transform-origin: 400px 410px;
+    }
+
+    .sea-shimmer {
+      animation: sea-drift 3.2s ease-in-out infinite alternate;
+    }
+
+    .fish-bob {
+      animation: fish-jiggle 0.6s ease-in-out infinite;
+      transform-origin: 515px 190px;
+    }
+
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-ccw {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+
+    @keyframes chain-forward {
+      from { stroke-dashoffset: 16; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    @keyframes chain-backward {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: 16; }
+    }
+
+    @keyframes body-bob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-3.5px) rotate(-0.6deg); }
+    }
+
+    @keyframes pouch-bounce {
+      0%, 100% { transform: scaleY(1); }
+      50%      { transform: scaleY(1.06); }
+    }
+
+    @keyframes scarf-flutter {
+      0%   { transform: rotate(-4deg) skewX(0deg); }
+      100% { transform: rotate(6deg) skewX(-6deg); }
+    }
+
+    @keyframes road-scroll {
+      from { transform: translateX(0px); }
+      to   { transform: translateX(-160px); }
+    }
+
+    @keyframes grass-scroll {
+      from { transform: translateX(0px); }
+      to   { transform: translateX(-800px); }
+    }
+
+    @keyframes cloud-drift-slow {
+      from { transform: translateX(0px); }
+      to   { transform: translateX(-920px); }
+    }
+
+    @keyframes cloud-drift-fast {
+      from { transform: translateX(0px); }
+      to   { transform: translateX(-920px); }
+    }
+
+    @keyframes shadow-breathe {
+      0%, 100% { transform: scaleX(1); opacity: 0.22; }
+      50%      { transform: scaleX(0.97); opacity: 0.18; }
+    }
+
+    @keyframes sea-drift {
+      from { transform: translateX(-10px); }
+      to   { transform: translateX(10px); }
+    }
+
+    @keyframes fish-jiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(5deg); }
+    }
+
+    @keyframes leg-near-thigh {
+  0.00% { transform: rotate(15.66deg); }
+  4.17% { transform: rotate(21.80deg); }
+  8.33% { transform: rotate(27.72deg); }
+  12.50% { transform: rotate(32.98deg); }
+  16.67% { transform: rotate(37.18deg); }
+  20.83% { transform: rotate(40.06deg); }
+  25.00% { transform: rotate(41.59deg); }
+  29.17% { transform: rotate(41.91deg); }
+  33.33% { transform: rotate(41.20deg); }
+  37.50% { transform: rotate(39.61deg); }
+  41.67% { transform: rotate(37.20deg); }
+  45.83% { transform: rotate(33.99deg); }
+  50.00% { transform: rotate(29.92deg); }
+  54.17% { transform: rotate(24.95deg); }
+  58.33% { transform: rotate(19.15deg); }
+  62.50% { transform: rotate(12.77deg); }
+  66.67% { transform: rotate(6.44deg); }
+  70.83% { transform: rotate(1.07deg); }
+  75.00% { transform: rotate(-2.49deg); }
+  79.17% { transform: rotate(-3.78deg); }
+  83.33% { transform: rotate(-2.83deg); }
+  87.50% { transform: rotate(0.03deg); }
+  91.67% { transform: rotate(4.36deg); }
+  95.83% { transform: rotate(9.71deg); }
+  100.00% { transform: rotate(15.66deg); }
+}
+
+@keyframes leg-near-shin {
+  0.00% { transform: rotate(71.53deg); }
+  4.17% { transform: rotate(64.14deg); }
+  8.33% { transform: rotate(57.96deg); }
+  12.50% { transform: rotate(53.60deg); }
+  16.67% { transform: rotate(51.63deg); }
+  20.83% { transform: rotate(52.37deg); }
+  25.00% { transform: rotate(55.70deg); }
+  29.17% { transform: rotate(61.13deg); }
+  33.33% { transform: rotate(68.03deg); }
+  37.50% { transform: rotate(75.85deg); }
+  41.67% { transform: rotate(84.08deg); }
+  45.83% { transform: rotate(92.32deg); }
+  50.00% { transform: rotate(100.17deg); }
+  54.17% { transform: rotate(107.21deg); }
+  58.33% { transform: rotate(112.97deg); }
+  62.50% { transform: rotate(116.96deg); }
+  66.67% { transform: rotate(118.73deg); }
+  70.83% { transform: rotate(118.06deg); }
+  75.00% { transform: rotate(115.05deg); }
+  79.17% { transform: rotate(110.04deg); }
+  83.33% { transform: rotate(103.53deg); }
+  87.50% { transform: rotate(95.99deg); }
+  91.67% { transform: rotate(87.88deg); }
+  95.83% { transform: rotate(79.59deg); }
+  100.00% { transform: rotate(71.53deg); }
+}
+
+@keyframes leg-near-foot {
+  0.00% { transform: rotate(-89.59deg); }
+  4.17% { transform: rotate(-87.13deg); }
+  8.33% { transform: rotate(-85.57deg); }
+  12.50% { transform: rotate(-85.17deg); }
+  16.67% { transform: rotate(-86.20deg); }
+  20.83% { transform: rotate(-88.81deg); }
+  25.00% { transform: rotate(-92.91deg); }
+  29.17% { transform: rotate(-98.18deg); }
+  33.33% { transform: rotate(-104.23deg); }
+  37.50% { transform: rotate(-110.65deg); }
+  41.67% { transform: rotate(-117.01deg); }
+  45.83% { transform: rotate(-122.86deg); }
+  50.00% { transform: rotate(-127.70deg); }
+  54.17% { transform: rotate(-130.99deg); }
+  58.33% { transform: rotate(-132.24deg); }
+  62.50% { transform: rotate(-131.13deg); }
+  66.67% { transform: rotate(-127.77deg); }
+  70.83% { transform: rotate(-122.75deg); }
+  75.00% { transform: rotate(-116.95deg); }
+  79.17% { transform: rotate(-111.12deg); }
+  83.33% { transform: rotate(-105.69deg); }
+  87.50% { transform: rotate(-100.82deg); }
+  91.67% { transform: rotate(-96.51deg); }
+  95.83% { transform: rotate(-92.75deg); }
+  100.00% { transform: rotate(-89.59deg); }
+}
+
+    @keyframes leg-far-thigh {
+  0.00% { transform: rotate(34.26deg); }
+  4.17% { transform: rotate(29.46deg); }
+  8.33% { transform: rotate(23.82deg); }
+  12.50% { transform: rotate(17.55deg); }
+  16.67% { transform: rotate(11.20deg); }
+  20.83% { transform: rotate(5.62deg); }
+  25.00% { transform: rotate(1.69deg); }
+  29.17% { transform: rotate(-0.05deg); }
+  33.33% { transform: rotate(0.48deg); }
+  37.50% { transform: rotate(3.00deg); }
+  41.67% { transform: rotate(7.08deg); }
+  45.83% { transform: rotate(12.28deg); }
+  50.00% { transform: rotate(18.17deg); }
+  54.17% { transform: rotate(24.35deg); }
+  58.33% { transform: rotate(30.39deg); }
+  62.50% { transform: rotate(35.86deg); }
+  66.67% { transform: rotate(40.32deg); }
+  70.83% { transform: rotate(43.47deg); }
+  75.00% { transform: rotate(45.22deg); }
+  79.17% { transform: rotate(45.69deg); }
+  83.33% { transform: rotate(45.09deg); }
+  87.50% { transform: rotate(43.59deg); }
+  91.67% { transform: rotate(41.28deg); }
+  95.83% { transform: rotate(38.18deg); }
+  100.00% { transform: rotate(34.26deg); }
+}
+
+@keyframes leg-far-shin {
+  0.00% { transform: rotate(97.72deg); }
+  4.17% { transform: rotate(105.01deg); }
+  8.33% { transform: rotate(111.10deg); }
+  12.50% { transform: rotate(115.50deg); }
+  16.67% { transform: rotate(117.76deg); }
+  20.83% { transform: rotate(117.61deg); }
+  25.00% { transform: rotate(115.06deg); }
+  29.17% { transform: rotate(110.42deg); }
+  33.33% { transform: rotate(104.16deg); }
+  37.50% { transform: rotate(96.76deg); }
+  41.67% { transform: rotate(88.67deg); }
+  45.83% { transform: rotate(80.31deg); }
+  50.00% { transform: rotate(72.06deg); }
+  54.17% { transform: rotate(64.37deg); }
+  58.33% { transform: rotate(57.75deg); }
+  62.50% { transform: rotate(52.83deg); }
+  66.67% { transform: rotate(50.24deg); }
+  70.83% { transform: rotate(50.42deg); }
+  75.00% { transform: rotate(53.32deg); }
+  79.17% { transform: rotate(58.49deg); }
+  83.33% { transform: rotate(65.27deg); }
+  87.50% { transform: rotate(73.06deg); }
+  91.67% { transform: rotate(81.34deg); }
+  95.83% { transform: rotate(89.70deg); }
+  100.00% { transform: rotate(97.72deg); }
+}
+
+@keyframes leg-far-foot {
+  0.00% { transform: rotate(-129.58deg); }
+  4.17% { transform: rotate(-133.29deg); }
+  8.33% { transform: rotate(-135.04deg); }
+  12.50% { transform: rotate(-134.46deg); }
+  16.67% { transform: rotate(-131.57deg); }
+  20.83% { transform: rotate(-126.85deg); }
+  25.00% { transform: rotate(-121.14deg); }
+  29.17% { transform: rotate(-115.23deg); }
+  33.33% { transform: rotate(-109.64deg); }
+  37.50% { transform: rotate(-104.55deg); }
+  41.67% { transform: rotate(-100.02deg); }
+  45.83% { transform: rotate(-96.03deg); }
+  50.00% { transform: rotate(-92.63deg); }
+  54.17% { transform: rotate(-89.89deg); }
+  58.33% { transform: rotate(-88.02deg); }
+  62.50% { transform: rotate(-87.28deg); }
+  66.67% { transform: rotate(-87.97deg); }
+  70.83% { transform: rotate(-90.27deg); }
+  75.00% { transform: rotate(-94.15deg); }
+  79.17% { transform: rotate(-99.32deg); }
+  83.33% { transform: rotate(-105.36deg); }
+  87.50% { transform: rotate(-111.85deg); }
+  91.67% { transform: rotate(-118.36deg); }
+  95.83% { transform: rotate(-124.43deg); }
+  100.00% { transform: rotate(-129.58deg); }
+}
+
+    /* -----------------------------------------------------------
+       Accessibility: respect prefers-reduced-motion
+       ----------------------------------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      .wheel-spin,
+      .crank-spin,
+      .pedal-level,
+      .chain-top-move,
+      .chain-bot-move,
+      .leg-near-thigh,
+      .leg-near-shin,
+      .leg-near-foot,
+      .leg-far-thigh,
+      .leg-far-shin,
+      .leg-far-foot,
+      .pelican-bob,
+      .pouch-jiggle,
+      .scarf-wave,
+      .road-dashes,
+      .grass-scroll,
+      .cloud-slow,
+      .cloud-fast,
+      .shadow-pulse,
+      .sea-shimmer,
+      .fish-bob {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <g clip-path="url(#sceneClip)">
+    <!-- Sky background -->
+    <rect width="800" height="500" fill="url(#skyGrad)"/>
+
+    <!-- Sun -->
+    <circle cx="668" cy="96" r="88" fill="url(#sunGlow)"/>
+    <circle cx="668" cy="96" r="34" fill="#FFF2B2"/>
+
+    <!-- Distant slow clouds -->
+    <g class="cloud-slow" opacity="0.88">
+      <g transform="translate(150, 82)">
+        <ellipse cx="0" cy="0" rx="46" ry="18" fill="#FFFFFF"/>
+        <ellipse cx="-24" cy="4" rx="26" ry="14" fill="#FFFFFF"/>
+        <ellipse cx="26" cy="5" rx="28" ry="14" fill="#FFFFFF"/>
+      </g>
+      <g transform="translate(520, 128)">
+        <ellipse cx="0" cy="0" rx="38" ry="14" fill="#FFFFFF"/>
+        <ellipse cx="-20" cy="3" rx="22" ry="11" fill="#FFFFFF"/>
+        <ellipse cx="22" cy="4" rx="22" ry="11" fill="#FFFFFF"/>
+      </g>
+      <!-- Repeat offset by +920 for seamless wrap -->
+      <g transform="translate(1070, 82)">
+        <ellipse cx="0" cy="0" rx="46" ry="18" fill="#FFFFFF"/>
+        <ellipse cx="-24" cy="4" rx="26" ry="14" fill="#FFFFFF"/>
+        <ellipse cx="26" cy="5" rx="28" ry="14" fill="#FFFFFF"/>
+      </g>
+      <g transform="translate(1440, 128)">
+        <ellipse cx="0" cy="0" rx="38" ry="14" fill="#FFFFFF"/>
+        <ellipse cx="-20" cy="3" rx="22" ry="11" fill="#FFFFFF"/>
+        <ellipse cx="22" cy="4" rx="22" ry="11" fill="#FFFFFF"/>
+      </g>
+    </g>
+
+    <!-- Closer faster cloud -->
+    <g class="cloud-fast" opacity="0.95">
+      <g transform="translate(360, 58)">
+        <ellipse cx="0" cy="0" rx="54" ry="20" fill="#FFFFFF"/>
+        <ellipse cx="-30" cy="5" rx="30" ry="14" fill="#FFFFFF"/>
+        <ellipse cx="32" cy="6" rx="32" ry="14" fill="#FFFFFF"/>
+      </g>
+      <g transform="translate(1280, 58)">
+        <ellipse cx="0" cy="0" rx="54" ry="20" fill="#FFFFFF"/>
+        <ellipse cx="-30" cy="5" rx="30" ry="14" fill="#FFFFFF"/>
+        <ellipse cx="32" cy="6" rx="32" ry="14" fill="#FFFFFF"/>
+      </g>
+    </g>
+
+    <!-- Distant coastal hills -->
+    <path d="M 0,318 Q 110,275 240,310 T 520,305 T 800,312 L 800,350 L 0,350 Z" fill="#C7DCE0" opacity="0.7"/>
+
+    <!-- Tiny distant lighthouse -->
+    <g transform="translate(108, 266)" opacity="0.85">
+      <polygon points="-7,36 7,36 4,6 -4,6" fill="#F9F5EB" stroke="#B7C4CA" stroke-width="1"/>
+      <polygon points="-5.5,24 5.5,24 4.8,17 -4.8,17" fill="#E0533C"/>
+      <rect x="-5" y="1" width="10" height="6" rx="1" fill="#3B4650"/>
+      <polygon points="-6,1 6,1 0,-6" fill="#E0533C"/>
+    </g>
+
+    <!-- Sea band -->
+    <rect x="0" y="316" width="800" height="44" fill="url(#seaGrad)"/>
+    <g class="sea-shimmer" stroke="#A6DCE5" stroke-width="2" stroke-linecap="round" opacity="0.65">
+      <line x1="60" y1="328" x2="115" y2="328"/>
+      <line x1="210" y1="336" x2="275" y2="336"/>
+      <line x1="395" y1="325" x2="450" y2="325"/>
+      <line x1="590" y1="334" x2="665" y2="334"/>
+      <line x1="705" y1="346" x2="760" y2="346"/>
+      <line x1="125" y1="348" x2="178" y2="348"/>
+    </g>
+
+    <!-- Warm coastal sand / verge -->
+    <rect x="0" y="356" width="800" height="49" fill="#E8D8B5"/>
+    <path d="M 0,356 Q 100,349 200,356 T 400,356 T 600,356 T 800,356 L 800,368 L 0,368 Z" fill="#F2E6CA"/>
+
+    <!-- Scrolling coastal grass tufts along verge -->
+    <g class="grass-scroll" fill="#7DA87B">
+      <path d="M 90,398 Q 92,385 84,380 Q 94,384 96,398 Q 99,383 108,379 Q 100,387 100,398 Z"/>
+      <path d="M 330,398 Q 332,386 325,382 Q 334,386 336,398 Q 339,386 346,383 Q 340,389 340,398 Z"/>
+      <path d="M 610,398 Q 612,384 603,379 Q 614,383 616,398 Q 620,382 629,378 Q 621,387 621,398 Z"/>
+      <!-- Repeated +800 for seamless wrap -->
+      <path d="M 890,398 Q 892,385 884,380 Q 894,384 896,398 Q 899,383 908,379 Q 900,387 900,398 Z"/>
+      <path d="M 1130,398 Q 1132,386 1125,382 Q 1134,386 1136,398 Q 1139,386 1146,383 Q 1140,389 1140,398 Z"/>
+      <path d="M 1410,398 Q 1412,384 1403,379 Q 1414,383 1416,398 Q 1420,382 1429,378 Q 1421,387 1421,398 Z"/>
+    </g>
+
+    <!-- Road surface -->
+    <rect x="0" y="398" width="800" height="7" fill="#9AA4AF"/>
+    <rect x="0" y="405" width="800" height="95" fill="url(#roadGrad)"/>
+
+    <!-- Moving road dashes -->
+    <g class="road-dashes" fill="#F2EAD3" opacity="0.8">
+      <rect x="0" y="446" width="76" height="8" rx="4"/>
+      <rect x="160" y="446" width="76" height="8" rx="4"/>
+      <rect x="320" y="446" width="76" height="8" rx="4"/>
+      <rect x="480" y="446" width="76" height="8" rx="4"/>
+      <rect x="640" y="446" width="76" height="8" rx="4"/>
+      <rect x="800" y="446" width="76" height="8" rx="4"/>
+      <rect x="960" y="446" width="76" height="8" rx="4"/>
+    </g>
+
+    <!-- Subtle ground shadow under the bike -->
+    <ellipse class="shadow-pulse" cx="400" cy="410" rx="198" ry="11" fill="#1F2730" opacity="0.22"/>
+
+    <!-- =======================================================
+         LAYER 1: Far leg & far pedal crank (behind bike frame)
+         ======================================================= -->
+    <g transform="translate(378.0, 344.0)">
+      <g class="crank-spin">
+        <g transform="rotate(180)">
+          <line x1="0" y1="0" x2="36.0" y2="0" stroke="#78838F" stroke-width="7" stroke-linecap="round"/>
+          <g transform="translate(36.0, 0)">
+            <g class="pedal-level">
+              <g transform="rotate(-180)">
+                <rect x="-13" y="-3.5" width="26" height="7" rx="3" fill="#2A3038"/>
+                <rect x="-9" y="-1.5" width="18" height="2" rx="1" fill="#E69E3B"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(326.0, 218.0)">
+      <g class="leg-far-thigh">
+        <!-- Thigh -->
+        <line x1="0" y1="0" x2="93.0" y2="0" stroke="#CC651E" stroke-width="10.5" stroke-linecap="round"/>
+        <line x1="6" y1="-2" x2="85.0" y2="-2" stroke="#F09B5E" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+        <!-- Knee joint -->
+        <circle cx="93.0" cy="0" r="5.5" fill="#CC651E"/>
+        <g transform="translate(93.0, 0)">
+          <g class="leg-far-shin">
+            <!-- Shin -->
+            <line x1="0" y1="0" x2="91.0" y2="0" stroke="#CC651E" stroke-width="8.5" stroke-linecap="round"/>
+            <line x1="6" y1="-1.5" x2="85.0" y2="-1.5" stroke="#F09B5E" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+            <g transform="translate(91.0, 0)">
+              <g class="leg-far-foot">
+                <!-- Webbed pelican foot resting on pedal -->
+                <path d="M -9,0 C -10,-4 -4,-6 3,-4 L 22,0 C 26,1 27,5 22,7 L 14,6 L 8,9 L 1,6 L -8,5 C -11,4 -11,2 -9,0 Z"
+                      fill="#CC651E" stroke="#994610" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- Toe webbing lines -->
+                <line x1="2" y1="0" x2="18" y2="2" stroke="#994610" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+                <line x1="2" y1="2" x2="13" y2="6" stroke="#994610" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- =======================================================
+         LAYER 2: Bicycle wheels & fenders
+         ======================================================= -->
+    <g transform="translate(255.0, 337.0)">
+      <g class="wheel-spin">
+        <!-- Outer rubber tire -->
+        <circle cx="0" cy="0" r="68.0" fill="none" stroke="#2B313C" stroke-width="10"/>
+        <circle cx="0" cy="0" r="72.5" fill="none" stroke="#1E232B" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <!-- Whitewall tire stripe -->
+        <circle cx="0" cy="0" r="60.5" fill="none" stroke="#F6F0E4" stroke-width="6"/>
+        <!-- Metallic rim -->
+        <circle cx="0" cy="0" r="52.0" fill="none" stroke="#CBD4DC" stroke-width="4.5"/>
+        <circle cx="0" cy="0" r="50.0" fill="none" stroke="#8E9BA6" stroke-width="1"/>
+        <!-- Spokes & reflector -->
+        <line x1="9.00" y1="0.00" x2="50.50" y2="0.00" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="7.79" y1="4.50" x2="43.73" y2="25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="4.50" y1="7.79" x2="25.25" y2="43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="0.00" y1="9.00" x2="0.00" y2="50.50" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-4.50" y1="7.79" x2="-25.25" y2="43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-7.79" y1="4.50" x2="-43.73" y2="25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-9.00" y1="0.00" x2="-50.50" y2="0.00" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-7.79" y1="-4.50" x2="-43.73" y2="-25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-4.50" y1="-7.79" x2="-25.25" y2="-43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-0.00" y1="-9.00" x2="-0.00" y2="-50.50" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="4.50" y1="-7.79" x2="25.25" y2="-43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="7.79" y1="-4.50" x2="43.73" y2="-25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="0" y1="-50" x2="0" y2="-40" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-6" y="25" width="12" height="6" rx="2" fill="#F29E38" stroke="#C77019" stroke-width="1"/>
+        <!-- rear spokes -->
+        <!-- Center hub -->
+        <circle cx="0" cy="0" r="9.0" fill="#E6ECEF" stroke="#5E6A75" stroke-width="2"/>
+        <circle cx="0" cy="0" r="3.6" fill="#5E6A75"/>
+      </g>
+    </g>
+    <g transform="translate(545.0, 337.0)">
+      <g class="wheel-spin">
+        <!-- Outer rubber tire -->
+        <circle cx="0" cy="0" r="68.0" fill="none" stroke="#2B313C" stroke-width="10"/>
+        <circle cx="0" cy="0" r="72.5" fill="none" stroke="#1E232B" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <!-- Whitewall tire stripe -->
+        <circle cx="0" cy="0" r="60.5" fill="none" stroke="#F6F0E4" stroke-width="6"/>
+        <!-- Metallic rim -->
+        <circle cx="0" cy="0" r="52.0" fill="none" stroke="#CBD4DC" stroke-width="4.5"/>
+        <circle cx="0" cy="0" r="50.0" fill="none" stroke="#8E9BA6" stroke-width="1"/>
+        <!-- Spokes & reflector -->
+        <line x1="9.00" y1="0.00" x2="50.50" y2="0.00" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="7.79" y1="4.50" x2="43.73" y2="25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="4.50" y1="7.79" x2="25.25" y2="43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="0.00" y1="9.00" x2="0.00" y2="50.50" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-4.50" y1="7.79" x2="-25.25" y2="43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-7.79" y1="4.50" x2="-43.73" y2="25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-9.00" y1="0.00" x2="-50.50" y2="0.00" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-7.79" y1="-4.50" x2="-43.73" y2="-25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-4.50" y1="-7.79" x2="-25.25" y2="-43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="-0.00" y1="-9.00" x2="-0.00" y2="-50.50" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="4.50" y1="-7.79" x2="25.25" y2="-43.73" stroke="#B9C5CF" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="7.79" y1="-4.50" x2="43.73" y2="-25.25" stroke="#DCE4EA" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="0" y1="-50" x2="0" y2="-40" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-6" y="25" width="12" height="6" rx="2" fill="#F29E38" stroke="#C77019" stroke-width="1"/>
+        <!-- front spokes -->
+        <!-- Center hub -->
+        <circle cx="0" cy="0" r="9.0" fill="#E6ECEF" stroke="#5E6A75" stroke-width="2"/>
+        <circle cx="0" cy="0" r="3.6" fill="#5E6A75"/>
+      </g>
+    </g>
+
+    <!-- Fenders -->
+    <path d="M 181.0,333.0 A 74,74 0 0 1 321.0,304.0"
+          fill="none" stroke="#F6F0E4" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 181.0,333.0 A 74,74 0 0 1 321.0,304.0"
+          fill="none" stroke="#E0533C" stroke-width="2.5" stroke-linecap="round"/>
+
+    <path d="M 481.0,300.0 A 74,74 0 0 1 616.0,317.0"
+          fill="none" stroke="#F6F0E4" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 481.0,300.0 A 74,74 0 0 1 616.0,317.0"
+          fill="none" stroke="#E0533C" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- =======================================================
+         LAYER 3: Drivetrain (chain, rear cog, chainring)
+         ======================================================= -->
+    <!-- Moving chain lines -->
+    <path d="M 255.0,325.0 L 378.0,321.0" stroke="#38404A" stroke-width="4" stroke-dasharray="5 3" class="chain-top-move"/>
+    <path d="M 255.0,349.0 L 378.0,367.0" stroke="#38404A" stroke-width="4" stroke-dasharray="5 3" class="chain-bot-move"/>
+
+    <!-- Rear cog -->
+    <g transform="translate(255.0, 337.0)">
+      <g class="wheel-spin">
+        <circle cx="0" cy="0" r="12.0" fill="#5D6773" stroke="#2F3740" stroke-width="2"/>
+        <circle cx="0" cy="0" r="5" fill="#DCE3E8"/>
+        <line x1="-10" y1="0" x2="10" y2="0" stroke="#2F3740" stroke-width="1.6"/>
+        <line x1="0" y1="-10" x2="0" y2="10" stroke="#2F3740" stroke-width="1.6"/>
+      </g>
+    </g>
+
+    <!-- =======================================================
+         LAYER 4: Bicycle diamond frame, fork, basket & saddle
+         ======================================================= -->
+    <!-- Main frame tubes (outer shade + inner coral paint) -->
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Shadow outline pass -->
+      <g stroke="#9E2F1E" stroke-width="11.5">
+        <line x1="255.0" y1="337.0" x2="378.0" y2="344.0"/>
+        <line x1="255.0" y1="337.0" x2="334.0" y2="232.0"/>
+        <line x1="378.0" y1="344.0" x2="334.0" y2="232.0"/>
+        <line x1="378.0" y1="344.0" x2="500.0" y2="268.0"/>
+        <line x1="334.0" y1="232.0" x2="488.0" y2="224.0"/>
+        <line x1="500.0" y1="268.0" x2="488.0" y2="224.0"/>
+        <path d="M 488.0,224.0 L 500.0,268.0 Q 518.0,308.0 545.0,337.0"/>
+      </g>
+      <!-- Coral-red paint pass -->
+      <g stroke="#E0533C" stroke-width="8.5">
+        <line x1="255.0" y1="337.0" x2="378.0" y2="344.0"/>
+        <line x1="255.0" y1="337.0" x2="334.0" y2="232.0"/>
+        <line x1="378.0" y1="344.0" x2="334.0" y2="232.0"/>
+        <line x1="378.0" y1="344.0" x2="500.0" y2="268.0"/>
+        <line x1="334.0" y1="232.0" x2="488.0" y2="224.0"/>
+        <line x1="500.0" y1="268.0" x2="488.0" y2="224.0"/>
+        <path d="M 488.0,224.0 L 500.0,268.0 Q 518.0,308.0 545.0,337.0"/>
+      </g>
+      <!-- Crisp top-edge highlight -->
+      <g stroke="#F78F7B" stroke-width="2" opacity="0.65">
+        <line x1="338.0" y1="230.0" x2="484.0" y2="222.0"/>
+        <line x1="382.0" y1="340.0" x2="496.0" y2="266.0"/>
+      </g>
+    </g>
+
+    <!-- Seatpost & leather saddle -->
+    <line x1="334.0" y1="232.0" x2="326" y2="215" stroke="#B7C3CD" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 294,207 C 304,203 338,205 348,210 C 350,213 345,218 334,218 C 318,218 298,216 293,212 C 290,210 291,208 294,207 Z"
+          fill="#6B4226" stroke="#472B17" stroke-width="2"/>
+
+    <!-- Stem & swept-back cruiser handlebars -->
+    <line x1="488.0" y1="224.0" x2="481" y2="195" stroke="#B7C3CD" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 481,195 Q 478,184 466,188 L 444,196"
+          fill="none" stroke="#B7C3CD" stroke-width="6" stroke-linecap="round"/>
+    <!-- Handlebar grip -->
+    <line x1="454" y1="192" x2="442" y2="197" stroke="#6B4226" stroke-width="9" stroke-linecap="round"/>
+    <!-- Tiny brass bell -->
+    <path d="M 463,182 A 6,6 0 0 1 475,182 Z" fill="#F2C14E" stroke="#B8871E" stroke-width="1.2"/>
+
+    <!-- Cute wicker front basket with a fish peeking out! -->
+    <g transform="translate(500, 198)">
+      <!-- Fish tail poking out -->
+      <g class="fish-bob">
+        <path d="M 10,0 C 12,-14 20,-22 25,-26 L 34,-18 L 28,-12 L 38,-6 L 23,-2 Z"
+              fill="#5EA6C9" stroke="#316A87" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="20" cy="-12" r="1.4" fill="#FFFFFF" opacity="0.7"/>
+      </g>
+      <!-- Basket support bracket -->
+      <line x1="-18" y1="16" x2="4" y2="16" stroke="#8E9BA6" stroke-width="3" stroke-linecap="round"/>
+      <!-- Wicker basket body -->
+      <polygon points="0,0 44,0 38,34 6,34" fill="#D4A36A" stroke="#8F6332" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="2" y1="11" x2="42" y2="11" stroke="#A6763E" stroke-width="1.5"/>
+      <line x1="4" y1="22" x2="40" y2="22" stroke="#A6763E" stroke-width="1.5"/>
+      <line x1="14" y1="0" x2="15" y2="34" stroke="#A6763E" stroke-width="1.5"/>
+      <line x1="29" y1="0" x2="28" y2="34" stroke="#A6763E" stroke-width="1.5"/>
+      <rect x="-2" y="-3" width="48" height="6" rx="2.5" fill="#E3B982" stroke="#8F6332" stroke-width="1.6"/>
+    </g>
+
+    <!-- Front chainring (spinning) -->
+    <g transform="translate(378.0, 344.0)">
+      <g class="crank-spin">
+        <circle cx="0" cy="0" r="23.0" fill="#DCE3E8" stroke="#535F6B" stroke-width="2.5"/>
+        <circle cx="0" cy="0" r="15" fill="none" stroke="#535F6B" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <!-- 5 cutout spokes so rotation reads crisply -->
+        <circle cx="0" cy="-12" r="4" fill="#6E7885" opacity="0.25"/>
+        <circle cx="11.4" cy="-3.7" r="4" fill="#6E7885" opacity="0.25"/>
+        <circle cx="7.1" cy="9.7" r="4" fill="#6E7885" opacity="0.25"/>
+        <circle cx="-7.1" cy="9.7" r="4" fill="#6E7885" opacity="0.25"/>
+        <circle cx="-11.4" cy="-3.7" r="4" fill="#6E7885" opacity="0.25"/>
+        <circle cx="0" cy="0" r="6" fill="#535F6B"/>
+      </g>
+    </g>
+
+    <!-- =======================================================
+         LAYER 5: Pelican body, scarf, neck, head, beak & wing
+         ======================================================= -->
+    <g class="pelican-bob">
+      <!-- Tail feathers -->
+      <path d="M 288,186 L 244,173 L 260,192 L 246,198 L 284,205 Z"
+            fill="#E6ECEF" stroke="#5B7080" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 280,191 L 252,186" stroke="#879CAC" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Plump white pelican body -->
+      <path d="M 278,195
+               C 278,162 325,148 370,156
+               C 402,162 414,186 404,210
+               C 392,235 344,238 308,224
+               C 288,216 278,208 278,195 Z"
+            fill="url(#bodyGrad)" stroke="#5B7080" stroke-width="2.2"/>
+
+      <!-- Neck curving gracefully up to head -->
+      <path d="M 366,172
+               C 378,154 378,128 386,108
+               C 392,94 408,90 421,98
+               C 428,104 429,118 424,128
+               C 412,150 406,168 398,188"
+            fill="url(#bodyGrad)" stroke="#5B7080" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Small cheerful head crest feathers -->
+      <path d="M 390,101 L 378,94 L 385,104 L 375,104 L 386,110"
+            fill="#F6F3EC" stroke="#5B7080" stroke-width="1.8" stroke-linejoin="round"/>
+
+      <!-- Fluttering coastal scarf behind neck -->
+      <g class="scarf-wave">
+        <path d="M 388,164 C 358,156 326,158 300,150 L 296,162 C 324,172 356,168 388,176 Z"
+              fill="#2E7D8C" stroke="#1E525C" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M 326,157 L 322,168" stroke="#FFFFFF" stroke-width="3.5" opacity="0.9"/>
+        <path d="M 348,160 L 344,171" stroke="#FFFFFF" stroke-width="3.5" opacity="0.9"/>
+        <!-- Lower scarf tail -->
+        <path d="M 386,168 C 362,172 340,180 318,178 L 320,187 C 344,189 366,182 389,178 Z"
+              fill="#256773" stroke="#1E525C" stroke-width="1.4" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Scarf knot around neck -->
+      <path d="M 374,164 C 386,159 402,161 411,168 L 407,178 C 397,172 384,170 372,174 Z"
+            fill="#2E7D8C" stroke="#1E525C" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 387,161 L 385,172" stroke="#FFFFFF" stroke-width="3.5" opacity="0.9"/>
+
+      <!-- Iconic stretchy pelican gular pouch -->
+      <g class="pouch-jiggle">
+        <path d="M 416,126
+                 C 434,158 468,168 498,150
+                 C 514,140 520,132 524,126
+                 L 418,122 Z"
+              fill="url(#pouchGrad)" stroke="#C2641C" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Subtle pouch stretch lines -->
+        <path d="M 432,128 C 446,148 470,152 496,138" fill="none" stroke="#C2641C" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+      </g>
+
+      <!-- Long upper beak mandible with rosy hooked tip -->
+      <path d="M 416,109
+               L 525,118
+               C 533,119 536,125 530,131
+               L 524,127
+               L 416,124 Z"
+            fill="url(#beakGrad)" stroke="#B86B1A" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Nostril slit & mouth ridge -->
+      <line x1="428" y1="115" x2="444" y2="116" stroke="#B86B1A" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <line x1="420" y1="120" x2="518" y2="124" stroke="#FFF2C2" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+
+      <!-- Expressive eye -->
+      <circle cx="408" cy="109" r="5.5" fill="#FFFFFF" stroke="#5B7080" stroke-width="1.3"/>
+      <circle cx="410" cy="109" r="3" fill="#1F2933"/>
+      <circle cx="411.2" cy="107.6" r="1.1" fill="#FFFFFF"/>
+      <!-- Happy little eyebrow -->
+      <path d="M 402,102 Q 408,98 414,102" fill="none" stroke="#5B7080" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Soft cheek blush -->
+      <ellipse cx="404" cy="118" rx="4.5" ry="2.6" fill="#F29E8E" opacity="0.55"/>
+
+      <!-- Folded slate-grey wing reaching forward to hold handlebar -->
+      <path d="M 338,176
+               C 365,168 398,178 442,193
+               C 449,195 450,202 442,204
+               C 402,208 358,214 328,205
+               C 314,200 318,182 338,176 Z"
+            fill="url(#wingGrad)" stroke="#2F3F4D" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Wing feather arcs -->
+      <path d="M 338,190 Q 368,186 396,194" fill="none" stroke="#A6B8C5" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <path d="M 352,198 Q 382,196 410,200" fill="none" stroke="#2F3F4D" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+      <!-- Wingtip "fingers" curled over handlebar grip -->
+      <path d="M 438,193 C 446,190 453,194 449,200 C 445,204 438,202 436,199"
+            fill="#475966" stroke="#2F3F4D" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- =======================================================
+         LAYER 6: Near leg & near pedal crank (in front of frame)
+         ======================================================= -->
+    <g transform="translate(378.0, 344.0)">
+      <g class="crank-spin">
+        <line x1="0" y1="0" x2="36.0" y2="0" stroke="#9AA5B1" stroke-width="7.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="36.0" y2="0" stroke="#DCE3E8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="4.5" fill="#47525C"/>
+        <g transform="translate(36.0, 0)">
+          <g class="pedal-level">
+            <rect x="-14" y="-3.8" width="28" height="7.6" rx="3" fill="#2A3038"/>
+            <rect x="-10" y="-1.6" width="20" height="2.4" rx="1" fill="#F2B138"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(320.0, 222.0)">
+      <g class="leg-near-thigh">
+        <!-- Thigh -->
+        <line x1="0" y1="0" x2="93.0" y2="0" stroke="#EA7E2A" stroke-width="10.5" stroke-linecap="round"/>
+        <line x1="6" y1="-2" x2="85.0" y2="-2" stroke="#FFC085" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+        <!-- Knee joint -->
+        <circle cx="93.0" cy="0" r="5.5" fill="#EA7E2A"/>
+        <g transform="translate(93.0, 0)">
+          <g class="leg-near-shin">
+            <!-- Shin -->
+            <line x1="0" y1="0" x2="91.0" y2="0" stroke="#EA7E2A" stroke-width="8.5" stroke-linecap="round"/>
+            <line x1="6" y1="-1.5" x2="85.0" y2="-1.5" stroke="#FFC085" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+            <g transform="translate(91.0, 0)">
+              <g class="leg-near-foot">
+                <!-- Webbed pelican foot resting on pedal -->
+                <path d="M -9,0 C -10,-4 -4,-6 3,-4 L 22,0 C 26,1 27,5 22,7 L 14,6 L 8,9 L 1,6 L -8,5 C -11,4 -11,2 -9,0 Z"
+                      fill="#EA7E2A" stroke="#A8500E" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- Toe webbing lines -->
+                <line x1="2" y1="0" x2="18" y2="2" stroke="#A8500E" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+                <line x1="2" y1="2" x2="13" y2="6" stroke="#A8500E" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

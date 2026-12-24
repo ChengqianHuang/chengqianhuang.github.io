@@ -1,0 +1,55 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "gemini-helium-medium-antigravity-2026-12-24-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "Google",
+    "name": "Gemini Helium (Medium)",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "Antigravity",
+    "version": null,
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "update_focus",
+      "run_command",
+      "write_file",
+      "edit_file"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-24T22:08:47+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {
+      "effort": "medium"
+    },
+    "postProcessing": "none",
+    "notes": "固定动画测试提示词是新对话的首条用户消息。模型标识 Gemini Helium (Medium) 来自 Antigravity 会话设置声明（用户在提交指令中写作 \"Gemini Heilum\"，实际以系统报告名称为准），底层 API 模型 ID 与 Antigravity 版本号未知，均保持 null。\n\n绘制与动画机制：800x500 纯内联 CSS 动画 SVG，无脚本、无外部资源、无嵌入图片。使用 Python 生成脚本按两段式逆运动学预计算 24 步（360° 踏频周期 1.2s）的髋、膝、踝旋转关键帧，并通过 nested thigh -> shin -> foot 分组消除关节缝隙；双轮（0.63s/圈）、曲柄与链盘顺时针旋转，踏板反向同步保持水平，链条使用 stroke-dashoffset 滚动；附加海景背景、飘动云层、虚线路面、前车筐探出的鱼尾、飘动围巾、身体轻度起伏与喉囊微颤。@media (prefers-reduced-motion: reduce) 对全部动画类设置 animation: none !important。交付前在同一生成轮内调整过一次生成脚本，为六段腿部元素补上 0% 静止姿态的基础 CSS transform，使减少动态效果模式下双脚仍贴合踏板。artifact 为最终交付文件的原始字节，未在交付后修改；poster 由 artifact 移除 style 块并将六段腿部静止姿态内联为 SVG transform 属性生成，不含任何动画声明。\n\n验证与限制：通过 XML 解析与仓库校验脚本检查；未在浏览器中实测动画播放帧率。"
+  },
+  "artifact": {
+    "path": "pelican-assets/gemini-helium-medium-antigravity-2026-12-24-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 500,
+    "sha256": "bf38d5cbd4f6feb497c5bbebefb0d7bcd47d04e2ecc62439e5e4d12280fc657e"
+  },
+  "source": null,
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/gemini-helium-medium-antigravity-2026-12-24-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 500,
+    "sha256": "562351cdde8c0585c4265785fc87282db139bb6ecdd9b40627acfee37bff4bcf"
+  }
+}
