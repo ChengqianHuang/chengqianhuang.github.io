@@ -1,0 +1,56 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "step-5-workbuddy-2026-12-24-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "StepFun",
+    "name": "Step-5",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "WorkBuddy",
+    "version": "5.13.2",
+    "mode": "agent",
+    "context": "existing-conversation",
+    "tools": [
+      "widget_guidelines",
+      "show_widget",
+      "write",
+      "bash",
+      "python3",
+      "sips",
+      "view_image"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-24T21:58:23+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {},
+    "postProcessing": "none",
+    "notes": "固定动画测试提示词是本会话第一条用户消息。首次生成即提交本作品；artifact 是当次直接写出的 SVG 原始字节，之后未修改。会话注入了宿主身份文件与跨项目记忆，因此 harness.context 如实记为 existing-conversation。模型名 Step-5 由当前系统提示与用户提交消息共同明确；provider StepFun 依模型归属记录，未做 API 独立核实，model.id=null，identitySource=system-reported。WorkBuddy 版本 5.13.2 读取自 /Applications/WorkBuddy.app/Contents/Info.plist。\n\n绘制机制：680x440 内联 CSS 动画 SVG，无脚本、外部资源或嵌入图片。后轮与前轮各以 1.8 秒一周顺时针旋转；曲柄同周期旋转；远近两条腿使用相同命令结构的 CSS d 路径关键帧，8 个相位跟踪曲柄圆周，脚掌以圆形标记落在踏板位置；身体以 0.9 秒周期轻微起伏，路面虚线同步左移。@media (prefers-reduced-motion:reduce) 对全部动画类设置 animation:none!important。poster 由 artifact 仅移除 style 块生成，保留静态初始姿态，不含动画声明。\n\n验证与限制：SVG XML 解析通过，并使用 sips 渲染静态帧检查画面；未做浏览器动画自动化测试。腿部为路径关键帧近似而非骨骼逆运动学，脚掌为圆形标记；身体起伏不改变髋点。生成时另有一份使用宿主主题变量的内联展示变体，但未提交，artifact 保持原始固定色值文件。"
+  },
+  "artifact": {
+    "path": "pelican-assets/step-5-workbuddy-2026-12-24-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 440,
+    "sha256": "b1b521e7e620ed99e4cb9542e82d3e2902593a0b701f339e7ed66811984e24f5"
+  },
+  "source": null,
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/step-5-workbuddy-2026-12-24-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 440,
+    "sha256": "5dd0331b3002ced0494644043205456065fb04f6f0d9f3c6ef5d1b5ea4f03405"
+  }
+}
