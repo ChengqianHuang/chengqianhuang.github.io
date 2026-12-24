@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>首页交互检查</title>
+<pre id="result" role="status">检查中…</pre>
+<iframe width="390" height="844" title="首页预览"></iframe>
+<script type="module">
+  const frame = document.querySelector('iframe');
+  const result = document.querySelector('#result');
+  const find = selector => frame.contentDocument.querySelector(selector);
+  const all = selector => [...frame.contentDocument.querySelectorAll(selector)];
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  function load(path) {
+    return new Promise(resolve => {
+      frame.addEventListener('load', resolve, { once: true });
+      frame.src = path;
+    });
+  }
+  async function until(check, failure) {
+    const start = performance.now();
+    while (!check()) {
+      assert(performance.now() - start < 10000, failure);
+      await new Promise(requestAnimationFrame);
+    }
+  }
+  function checkSection(id) {
+    const panels = all('main > section:not([hidden])');
+    const active = all('.sections [aria-expanded="true"]');
+    assert(find('.landing').hidden === Boolean(id), '首页状态错误');
+    assert(panels.length === (id ? 1 : 0) && active.length === panels.length, '栏目数量错误');
+    if (id) assert(panels[0].id === id && active[0].hash === '#' + id, '选中状态与内容不一致');
+  }
+  try {
+    await load('/');
+    await until(() => find('.latest:not([hidden])'), '最新笔记未就绪');
+    checkSection();
+    const tabs = all('.sections a');
+    assert(tabs.length === 5, '导航数量错误');
+    assert(!find('main iframe, .pelican-card, #arcade .entry'), '首屏提前加载了栏目内容');
+    for (const width of [320, 390, 844, 1280]) {
+      frame.width = width;
+      const root = frame.contentDocument.documentElement;
+      const boxes = tabs.map(tab => tab.getBoundingClientRect());
+      assert(root.scrollWidth === root.clientWidth, width + 'px 首屏横向溢出');
+      assert(boxes.every((box, i) => box.height >= 44 && (!i || boxes[i-1].right <= box.left)), 'Tab 重叠或点击区域偏小');
+    }
+    frame.width = 390;
+    const latest = find('.latest');
+    latest.click();
+    checkSection('notes');
+    assert(find(latest.hash).open, '最新笔记没有展开');
+    find('.home-back').click();
+    checkSection();
+    tabs[1].click();
+    checkSection('arcade');
+    await until(() => all('#arcade .entry').length === 4, '游戏入口加载失败');
+    tabs[2].click();
+    checkSection('pelican-preview');
+    await until(() => find('.pelican-card img'), '鹈鹕预览加载失败');
+    const card = find('.pelican-card');
+    const image = card.querySelector('img');
+    card.click();
+    assert(find('dialog[open] img') === image, '大图没有沿用预览的动画');
+    find('#pelican-close').click();
+    await until(() => card.contains(image) && !find('dialog[open]'), '关闭大图后动画没有归位');
+    checkSection('pelican-preview');
+    tabs[3].click();
+    checkSection('post-list');
+    await until(() => find('#posts .entry'), '文章加载失败');
+    tabs[4].click();
+    checkSection('about');
+    tabs[4].click();
+    checkSection();
+    await load('/index.html#note-ghost-lap');
+    await until(() => find('#note-ghost-lap[open] iframe'), '分享链接没有展开对应演示');
+    checkSection('notes');
+    result.textContent = '通过 · 首屏布局、五个栏目、最新笔记、游戏入口、动画复用、分享链接';
+  } catch (error) {
+    result.textContent = '失败 · ' + error.message;
+    throw error;
+  }
+</script>
+</html>
