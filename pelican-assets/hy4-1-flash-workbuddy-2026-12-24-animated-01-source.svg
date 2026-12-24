@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 368" width="100%" role="img">
+<title>鹈鹕骑自行车</title>
+<desc>一只鹈鹕骑着蓝色自行车向右行进，车轮旋转、曲柄带动双腿踩踏、翅膀扶把、围巾飘动；开启减少动态效果时显示静止姿态。</desc>
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes counter{to{transform:rotate(-360deg)}}
+@keyframes road{to{transform:translateX(-80px)}}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+@keyframes wing{50%{transform:rotate(-3deg)}}
+@keyframes pouch{50%{transform:rotate(3deg)}}
+@keyframes scarf{50%{transform:rotate(-4deg)}}
+@keyframes thighN{0%{transform:rotate(23.7deg)}8.33%{transform:rotate(37.1deg)}16.67%{transform:rotate(49.2deg)}25%{transform:rotate(56.4deg)}33.33%{transform:rotate(57.6deg)}41.67%{transform:rotate(54.5deg)}50%{transform:rotate(48deg)}58.33%{transform:rotate(38.1deg)}66.67%{transform:rotate(24.7deg)}75%{transform:rotate(12.2deg)}83.33%{transform:rotate(7.8deg)}91.67%{transform:rotate(12.7deg)}100%{transform:rotate(23.7deg)}}
+@keyframes shinN{0%{transform:rotate(76.3deg)}8.33%{transform:rotate(59.3deg)}16.67%{transform:rotate(47.7deg)}25%{transform:rotate(46.9deg)}33.33%{transform:rotate(57.4deg)}41.67%{transform:rotate(74deg)}50%{transform:rotate(91.9deg)}58.33%{transform:rotate(107.8deg)}66.67%{transform:rotate(118deg)}75%{transform:rotate(118.7deg)}83.33%{transform:rotate(109.5deg)}91.67%{transform:rotate(94.1deg)}100%{transform:rotate(76.3deg)}}
+@keyframes thighF{0%{transform:rotate(48deg)}8.33%{transform:rotate(38.1deg)}16.67%{transform:rotate(24.7deg)}25%{transform:rotate(12.2deg)}33.33%{transform:rotate(7.8deg)}41.67%{transform:rotate(12.7deg)}50%{transform:rotate(23.7deg)}58.33%{transform:rotate(37.1deg)}66.67%{transform:rotate(49.2deg)}75%{transform:rotate(56.4deg)}83.33%{transform:rotate(57.6deg)}91.67%{transform:rotate(54.5deg)}100%{transform:rotate(48deg)}}
+@keyframes shinF{0%{transform:rotate(91.9deg)}8.33%{transform:rotate(107.8deg)}16.67%{transform:rotate(118deg)}25%{transform:rotate(118.7deg)}33.33%{transform:rotate(109.5deg)}41.67%{transform:rotate(94.1deg)}50%{transform:rotate(76.3deg)}58.33%{transform:rotate(59.3deg)}66.67%{transform:rotate(47.7deg)}75%{transform:rotate(46.9deg)}83.33%{transform:rotate(57.4deg)}91.67%{transform:rotate(74deg)}100%{transform:rotate(91.9deg)}}
+.rot{transform-box:fill-box;transform-origin:center}
+.wheel{animation:spin 1.2s linear infinite}
+.crank{animation:spin 2.4s linear infinite}
+.pedal{animation:counter 2.4s linear infinite}
+.road{animation:road .25s linear infinite}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.wing{animation:wing 1.2s ease-in-out infinite}
+.pouch{animation:pouch 2.4s ease-in-out infinite}
+.scarf{animation:scarf 1.2s ease-in-out infinite}
+.tN{animation:thighN 2.4s linear infinite;transform:rotate(23.7deg)}
+.sN{animation:shinN 2.4s linear infinite;transform:rotate(76.3deg)}
+.tF{animation:thighF 2.4s linear infinite;transform:rotate(48deg)}
+.sF{animation:shinF 2.4s linear infinite;transform:rotate(91.9deg)}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+</style>
+<defs>
+<clipPath id="roadClip"><rect x="40" y="336" width="600" height="24"/></clipPath>
+</defs>
+<g class="scene">
+<circle cx="584" cy="90" r="26" fill="var(--viz-series-6)" opacity=".85"/>
+<path d="M78 96 Q88 82 106 86 Q118 74 134 84 Q150 82 154 96 Z" fill="var(--viz-series-2)" opacity=".3"/>
+<path d="M500 56 Q510 44 526 48 Q538 38 552 48 Q566 46 570 58 Z" fill="var(--viz-series-2)" opacity=".3"/>
+<line x1="40" y1="334" x2="640" y2="334" stroke="var(--border)" stroke-width="2"/>
+<g clip-path="url(#roadClip)">
+<g class="road">
+<rect x="0" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="80" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="160" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="240" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="320" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="400" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="480" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="560" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="640" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+<rect x="720" y="344" width="40" height="4" rx="2" fill="var(--viz-series-2)" opacity=".6"/>
+</g>
+</g>
+<ellipse cx="136" cy="322" rx="10" ry="5" fill="var(--viz-series-9)" opacity=".5"/>
+<ellipse cx="116" cy="312" rx="7" ry="4" fill="var(--viz-series-9)" opacity=".35"/>
+<g transform="translate(300 178)" opacity=".72">
+<g class="tF rot">
+<rect x="-160" y="-160" width="320" height="320" fill="none"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--foreground)" stroke-width="14" stroke-linecap="round"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--viz-series-9)" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(62 0)">
+<g class="sF rot">
+<rect x="-160" y="-160" width="320" height="320" fill="none"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--foreground)" stroke-width="12" stroke-linecap="round"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--viz-series-9)" stroke-width="8" stroke-linecap="round"/>
+<g transform="translate(62 0)"><path d="M0 -6 L18 -7 L21 0 L18 7 L0 6 Z" fill="var(--viz-series-6)" stroke="var(--foreground)" stroke-width="2"/></g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(210 272)">
+<circle r="62" fill="none" stroke="var(--foreground)" stroke-width="9"/>
+<g class="rot wheel">
+<rect x="-80" y="-80" width="160" height="160" fill="none"/>
+<circle r="53" fill="none" stroke="var(--viz-series-2)" stroke-width="3"/>
+<g stroke="var(--muted-foreground)" stroke-width="1.5">
+<line x1="-53" y1="0" x2="53" y2="0"/>
+<line x1="0" y1="-53" x2="0" y2="53"/>
+<line x1="-37.5" y1="-37.5" x2="37.5" y2="37.5"/>
+<line x1="-37.5" y1="37.5" x2="37.5" y2="-37.5"/>
+</g>
+<circle cx="53" cy="0" r="4" fill="var(--viz-series-8)"/>
+</g>
+<circle r="7" fill="var(--foreground)"/>
+</g>
+<g transform="translate(470 272)">
+<circle r="62" fill="none" stroke="var(--foreground)" stroke-width="9"/>
+<g class="rot wheel">
+<rect x="-80" y="-80" width="160" height="160" fill="none"/>
+<circle r="53" fill="none" stroke="var(--viz-series-2)" stroke-width="3"/>
+<g stroke="var(--muted-foreground)" stroke-width="1.5">
+<line x1="-53" y1="0" x2="53" y2="0"/>
+<line x1="0" y1="-53" x2="0" y2="53"/>
+<line x1="-37.5" y1="-37.5" x2="37.5" y2="37.5"/>
+<line x1="-37.5" y1="37.5" x2="37.5" y2="-37.5"/>
+</g>
+<circle cx="53" cy="0" r="4" fill="var(--viz-series-8)"/>
+</g>
+<circle r="7" fill="var(--foreground)"/>
+</g>
+<g stroke="var(--foreground)" stroke-width="2" stroke-dasharray="4 3" fill="none" opacity=".8">
+<line x1="210" y1="264" x2="320" y2="246"/>
+<line x1="210" y1="280" x2="320" y2="282"/>
+</g>
+<g fill="none" stroke="var(--viz-series-1)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M320 264 L292 194" stroke-width="7"/>
+<path d="M294 198 L422 182" stroke-width="7"/>
+<path d="M434 214 L320 264" stroke-width="7"/>
+<path d="M420 178 L436 218" stroke-width="8"/>
+<path d="M436 218 L470 272" stroke-width="6"/>
+<path d="M292 196 L210 272" stroke-width="5"/>
+<path d="M320 264 L210 272" stroke-width="5"/>
+</g>
+<path d="M420 178 L414 150 Q414 144 420 144 L450 148" fill="none" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="440" y1="148" x2="456" y2="149" stroke="var(--viz-series-3)" stroke-width="8" stroke-linecap="round"/>
+<path d="M292 194 L288 186" fill="none" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round"/>
+<path d="M262 186 Q285 178 312 184 Q304 192 274 192 Z" fill="var(--viz-series-3)" stroke="var(--foreground)" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(320 264)">
+<g class="rot crank">
+<rect x="-80" y="-80" width="160" height="160" fill="none"/>
+<circle r="18" fill="none" stroke="var(--viz-series-6)" stroke-width="3" stroke-dasharray="4 3"/>
+<circle r="13" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+<line x1="-26" y1="0" x2="26" y2="0" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(26 0)"><g class="rot pedal"><rect x="-11" y="-5" width="22" height="10" rx="3" fill="var(--viz-series-8)" stroke="var(--foreground)" stroke-width="2"/></g></g>
+<g transform="translate(-26 0)"><g class="rot pedal"><rect x="-11" y="-5" width="22" height="10" rx="3" fill="var(--viz-series-8)" stroke="var(--foreground)" stroke-width="2"/></g></g>
+</g>
+<circle r="5" fill="var(--foreground)"/>
+</g>
+<g transform="translate(300 178)">
+<g class="tN rot">
+<rect x="-160" y="-160" width="320" height="320" fill="none"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--foreground)" stroke-width="14" stroke-linecap="round"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--viz-series-9)" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(62 0)">
+<g class="sN rot">
+<rect x="-160" y="-160" width="320" height="320" fill="none"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--foreground)" stroke-width="12" stroke-linecap="round"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="var(--viz-series-9)" stroke-width="8" stroke-linecap="round"/>
+<g transform="translate(62 0)"><path d="M0 -6 L18 -7 L21 0 L18 7 L0 6 Z" fill="var(--viz-series-6)" stroke="var(--foreground)" stroke-width="2"/></g>
+</g>
+</g>
+</g>
+</g>
+<g class="bob">
+<path d="M252 156 L206 138 L224 158 L198 168 L236 178 Z" fill="var(--viz-series-2)" stroke="var(--foreground)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M248 146 C244 112 276 98 314 106 C344 112 362 136 354 162 C346 186 312 196 278 186 C258 180 250 166 248 146 Z" fill="var(--viz-series-9)" stroke="var(--foreground)" stroke-width="2.5"/>
+<path d="M264 134 C286 120 318 124 334 144 C326 166 296 176 272 164 C262 158 260 144 264 134 Z" fill="var(--viz-series-2)" stroke="var(--foreground)" stroke-width="2.5"/>
+<path d="M278 156 Q296 164 316 154 M284 144 Q300 152 320 144" fill="none" stroke="var(--foreground)" stroke-width="1.5" opacity=".6"/>
+<path d="M316 124 C322 100 338 78 358 72 L380 88 C364 98 354 118 348 140 Z" fill="var(--viz-series-9)" stroke="var(--foreground)" stroke-width="2.5" stroke-linejoin="round"/>
+<g class="scarf rot">
+<rect x="184" y="-58" width="320" height="320" fill="none"/>
+<path d="M340 100 C312 92 290 96 268 88 L276 106 C296 110 318 108 340 106 Z" fill="var(--viz-series-3)" stroke="var(--foreground)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M340 96 Q354 100 364 96 L366 106 Q352 110 338 106 Z" fill="var(--viz-series-3)" stroke="var(--foreground)" stroke-width="2"/>
+</g>
+<path d="M360 60 L342 46 L358 52 M366 57 L354 40 L368 50 M372 56 L366 40 L376 52" fill="var(--viz-series-9)" stroke="var(--foreground)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="376" cy="76" r="20" fill="var(--viz-series-9)" stroke="var(--foreground)" stroke-width="2.5"/>
+<g class="pouch rot">
+<rect x="232" y="-74" width="320" height="320" fill="none"/>
+<path d="M390 86 C396 112 418 126 442 120 C464 114 476 98 480 88 Z" fill="var(--viz-series-3)" stroke="var(--foreground)" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<path d="M388 70 L490 82 Q494 84 490 88 L388 88 Z" fill="var(--viz-series-6)" stroke="var(--foreground)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="384" cy="71" r="3.5" fill="var(--foreground)"/>
+<circle cx="385" cy="70" r="1.2" fill="var(--card)"/>
+<g class="wing rot">
+<rect x="166" y="-28" width="320" height="320" fill="none"/>
+<path d="M322 128 C348 126 382 134 414 142 C430 146 444 144 452 148 C450 158 434 160 416 156 C384 150 352 156 326 148 Z" fill="var(--viz-series-9)" stroke="var(--foreground)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M360 138 L392 146 M372 146 L404 152" fill="none" stroke="var(--viz-series-2)" stroke-width="2" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

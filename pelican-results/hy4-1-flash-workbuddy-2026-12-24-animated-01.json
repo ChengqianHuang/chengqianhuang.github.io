@@ -1,0 +1,58 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "hy4-1-flash-workbuddy-2026-12-24-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "Tencent",
+    "name": "Hy4.1 flash",
+    "id": null,
+    "identitySource": "user-reported"
+  },
+  "harness": {
+    "name": "WorkBuddy",
+    "version": "5.13.2",
+    "mode": "agent",
+    "context": "existing-conversation",
+    "tools": [
+      "inline SVG widget",
+      "Python 3",
+      "shell"
+    ]
+  },
+  "run": {
+    "generatedAt": "2026-12-24T21:40:00+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {},
+    "postProcessing": "edited",
+    "notes": "固定动画测试提示词是本会话第一条用户消息（2026-12-24 21:38 +08:00），首次输出即封存；不是全新对话，生成时已注入身份文件与跨项目记忆，但未读取本仓库 PELICAN.md、schema、校验器或任何既有鹈鹕作品。仓库规范与既有记录在作品完成后、收到提交要求（21:44）时才查看，未复制其图形。模型名 Hy4.1 flash 由用户在提交消息中明确指定；运行时系统提示声明为 Tencent Hunyuan Hy，具体版本字符串未经服务端独立核实，故 identitySource=user-reported、model.id=null、provider=Tencent。Harness 版本 5.13.2 取自 /Applications/WorkBuddy.app/Contents/Info.plist。\n\n绘制机制：680x368 内联 CSS 动画 SVG，无脚本、无外部资源、无嵌入图片。Python 仅用于计算两段式腿部逆运动学并把角度采样写入 CSS @keyframes：髋点 (300,178)，五通 (320,264)，曲柄半径 26，大腿与小腿各 62，采样 12 个相位，双腿相位差 180°，踏板反向自转保持水平，脚掌随小腿末端落在踏板圆周上。车轮 1.2s 一周，曲柄 2.4s 一周（2:1），路面虚线 0.25s 平移 80px，与轮速近似；另有车身起伏、翅膀扶把、喉囊与围巾摆动。@media (prefers-reduced-motion: reduce) 关闭全部 animation 并保留静态基态旋转角度。\n\n后处理与来源：生成时按宿主 Visualizer 设计系统使用 var(--viz-series-*) 与 var(--foreground) 等主题变量，独立作为 <img> 资源加载时这些变量没有定义。提交版把变量解析为固定颜色，并把 width=\"100%\" 显式化为 width=\"680\" height=\"368\"，因此 postProcessing=edited，原始生成 SVG 原样保留在 source 字段。poster 由 artifact 去掉 @keyframes、animation 声明与 reduced-motion 媒体查询生成，保留 .rot 变换锚点与静态基态角度，无几何改动。\n\n已知限制：路面与车轮速度为插画式近似，非严格传动比；双腿共用同一髋点，远侧腿仅以较低不透明度与车架前后层级区分；12 相位线性插值在采样点之间有亚像素脚掌漂移；CSS transform-box:fill-box 的静态锚点依赖无绘制的对称矩形，未在 Firefox/Safari 实测。生成参数未知，留空。"
+  },
+  "artifact": {
+    "path": "pelican-assets/hy4-1-flash-workbuddy-2026-12-24-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 368,
+    "sha256": "fbf4ecf5bb3b07608eb177222dc05d231a110f1fbd28e40bf3ff767727a8ce02"
+  },
+  "source": {
+    "path": "pelican-assets/hy4-1-flash-workbuddy-2026-12-24-animated-01-source.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 368,
+    "sha256": "c057caf470c3d787b51012c338f19472f4d3169e2657c4c4923544a603d3e45b"
+  },
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/hy4-1-flash-workbuddy-2026-12-24-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 680,
+    "height": 368,
+    "sha256": "370ccc439a536f21a71f6b252ad7bfcb2de86bbd7c9f36697aee8d8311f79944"
+  }
+}
