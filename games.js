@@ -3,16 +3,15 @@
   const catalogs=document.querySelectorAll('[data-game-catalog]');
   if(!catalogs.length)return;
   try{
-    const [{homeGames,gameGroups,recentIds,RECENT_KEY},{gameStore},response]=await Promise.all([
+    const [{homeGames,gameGroups,GROUPS,recentIds,RECENT_KEY},{gameStore},response]=await Promise.all([
       import('./game-catalog.mjs'),import('./game-storage.mjs'),fetch('/games.json',{cache:'no-cache'})
     ]);
     if(!response.ok)throw Error(`HTTP ${response.status}`);
     const games=await response.json();if(!Array.isArray(games))throw Error('Invalid game catalog');
-    function card(game,label=''){
+    function card(game){
       const a=document.createElement('a');a.className='game-card';a.href=game.url;a.setAttribute('aria-label',`玩${game.title}`);
       const picture=document.createElement('div');picture.className='game-cover';
       const image=document.createElement('img');Object.assign(image,{src:game.cover,alt:'',width:720,height:440,loading:'lazy',decoding:'async'});picture.append(image);
-      if(label){const badge=document.createElement('span');badge.className='game-badge';badge.textContent=label;picture.append(badge);}
       const body=document.createElement('div');body.className='game-card-body';
       const name=document.createElement('h3');name.textContent=game.title;
       const description=document.createElement('p');description.className='game-description';description.textContent=game.description;
@@ -31,7 +30,17 @@
           const link=document.createElement('a');link.href=`#${section.id}`;link.textContent=group.title;nav.append(link);return section;
         });catalog.replaceChildren(nav,...sections);
       }else{
-        const chosen=homeGames(games);catalog.replaceChildren(...chosen.map((g,i)=>card(g,i<2&&g.featured>0?'精选':'最新加入')));
+        const categories = new Map(GROUPS);
+        catalog.replaceChildren(...homeGames(games).map(game => {
+          const link = document.createElement('a');
+          link.className = 'entry';
+          link.href = game.url;
+          link.title = game.description;
+          const category = document.createElement('small');
+          category.textContent = categories.get(game.category) || '其他';
+          link.append(category, game.title);
+          return link;
+        }));
       }
       catalog.setAttribute('aria-busy','false');
     }

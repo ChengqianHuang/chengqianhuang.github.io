@@ -2,14 +2,20 @@
 (() => {
   const KEY = 'theme';
 
+  function savedTheme() {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  }
+
   // 系统变化时，若用户未手动选过，自动跟随
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    if (!localStorage.getItem(KEY)) setTheme(e.matches ? 'dark' : 'light', false);
+    if (!savedTheme()) setTheme(e.matches ? 'dark' : 'light', false);
   });
 
   function setTheme(t, persist = true) {
     document.documentElement.setAttribute('data-theme', t);
-    if (persist) localStorage.setItem(KEY, t);
+    if (persist) {
+      try { localStorage.setItem(KEY, t); } catch { /* 本次访问依然可以切换 */ }
+    }
     updateButton();
     updateHljs(t);
     document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
@@ -19,7 +25,7 @@
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    btn.textContent = dark ? '☀️' : '🌙';
+    if (!btn.querySelector('svg')) btn.textContent = dark ? '☀️' : '🌙';
     btn.title = dark ? '切换到亮色' : '切换到暗色';
     btn.setAttribute('aria-label', btn.title);
   }

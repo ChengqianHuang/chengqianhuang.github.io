@@ -1,134 +1,148 @@
-// 首页：终端启动序列 + 文章列表 + 标题解码特效 + 3D 倾斜
-(async () => {
-  renderPosts();
-  terminalBoot();
-  scrambleTitle();
-})();
+import { initHarbor } from './harbor.js';
+import { loadNotes, openNote } from './notes.js?v=2';
 
-// 文章列表
-async function renderPosts() {
+const nav = document.querySelector('.sections');
+const tabs = [...nav.querySelectorAll('a')];
+const landing = document.querySelector('.landing');
+const brand = document.querySelector('.brand');
+const ride = initHarbor(nav);
+let active = null;
+let hoverTimer;
+
+async function loadPosts() {
   const list = document.getElementById('posts');
   try {
-    const res = await fetch('posts.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const posts = await res.json();
-    if (posts.length === 0) {
-      list.innerHTML = '<li class="loading">暂无文章</li>';
-      return;
-    }
-    list.innerHTML = posts
-      .map(p => `
-        <li class="tilt reveal">
-          <a href="post.html?post=${encodeURIComponent(p.file.endsWith('.md') ? p.file : p.file + '.md')}">${escapeHtml(p.title)}</a>
-          ${p.summary ? '<p class="post-summary">' + escapeHtml(p.summary) + '</p>' : ''}
-          <span class="post-meta">${escapeHtml(p.date)}${p.author ? ' · 作者：' + escapeHtml(p.author) : ''}</span>
-        </li>`)
-      .join('');
-    // 重新触发 reveal 观察与倾斜绑定
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-          if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.1 });
-      list.querySelectorAll('.reveal').forEach(el => io.observe(el));
-    } else {
-      list.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-    }
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      list.querySelectorAll('li.tilt').forEach(item => {
-        item.addEventListener('mousemove', e => {
-          const r = item.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-          item.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        });
-        item.addEventListener('mouseleave', () => { item.style.transform = ''; });
-      });
-    }
-  } catch (err) {
-    list.innerHTML = '<li class="loading">文章列表加载失败，请刷新重试</li>';
-    console.error(err);
+    const response = await fetch('posts.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const posts = await response.json();
+    list.replaceChildren(...posts.map(post => {
+      const link = document.createElement('a');
+      link.className = 'entry';
+      link.href = '/post.html?post=' + encodeURIComponent(post.file);
+      if (post.summary) link.title = post.summary;
+      const meta = document.createElement('small');
+      meta.textContent = post.date.replaceAll('-', '.') + (post.author ? ' · ' + post.author : '');
+      const title = document.createElement('span');
+      title.textContent = post.title;
+      link.append(meta, title);
+      return link;
+    }));
+    if (!posts.length) list.textContent = '暂无文章。';
+  } catch (error) {
+    list.textContent = '文章列表加载失败，请刷新重试。';
+    console.error(error);
   } finally {
     list.setAttribute('aria-busy', 'false');
   }
 }
 
-// 终端启动序列：逐条敲命令，输出即时打印
-async function terminalBoot() {
-  const el = document.getElementById('typed');
-  if (!el) return;
+// Start the catalog and gallery only when their section is actually visited.
+const loaders = new Map([
+  ['#arcade', () => import('./games.js?v=3')],
+  ['#pelican-preview', () => import('./pelican.js?v=1.1.4')],
+  ['#post-list', loadPosts],
+]);
 
-  // ls ./posts 的输出从 posts.json 动态生成，避免每加一篇文章都要改这里
-  let lsOut = '';
-  try {
-    const res = await fetch('posts.json', { cache: 'no-cache' });
-    if (res.ok) {
-      lsOut = (await res.json())
-        .map(p => (p.file.endsWith('.md') ? p.file : p.file + '.md'))
-        .join('  ');
+function clearHover() {
+  clearTimeout(hoverTimer);
+  tabs.forEach(tab => tab.classList.remove('target'));
+}
+
+function hover(tab) {
+  clearHover();
+  tab.classList.add('target');
+  ride(tab);
+}
+
+function showSection() {
+  const hash = location.hash;
+  let section = hash;
+  if (hash.startsWith('#note-')) section = '#notes';
+  if (hash.startsWith('#result=')) section = '#pelican-preview';
+  const next = tabs.find(tab => tab.hash === section);
+  if (active !== next) {
+    clearHover();
+    active = next;
+    document.body.classList.toggle('entered', Boolean(active));
+    landing.hidden = Boolean(active);
+    tabs.forEach(tab => {
+      tab.setAttribute('aria-expanded', String(tab === active));
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== active;
+    });
+    document.title = (active ? active.textContent + ' - ' : '') + 'Chengqian Huang';
+    window.scrollTo(0, 0);
+    ride(active);
+    if (loaders.has(section)) {
+      const load = loaders.get(section);
+      loaders.delete(section);
+      load().catch(error => {
+        const panel = document.querySelector(section + ' [aria-busy]');
+        panel.textContent = '加载失败，请刷新重试。';
+        panel.setAttribute('aria-busy', 'false');
+        console.error(error);
+      });
     }
-  } catch { /* 取不到就留空，不影响启动序列其余部分 */ }
-
-  const LINES = [
-    { cmd: 'whoami', out: 'chengqian — developer · shenzhen' },
-    { cmd: 'ls ./posts', out: lsOut },
-    { cmd: 'cat ./stack', out: 'HTML · CSS · JavaScript · GitHub Pages' },
-  ];
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.innerHTML = LINES.map(l =>
-      `<span class="cmd"><span class="prompt">$ </span>${escapeHtml(l.cmd)}</span><br>` +
-      `<span class="out">${escapeHtml(l.out)}</span><br>`).join('');
-    return;
   }
+  if (hash.startsWith('#note-')) openNote(hash);
+}
 
-  let li = 0, ci = 0, html = '';
-  (function type() {
-    if (li >= LINES.length) return;
-    const line = LINES[li];
-    if (ci <= line.cmd.length) {
-      el.innerHTML = html +
-        `<span class="cmd"><span class="prompt">$ </span>${escapeHtml(line.cmd.slice(0, ci))}</span><span class="cursor-inline"></span>`;
-      ci++;
-      setTimeout(type, 65);
-    } else {
-      html += `<span class="cmd"><span class="prompt">$ </span>${escapeHtml(line.cmd)}</span><br>` +
-              `<span class="out">${escapeHtml(line.out)}</span><br>`;
-      li++; ci = 0;
-      setTimeout(type, 350);
+function navigate(hash) {
+  if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
+  showSection();
+}
+
+for (const link of [...tabs, brand, document.querySelector('.home-back'), landing.querySelector('.latest')]) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(link === active ? '' : link.hash);
+    if (link.classList.contains('home-back')) brand.focus({ preventScroll: true });
+  });
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => hover(tab), 70);
+  });
+  tab.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+  tab.addEventListener('focus', () => { if (tab.matches(':focus-visible')) hover(tab); });
+  tab.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === ' ') {
+      event.preventDefault();
+      tab.click();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      const step = event.key === 'ArrowLeft' ? -1 : 1;
+      tabs[(index + step + tabs.length) % tabs.length].focus();
     }
-  })();
+  });
+});
+function resetTarget() {
+  clearHover();
+  ride(active);
 }
+nav.addEventListener('pointerleave', resetTarget);
+nav.addEventListener('focusout', event => {
+  if (!nav.contains(event.relatedTarget)) resetTarget();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && active && !document.querySelector('dialog[open]')) {
+    navigate('');
+    brand.focus({ preventScroll: true });
+  }
+});
 
-// 标题解码特效：乱码逐渐归位
-function scrambleTitle() {
-  const el = document.getElementById('hero-name');
-  if (!el) return;
-  const target = el.dataset.text || el.textContent;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
-
-  const POOL = '!<>-_\\/[]{}=+*^?#________';
-  const queue = target.split('').map((ch, i) => ({
-    ch, start: i * 2.2, end: i * 2.2 + 14,
-  }));
-  let frame = 0;
-
-  (function step() {
-    let out = '', done = 0;
-    for (const q of queue) {
-      if (frame >= q.end) { out += q.ch; done++; }
-      else if (frame >= q.start) { out += `<span class="dud">${POOL[Math.floor(Math.random() * POOL.length)]}</span>`; }
-      else { out += '&nbsp;'; }
-    }
-    el.innerHTML = out;
-    if (done < queue.length) { frame++; requestAnimationFrame(step); }
-    else { el.textContent = target; }
-  })();
+const clock = document.querySelector('.clock time');
+const shenzhen = new Intl.DateTimeFormat('zh-CN', {
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Shanghai'
+});
+function tick() {
+  clock.textContent = shenzhen.format(new Date());
+  setTimeout(tick, 60000 - Date.now() % 60000);
 }
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
+tick();
+showSection();
+window.addEventListener('hashchange', showSection);
+loadNotes();
