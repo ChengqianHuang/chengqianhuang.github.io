@@ -1,0 +1,148 @@
+<svg viewBox="0 0 680 440" width="680" height="440" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Pelican riding a bicycle</title>
+  <desc>An animated pelican in a red scarf pedaling a blue bicycle. Wheels and cranks turn, webbed feet follow the pedals, and all motion stops when prefers-reduced-motion is set.</desc>
+  <style>
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes pedalLevel{to{transform:rotate(-360deg)}}@keyframes chainMove{to{stroke-dashoffset:-9}}@keyframes roadMove{to{stroke-dashoffset:56}}@keyframes bob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3px)}}@keyframes scarfWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(9deg)}}@keyframes pouchBounce{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3.5deg)}}
+    @keyframes thigh{0%{transform:rotate(-72.74deg)}6.25%{transform:rotate(-63.53deg)}12.5%{transform:rotate(-55.34deg)}18.75%{transform:rotate(-49.62deg)}25%{transform:rotate(-47.16deg)}31.25%{transform:rotate(-47.59deg)}37.5%{transform:rotate(-50.23deg)}43.75%{transform:rotate(-54.68deg)}50%{transform:rotate(-60.88deg)}56.25%{transform:rotate(-68.78deg)}62.5%{transform:rotate(-77.83deg)}68.75%{transform:rotate(-86.28deg)}75%{transform:rotate(-91.59deg)}81.25%{transform:rotate(-92.23deg)}87.5%{transform:rotate(-88.46deg)}93.75%{transform:rotate(-81.5deg)}100%{transform:rotate(-72.74deg)}}
+    @keyframes shin{0%{transform:rotate(68.71deg)}6.25%{transform:rotate(57.84deg)}12.5%{transform:rotate(50.19deg)}18.75%{transform:rotate(47.91deg)}25%{transform:rotate(51.83deg)}31.25%{transform:rotate(60.56deg)}37.5%{transform:rotate(71.96deg)}43.75%{transform:rotate(84.23deg)}50%{transform:rotate(95.98deg)}56.25%{transform:rotate(105.86deg)}62.5%{transform:rotate(112.41deg)}68.75%{transform:rotate(114.29deg)}75%{transform:rotate(111.04deg)}81.25%{transform:rotate(103.44deg)}87.5%{transform:rotate(92.91deg)}93.75%{transform:rotate(80.89deg)}100%{transform:rotate(68.71deg)}}
+    @keyframes foot{0%{transform:rotate(4.03deg)}6.25%{transform:rotate(5.7deg)}12.5%{transform:rotate(5.14deg)}18.75%{transform:rotate(1.71deg)}25%{transform:rotate(-4.67deg)}31.25%{transform:rotate(-12.97deg)}37.5%{transform:rotate(-21.73deg)}43.75%{transform:rotate(-29.55deg)}50%{transform:rotate(-35.1deg)}56.25%{transform:rotate(-37.08deg)}62.5%{transform:rotate(-34.57deg)}68.75%{transform:rotate(-28deg)}75%{transform:rotate(-19.45deg)}81.25%{transform:rotate(-11.21deg)}87.5%{transform:rotate(-4.45deg)}93.75%{transform:rotate(0.61deg)}100%{transform:rotate(4.03deg)}}
+    .wheel-spin,.crank-spin,.pedal-level,.thigh-anim,.shin-anim,.foot-anim,.bob,.scarf-tails,.pouch-bounce{transform-origin:0 0}
+    .wheel-spin{animation:spin .8s linear infinite}.crank-spin{animation:spin 1.6s linear infinite}.pedal-level{animation:pedalLevel 1.6s linear infinite}
+    .thigh-anim{animation:thigh 1.6s linear infinite}.shin-anim{animation:shin 1.6s linear infinite}.foot-anim{animation:foot 1.6s linear infinite}
+    .far{animation-delay:-.8s}.bob{animation:bob .8s ease-in-out infinite}.scarf-tails{animation:scarfWave .4s ease-in-out infinite}.pouch-bounce{animation:pouchBounce .8s ease-in-out infinite}
+    .chain{animation:chainMove .45s linear infinite}.road-dash{animation:roadMove .6s linear infinite}
+    @media (prefers-reduced-motion:reduce){.wheel-spin,.crank-spin,.pedal-level,.thigh-anim,.shin-anim,.foot-anim,.bob,.scarf-tails,.pouch-bounce,.chain,.road-dash{animation:none!important}}
+  </style>
+
+  <line x1="40" y1="372" x2="640" y2="372" stroke="#c9c7c0" stroke-width="3"/>
+  <line class="road-dash" x1="40" y1="372" x2="640" y2="372" stroke="#5f6875" stroke-width="2.5" stroke-dasharray="24 32"/>
+  <g stroke="#5f6875" stroke-width="2.5" stroke-linecap="round">
+    <line x1="74" y1="236" x2="122" y2="236"/>
+    <line x1="58" y1="268" x2="134" y2="268"/>
+    <line x1="84" y1="300" x2="126" y2="300"/>
+  </g>
+
+  <g transform="translate(286,208)" opacity="0.85">
+    <g class="thigh-anim far" style="transform:rotate(-60.88deg)">
+      <line x1="0" y1="0" x2="0" y2="68" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+      <g transform="translate(0,68)">
+        <g class="shin-anim far" style="transform:rotate(95.98deg)">
+          <circle cx="0" cy="0" r="5.5" fill="#f59e0b"/>
+          <line x1="0" y1="0" x2="0" y2="72" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+          <g transform="translate(0,72)">
+            <g class="foot-anim far" style="transform:rotate(-35.1deg)">
+              <path d="M-6,-3 Q4,-4 12,0 L25,5 L17,5 L14,3.5 L10,5 L-6,5 Z" fill="#f59e0b" stroke="#23262d" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(330,300)">
+    <g class="crank-spin">
+      <line x1="0" y1="0" x2="-26" y2="0" stroke="#23262d" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(-26,0)">
+        <g class="pedal-level">
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#23262d" stroke-width="3"/>
+          <rect x="-13" y="5" width="26" height="6" rx="3" fill="#23262d"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(220,300)">
+    <g class="wheel-spin">
+      <g stroke="#5f6875" stroke-width="1.5">
+        <line x1="-59" y1="0" x2="59" y2="0"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(30)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(60)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(90)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(120)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(150)"/>
+      </g>
+      <circle r="61" fill="none" stroke="#5f6875" stroke-width="2"/>
+      <line x1="0" y1="-59" x2="0" y2="-49" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle r="68" fill="none" stroke="#23262d" stroke-width="8"/>
+    <circle r="7" fill="#23262d"/>
+  </g>
+  <g transform="translate(460,300)">
+    <g class="wheel-spin">
+      <g stroke="#5f6875" stroke-width="1.5">
+        <line x1="-59" y1="0" x2="59" y2="0"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(30)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(60)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(90)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(120)"/><line x1="-59" y1="0" x2="59" y2="0" transform="rotate(150)"/>
+      </g>
+      <circle r="61" fill="none" stroke="#5f6875" stroke-width="2"/>
+      <line x1="0" y1="-59" x2="0" y2="-49" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle r="68" fill="none" stroke="#23262d" stroke-width="8"/>
+    <circle r="7" fill="#23262d"/>
+  </g>
+
+  <g fill="none" stroke="#5f6875" stroke-width="3.5" stroke-dasharray="6 3">
+    <line class="chain" x1="220" y1="292" x2="330" y2="282"/>
+    <line class="chain" x1="330" y1="318" x2="220" y2="308"/>
+  </g>
+  <circle cx="220" cy="300" r="9" fill="none" stroke="#23262d" stroke-width="3"/>
+
+  <g fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220,300 L288,218 M220,300 L330,300 L286,214 M330,300 L435,234 M294,222 L427,206"/>
+    <path d="M422,196 L438,240" stroke-width="10"/>
+    <path d="M435,234 L460,300" stroke-width="7"/>
+  </g>
+  <line x1="287" y1="216" x2="285" y2="204" stroke="#23262d" stroke-width="5"/>
+  <path d="M262,202 Q286,195 310,203 L306,211 L265,211 Z" fill="#23262d"/>
+  <path d="M422,198 L417,174 Q413,168 403,171 L393,179" fill="none" stroke="#23262d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="393" cy="179" r="5" fill="#23262d"/>
+  <circle cx="330" cy="300" r="19" fill="#ffffff" stroke="#23262d" stroke-width="4"/>
+  <circle cx="330" cy="300" r="5" fill="#23262d"/>
+
+  <g class="bob">
+    <path d="M228,194 L202,174 Q198,184 210,192 L198,196 Q210,206 238,206 Z" fill="#ffffff" stroke="#23262d" stroke-width="2.5" stroke-linejoin="round"/>
+    <g transform="translate(322,138)">
+      <g class="scarf-tails">
+        <path d="M0,-4 C-24,-14 -52,-26 -86,-22 L-78,-12 L-88,-7 C-58,2 -28,2 0,5 Z" fill="#ef4444" stroke="#23262d" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M0,3 C-20,6 -42,4 -66,13 L-59,18 L-65,22 C-40,24 -18,15 0,11 Z" fill="#ef4444" stroke="#23262d" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <path d="M306,180 C316,158 316,136 322,112 L350,120 C340,142 336,164 338,184 Z" fill="#ffffff" stroke="#23262d" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M226,196 C222,172 252,152 286,152 C316,152 336,168 338,190 C340,212 320,226 288,226 C254,226 230,216 226,196 Z" fill="#ffffff" stroke="#23262d" stroke-width="2.5"/>
+    <path d="M315,132 Q331,140 346,134 L347,144 Q330,150 314,142 Z" fill="#ef4444" stroke="#23262d" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M256,172 C282,154 320,156 348,168 C370,176 386,174 400,178 L395,184 L402,189 C384,195 366,199 344,207 C312,218 272,214 252,196 Z" fill="#e8edf4" stroke="#23262d" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M268,182 C292,172 318,174 342,184 M272,194 C296,188 318,190 336,196" fill="none" stroke="#23262d" stroke-width="1.8" stroke-linecap="round"/>
+
+    <g transform="translate(354,114)">
+      <g class="pouch-bounce">
+        <path d="M0,0 C30,3 66,8 88,10 C80,32 52,42 26,33 C10,27 2,14 0,0 Z" fill="#f59e0b" stroke="#23262d" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <ellipse cx="339" cy="110" rx="25" ry="23" fill="#ffffff" stroke="#23262d" stroke-width="2.5"/>
+    <path d="M318,95 Q306,85 299,90 M321,90 Q312,78 305,81" fill="none" stroke="#23262d" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M354,102 C388,103 424,109 446,117 C451,120 448,127 442,125 L352,118 Z" fill="#f59e0b" stroke="#23262d" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="364" y1="108" x2="374" y2="110" stroke="#23262d" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="346" cy="103" r="4.5" fill="#23262d"/>
+    <circle cx="347.5" cy="101.5" r="1.5" fill="#ffffff"/>
+  </g>
+
+  <g transform="translate(330,300)">
+    <g class="crank-spin">
+      <line x1="0" y1="0" x2="26" y2="0" stroke="#23262d" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(26,0)">
+        <g class="pedal-level">
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#23262d" stroke-width="3"/>
+          <rect x="-13" y="5" width="26" height="6" rx="3" fill="#23262d"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(286,208)">
+    <g class="thigh-anim" style="transform:rotate(-72.74deg)">
+      <line x1="0" y1="0" x2="0" y2="68" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+      <g transform="translate(0,68)">
+        <g class="shin-anim" style="transform:rotate(68.71deg)">
+          <circle cx="0" cy="0" r="5.8" fill="#f59e0b"/>
+          <line x1="0" y1="0" x2="0" y2="72" stroke="#f59e0b" stroke-width="8.5" stroke-linecap="round"/>
+          <g transform="translate(0,72)">
+            <g class="foot-anim" style="transform:rotate(4.03deg)">
+              <path d="M-6,-3 Q4,-4 12,0 L25,5 L17,5 L14,3.5 L10,5 L-6,5 Z" fill="#f59e0b" stroke="#23262d" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
