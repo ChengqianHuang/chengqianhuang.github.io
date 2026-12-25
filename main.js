@@ -1,5 +1,5 @@
 import { initHarbor } from './harbor.js';
-import { loadNotes, openNote } from './notes.js?v=2';
+import { loadNotes, showNotes } from './notes.js?v=3';
 
 const nav = document.querySelector('.sections');
 const tabs = [...nav.querySelectorAll('a')];
@@ -9,38 +9,10 @@ const ride = initHarbor(nav);
 let active = null;
 let hoverTimer;
 
-async function loadPosts() {
-  const list = document.getElementById('posts');
-  try {
-    const response = await fetch('posts.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const posts = await response.json();
-    list.replaceChildren(...posts.map(post => {
-      const link = document.createElement('a');
-      link.className = 'entry';
-      link.href = '/post.html?post=' + encodeURIComponent(post.file);
-      if (post.summary) link.title = post.summary;
-      const meta = document.createElement('small');
-      meta.textContent = post.date.replaceAll('-', '.') + (post.author ? ' · ' + post.author : '');
-      const title = document.createElement('span');
-      title.textContent = post.title;
-      link.append(meta, title);
-      return link;
-    }));
-    if (!posts.length) list.textContent = '暂无文章。';
-  } catch (error) {
-    list.textContent = '文章列表加载失败，请刷新重试。';
-    console.error(error);
-  } finally {
-    list.setAttribute('aria-busy', 'false');
-  }
-}
-
 // Start the catalog and gallery only when their section is actually visited.
 const loaders = new Map([
   ['#arcade', () => import('./games.js?v=3')],
   ['#pelican-preview', () => import('./pelican.js?v=1.1.4')],
-  ['#post-list', loadPosts],
 ]);
 
 function clearHover() {
@@ -57,7 +29,9 @@ function hover(tab) {
 function showSection() {
   const hash = location.hash;
   let section = hash;
-  if (hash.startsWith('#note-')) section = '#notes';
+  if (hash === '#post-list' || hash.startsWith('#note-') || hash.startsWith('#notes/')) {
+    section = '#notes';
+  }
   if (hash.startsWith('#result=')) section = '#pelican-preview';
   const next = tabs.find(tab => tab.hash === section);
   if (active !== next) {
@@ -83,7 +57,7 @@ function showSection() {
       });
     }
   }
-  if (hash.startsWith('#note-')) openNote(hash);
+  if (section === '#notes') showNotes(hash);
 }
 
 function navigate(hash) {
@@ -94,6 +68,8 @@ function navigate(hash) {
 for (const link of [...tabs, brand, document.querySelector('.home-back'), landing.querySelector('.latest')]) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // When a long post is the newest entry, follow its regular page link.
+    if (link.classList.contains('latest') && !link.hash) return;
     event.preventDefault();
     navigate(link === active ? '' : link.hash);
     if (link.classList.contains('home-back')) brand.focus({ preventScroll: true });

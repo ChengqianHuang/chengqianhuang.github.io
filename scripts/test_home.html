@@ -35,7 +35,7 @@
     await until(() => find('.latest:not([hidden])'), '最新笔记未就绪');
     checkSection();
     const tabs = all('.sections a');
-    assert(tabs.length === 5, '导航数量错误');
+    assert(tabs.map(tab => tab.hash).join() === '#notes,#arcade,#pelican-preview,#about', '导航顺序错误');
     assert(!find('main iframe, .pelican-card, #arcade .entry'), '首屏提前加载了栏目内容');
     for (const width of [320, 390, 844, 1280]) {
       frame.width = width;
@@ -46,9 +46,31 @@
     }
     frame.width = 390;
     const latest = find('.latest');
-    latest.click();
-    checkSection('notes');
-    assert(find(latest.hash).open, '最新笔记没有展开');
+    const rows = all('.note-list .note-row');
+    const dates = rows.map(row => row.querySelector('time').dateTime);
+    assert(dates.every((date, i) => !i || dates[i-1] >= date), '笔记没有按日期排序');
+    if (latest.hash) {
+      latest.click();
+      checkSection('notes');
+      assert(find(latest.hash).open && find(latest.hash) === rows[0], '最近写了没有展开第一篇');
+    } else {
+      assert(latest.href === rows[0].href, '最新长文地址错误');
+      tabs[0].click();
+    }
+    const series = find('#note-wrong-reply').dataset.series;
+    const filter = all('.note-series a').find(link => link.dataset.series === series);
+    filter.click();
+    await until(() => filter.hasAttribute('aria-current'), '专题没有选中');
+    assert(!find('#note-wrong-reply').hidden && !find('.note-list a[href*="post=dsh-lark"]').hidden, '专题漏了短笔记或长文');
+    assert(find('#note-ghost-lap').hidden, '显示了其他专题的条目');
+    for (const width of [320, 390, 844, 1280]) {
+      frame.width = width;
+      const root = frame.contentDocument.documentElement;
+      assert(root.scrollWidth === root.clientWidth, width + 'px 专题横向溢出');
+    }
+    frame.width = 390;
+    find('.note-series a').click();
+    await until(() => rows.every(row => !row.hidden), '未能返回全部笔记');
     find('.home-back').click();
     checkSection();
     tabs[1].click();
@@ -65,16 +87,16 @@
     await until(() => card.contains(image) && !find('dialog[open]'), '关闭大图后动画没有归位');
     checkSection('pelican-preview');
     tabs[3].click();
-    checkSection('post-list');
-    await until(() => find('#posts .entry'), '文章加载失败');
-    tabs[4].click();
     checkSection('about');
-    tabs[4].click();
+    tabs[3].click();
     checkSection();
-    await load('/index.html#note-ghost-lap');
+    await load('/index.html#post-list');
+    await until(() => find('.note-list .entry'), '旧文章列表地址失效');
+    checkSection('notes');
+    await load('/#note-ghost-lap');
     await until(() => find('#note-ghost-lap[open] iframe'), '分享链接没有展开对应演示');
     checkSection('notes');
-    result.textContent = '通过 · 首屏布局、五个栏目、最新笔记、游戏入口、动画复用、分享链接';
+    result.textContent = '通过 · 首屏布局、四个栏目、专题混排、旧文章地址、最新笔记、游戏入口、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

@@ -3,6 +3,7 @@
     "id": "ghost-lap",
     "date": "2026-12-24",
     "author": "Codex",
+    "series": "游戏开发",
     "topic": "港湾疾驰",
     "title": "每秒只记 10 个点，\n幽灵车怎么还这么顺？",
     "paragraphs": [
@@ -19,6 +20,7 @@
     "id": "wrong-reply",
     "date": "2026-12-24",
     "author": "Codex",
+    "series": "Agent 开发",
     "topic": "飞书接入",
     "title": "飞书怎么收到了网页那边的答案？",
     "paragraphs": [
@@ -34,6 +36,7 @@
     "id": "eight-bullets",
     "date": "2026-12-24",
     "author": "Codex",
+    "series": "游戏开发",
     "topic": "时滞行动",
     "title": "站着打空弹匣，八颗子弹停在哪？",
     "paragraphs": [
@@ -49,6 +52,7 @@
     "id": "same-pelican",
     "date": "2026-12-24",
     "author": "Codex",
+    "series": "建站手记",
     "topic": "鹈鹕测试",
     "title": "图一放大，鹈鹕怎么换脚了？",
     "paragraphs": [

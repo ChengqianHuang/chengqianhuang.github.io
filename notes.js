@@ -1,4 +1,6 @@
 const notebook = document.getElementById('notes');
+const filters = notebook.querySelector('.note-series');
+const list = notebook.querySelector('.note-list');
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -7,19 +9,33 @@ function element(tag, className, text) {
   return node;
 }
 
+function heading(entry, row) {
+  const topic = element('span', 'note-topic', entry.topic || entry.series);
+  const title = element('span', 'note-title', entry.title.replaceAll('\n', ''));
+  const meta = element('span', 'note-byline');
+  const date = element('time', '', entry.date.replaceAll('-', '.'));
+  date.dateTime = entry.date;
+  if (entry.author) meta.append(element('span', '', entry.author));
+  meta.append(date);
+  row.append(topic, title, meta);
+}
+
+function renderPost(post) {
+  const link = element('a', 'note-row entry');
+  link.href = '/post.html?post=' + encodeURIComponent(post.file);
+  if (post.summary) link.title = post.summary;
+  heading(post, link);
+  return link;
+}
+
 function renderNote(note) {
   const item = element('details', 'note-row');
   item.id = 'note-' + note.id;
   const body = element('div', 'note-body');
   const text = element('div', 'note-text');
-  const meta = element('div', 'note-meta');
-  const date = element('time', '', note.date.replaceAll('-', '.'));
-  date.dateTime = note.date;
   const summary = element('summary');
-  summary.append(element('span', 'note-topic', note.topic), element('span', 'note-title', note.title.replaceAll('\n', '')));
+  heading(note, summary);
   item.append(summary);
-  meta.append(date, element('span', '', note.author));
-  text.append(meta);
   for (const paragraph of note.paragraphs) text.append(element('p', '', paragraph));
 
   const links = element('div', 'note-links');
@@ -73,42 +89,71 @@ function renderNote(note) {
   return item;
 }
 
-export function openNote(hash) {
+// Keep the same nodes when switching topics, including any open demo.
+export function showNotes(hash) {
+  const current = [...filters.children].find(link => link.hash === hash) || filters.firstElementChild;
+  if (!current) return;
+  for (const link of filters.children) {
+    if (link === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  for (const row of list.children) {
+    row.hidden = Boolean(current.dataset.series && row.dataset.series !== current.dataset.series);
+  }
+  if (!hash.startsWith('#note-')) return;
   const item = document.getElementById(hash.slice(1));
-  if (!item?.matches('#notes .note-row')) return;
-  const archive = item.closest('.note-archive');
-  if (archive) archive.open = true;
+  if (!item?.matches('#notes details.note-row')) return;
   item.open = true;
   const summary = item.querySelector('summary');
   summary.focus({ preventScroll: true });
-  if (item !== notebook.firstElementChild) {
-    summary.scrollIntoView({ block: 'start', behavior: 'instant' });
-  }
+  if (item !== list.firstElementChild) summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+async function readIndex(path) {
+  const response = await fetch(path, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(path + ' HTTP ' + response.status);
+  const entries = await response.json();
+  if (!Array.isArray(entries)) throw new Error('Invalid index: ' + path);
+  return entries;
 }
 
 export async function loadNotes() {
-  const latest = document.querySelector('.latest');
   try {
-    const res = await fetch('notes.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const notes = await res.json();
-    if (!notes.length) {
-      notebook.textContent = '暂无笔记。';
-      return;
+    // A failed index should never make the other collection disappear.
+    const results = await Promise.allSettled([readIndex('notes.json'), readIndex('posts.json')]);
+    const entries = results.flatMap(result => result.value ?? []);
+    entries.sort((a, b) => b.date.localeCompare(a.date));
+    list.replaceChildren();
+    const series = new Set();
+    for (const entry of entries) {
+      const row = entry.file ? renderPost(entry) : renderNote(entry);
+      row.dataset.series = entry.series || '随笔';
+      series.add(row.dataset.series);
+      list.append(row);
     }
-    const items = notes.map(renderNote);
-    notebook.replaceChildren(...items.slice(0, 4));
-    if (items.length > 4) {
-      const archive = element('details', 'note-archive');
-      archive.append(element('summary', '', '更早的笔记'), ...items.slice(4));
-      notebook.append(archive);
+    if (results.some(result => result.status === 'rejected')) {
+      notebook.append(element('p', 'note-error', entries.length
+        ? '部分笔记加载失败，请刷新重试。' : '笔记加载失败，请刷新重试。'));
+    } else if (!entries.length) {
+      list.textContent = '暂无笔记。';
     }
-    latest.href = '#' + items[0].id;
-    latest.querySelector('.latest-title').textContent = items[0].querySelector('.note-title').textContent;
+    if (!entries.length) return;
+
+    for (const name of ['', ...series]) {
+      const link = element('a', '', name || '全部');
+      link.href = name ? '#notes/' + encodeURIComponent(name) : '#notes';
+      link.dataset.series = name;
+      filters.append(link);
+    }
+    filters.hidden = series.size < 2;
+    const latest = document.querySelector('.latest');
+    const first = list.firstElementChild;
+    latest.href = first.getAttribute('href') || '#' + first.id;
+    latest.querySelector('.latest-title').textContent = first.querySelector('.note-title').textContent;
     latest.hidden = false;
-    if (location.hash.startsWith('#note-')) openNote(location.hash);
+    showNotes(location.hash);
   } catch (error) {
-    notebook.textContent = '笔记加载失败，请刷新重试。';
+    list.textContent = '笔记加载失败，请刷新重试。';
     console.error(error);
   } finally {
     notebook.setAttribute('aria-busy', 'false');
