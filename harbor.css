@@ -8,6 +8,7 @@
   --lane: #576e76;
   --ease: cubic-bezier(.2, .74, .22, 1);
   --scene: clamp(204px, 44svh, 420px);
+  --compact: clamp(74px, 9.6vw, 103px);
   --content: min(86%, 1220px);
   --outer: min(89.2%, 1270px);
   scroll-behavior: auto;
@@ -55,11 +56,13 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
 .sun { color: #ffac74; }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
-/* The canvas stays at full size. Crop it from the top when a section opens. */
+/* Fade to a separately composed panorama without stretching the landmarks. */
 .panorama { position: relative; height: var(--scene); transition: height .58s var(--ease); }
 .sky { position: absolute; inset: 0; overflow: hidden; transition: opacity .4s; }
 .panorama canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .sky canvas { position: absolute; bottom: 0; height: var(--scene); }
+.sky .sky-compact { height: var(--compact); opacity: 0; transition: opacity .15s; }
+.entered .sky-compact { opacity: 1; transition: opacity .28s .24s; }
 .sky::after {
   content: "";
   position: absolute;
@@ -99,7 +102,7 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
   place-items: center;
   min-height: 44px;
   min-width: 44px;
-  font-size: clamp(16px, 4.25vw, 56px);
+  font-size: clamp(16px, 3.65vw, 52px);
   font-weight: 680;
   letter-spacing: -.035em;
   line-height: 1.35;
@@ -122,7 +125,7 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
 .sections a:is([aria-expanded="true"], .target, :focus-visible) { color: var(--accent); }
 .sections a:is([aria-expanded="true"], .target, :focus-visible)::after { opacity: 1; transform: scaleX(1); }
 .sections:has(.target) a[aria-expanded="true"]:not(.target)::after { opacity: 0; }
-.entered .panorama { height: clamp(74px, 9.6vw, 103px); }
+.entered .panorama { height: var(--compact); }
 .entered .sky { opacity: .58; }
 .entered .rider { width: clamp(54px, 7.6vw, 77px); }
 .entered .sections { padding-block: 10px 25px; }
@@ -157,10 +160,7 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   font-weight: 550;
   overflow-wrap: anywhere;
 }
-.entry small, .note-topic { flex: 0 0 13%; font-size: 12px; color: var(--fg-muted); font-weight: 400; }
-@media (min-width: 701px) {
-  #posts .entry small { flex-basis: max(13%, 130px); }
-}
+.entry > small { flex: 0 0 13%; font-size: 12px; color: var(--fg-muted); font-weight: 400; }
 .entry::after, main summary::after { content: "↗"; margin-left: auto; color: var(--fg-muted); font: 400 17px/1 system-ui; }
 .more { display: flex; justify-content: space-between; align-items: center; }
 .more a, #about a { color: var(--accent); font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; }
@@ -193,17 +193,15 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .github, .home-back { font-size: 12px; }
   #theme-toggle { margin-left: -9px; }
   .sections { width: 91%; padding-block: 14px 28px; }
-  .sections a { font-size: clamp(16px, 5.15vw, 30px); }
+  .sections a { min-width: 32px; font-size: clamp(14px, 4.15vw, 28px); }
+  .entered .sections a { font-size: clamp(14px, 4vw, 18px); }
   .sections a::after { bottom: 0; }
   .rider { width: clamp(67px, 18vw, 92px); }
   .landing { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 0 18px; }
   .clock { min-height: 22px; font-size: 12px; margin: 0; }
   .latest { font-size: 12px; gap: 7px; }
   .entry, main summary { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 13px 0; }
-  @media (min-width: 701px) {
-  #posts .entry small { flex-basis: max(13%, 130px); }
-}
-.entry::after, main summary::after { grid-column: 2; grid-row: 1 / span 2; }
+  .entry::after, main summary::after { grid-column: 2; grid-row: 1 / span 2; }
   #pelican-home-grid .pelican-card { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 12px; }
   #pelican-home-grid .pelican-picture { width: 76px; grid-column: 2; grid-row: 1 / span 2; }
   #pelican-home-grid .pelican-card::after { grid-column: 3; }

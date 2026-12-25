@@ -1,10 +1,13 @@
+import { drawShenzhen } from './shenzhen.js';
+
 // The skyline is a static bitmap. Only the small rider canvas needs animation.
 export function initHarbor(nav) {
   const sky = document.querySelector('.sky canvas');
+  const compact = document.querySelector('.sky-compact');
   const rider = document.querySelector('.rider');
   const sprite = rider.querySelector('canvas');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!sky.getContext('2d') || !sprite.getContext('2d')) return () => {};
+  if (!sky.getContext('2d') || !compact.getContext('2d') || !sprite.getContext('2d')) return () => {};
   let dark, current = .5, target = .5, face = 1, spin = 0;
   let animation, prev = 0;
 
@@ -12,145 +15,8 @@ export function initHarbor(nav) {
   function harbor() {
     paintedWidth = sky.clientWidth;
     paintedHeight = sky.clientHeight;
-    const pixelSize = paintedWidth > 640 ? 1.85 : 1.45;
-    const width = sky.width = Math.round(paintedWidth / pixelSize);
-    const height = sky.height = Math.round(paintedHeight / pixelSize);
-    if (!width || !height) return;
-    const ctx = sky.getContext('2d');
-    const shore = Math.round(height * .745);
-    const scale = Math.min(width / 480, 1);
-    let seed = 2281;
-    const random = () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
-    const rect = (x, y, w, h, color) => {
-      ctx.fillStyle=color;
-      ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
-    };
-    const skyColors = dark ?
-      ['#0c1119','#101c2a','#192d43','#355369','#9e7b71','#273e52','#122737','#0c1119'] :
-      ['#f7f8f5','#edf5f7','#d3edf2','#b9dfe9','#ffe2bb','#b4d4dd','#d4e8e9','#f7f8f5'];
-    const gradient = ctx.createLinearGradient(0,0,0,height);
-    [0,.21,.44,.61,.739,.75,.91,1].forEach((offset,i) => gradient.addColorStop(offset,skyColors[i]));
-    rect(0,0,width,height,gradient);
-    const moonX=Math.round(width*.345), moonY=Math.round(height*.36);
-    const moonR=width < 370 ? 6 : 8;
-    const halo=ctx.createRadialGradient(moonX,moonY,moonR,moonX,moonY,moonR*5);
-    halo.addColorStop(0,dark?'#f4d9a21f':'#fff7c480');
-    halo.addColorStop(1,'#ffefb600');
-    rect(moonX-moonR*5,moonY-moonR*5,moonR*10,moonR*10,halo);
-    for(let y=-moonR;y<=moonR;y++){
-      for(let x=-moonR;x<=moonR;x++){
-        if(x*x+y*y<=moonR*moonR && (!dark || (x-3)**2+(y+2)**2>moonR*moonR)) rect(moonX+x,moonY+y,1,1,dark?'#ffe1aa':'#ffbd62');
-      }
-    }
-    for(let i=0;i<width*.21;i++){
-      const x=random()*width, y=(.06+random()*.48)*height;
-      const size=random();
-      if(!dark || Math.hypot(x-moonX,y-moonY)<moonR*2)continue;
-      rect(x,y,1,1,size<.74?'#a6ccec55':'#eee7cbad');
-      if(size>.966) {
-        rect(x-1,y,3,1,'#fff5d79c');
-        rect(x,y-1,1,3,'#fff5d79c');
-      }
-    }
-    for(const [cx,cy,length] of [[.05,.45,.17],[.24,.57,.1],[.62,.41,.13],[.84,.51,.22],[.96,.35,.12],[.39,.61,.14]]) {
-      for(let i=0;i<9;i++){
-        const dx=random()-.5;
-        rect((cx+dx*length)*width,cy*height-Math.max(0,5-Math.abs(dx)*10)*random(),width*length*(.15+random()*.58),i%3?1:2,dark?'#f5c8b510':'#ffffff57');
-      }
-    }
-    for (const [x,y] of [[.57,.44],[.59,.406],[.615,.457]]) {
-      const color=dark?'#7994a8':'#6d8e9c';
-      rect(width*x,height*y,2,1,color);
-      rect(width*x+2,height*y+1,1,1,color);
-      rect(width*x+3,height*y,2,1,color);
-    }
-    for(let layer=0;layer<2;layer++){
-      for(let x=0;x<width;x++){
-        const u=x/width;
-        const top = shore-(.066+.09*Math.abs(2*u-1)+Math.sin(16*u+layer*2.6)*.038+Math.sin(41*u+layer)*.018+Math.sin(108*u)*.008-layer*.047)*height;
-        rect(x,top,1,shore-top,dark?['#384d60','#2c4155'][layer]:['#aac9d2','#94b8c4'][layer]);
-      }
-    }
-    const lamps=dark?['#ffc183','#e8c389','#7f9ebc','#8eb8c3','#699ab1']:['#ffe3ac','#fff5cc','#a0c5cf','#d2eaed','#93b2bf'];
-    function windows(x,y,w,h,spacing,weight) {
-      for(let row=y+2;row<y+h-1;row+=spacing){
-        for(let col=x+1;col<x+w-1;col+=3){
-          if(random()>weight) continue;
-          ctx.globalAlpha=.34+random()*.56;
-          rect(col,row,random()>.68?2:1,1,lamps[Math.floor(random()*lamps.length)]);
-        }
-      }
-      ctx.globalAlpha=1;
-    }
-    function blocks(start,end,near) {
-      for(let x=start;x<end;){
-        const w=Math.ceil((near?5:3)+random()*(near?11:7)*scale);
-        const bend=Math.pow(Math.abs(x/width-.49)*1.93,.76);
-        const h=Math.round((.034+random()*(.038+bend*.17)) * height * (near ? .81 : 1));
-        const y=shore-h;
-        const colors=dark?(near?['#14293a','#1a2e40','#102333']:['#2b4255','#1e364b','#263d50']):(near?['#658d9f','#749da9','#7796a5']:['#86aebd','#8aafba','#99b9c6']);
-        const c=colors[Math.floor(random()*colors.length)];
-        rect(x,y,w,h,c);
-        if(random()>.44)rect(x+1,y-2,w*.55,3,c);
-        rect(x,y,1,h,'#cfecff1a');
-        windows(x,y,w,h,3,near ? .45 : .29);
-        x+=w+Math.floor(random()*3);
-      }
-    }
-    blocks(0,width,false);
-    function tower(fraction,ratio,style) {
-      const x=Math.round(width*fraction), h=Math.round(height*ratio), y=shore-h;
-      const w=Math.round((style==='peak'?10:8)*(.58+.42*scale));
-      const line=dark?'#7393a3':'#d1ecee';
-      for(let dy=0;dy<h;dy++){
-        const t=dy/h;
-        let size=w;
-        if(style==='peak')size=Math.max(1,Math.round(w*(t<.18?t*3:.54+t*.48)));
-        if(style==='bamboo')size=Math.max(1,Math.round(w*Math.sqrt(Math.min(1,t*2.1))*(1.16-t*.14)));
-        if(style==='steps')size=Math.round(w*(t < .1 ? .56 : t < .4 ? .75 : 1));
-        rect(x-size,y+dy,size*2+1,1,dark?'#152b3d':'#7398a9');
-        rect(x-size,y+dy,Math.max(1,size*.75),1,dark?'#223e55':'#88b1c3');
-        rect(x+size,y+dy,1,1,dark?'#385a72':'#638c9b');
-        if(style==='peak'||style==='bamboo')rect(x-size,y+dy,1,1,line);
-        if(style==='peak')rect(x+size*.45,y+dy,1,1,dark?'#7194a2':'#b7d2dc');
-        if(dy%3===0){
-          for(let dx=-size+2;dx<size-1;dx+=3){
-            if(random()>.24)rect(x+dx,y+dy,1,1,random()<.24?'#f0bc7db0':line+'88');
-          }
-        }
-        if(style==='bamboo' && dy%7===1)rect(x-size,y+dy,size*2,1,line+'55');
-      }
-      if(style==='steps')rect(x-1,y-4,1,5,line);
-      if(style==='peak')rect(x,y-3,1,4,line);
-      rect(x,y-(style==='steps'?5:3),1,1,'#fb916f');
-    }
-    tower(.092,.298,'steps');tower(.172,.403,'bamboo');tower(.24,.256,'steps');
-    tower(.743,.284,'steps');tower(.81,.543,'peak');tower(.895,.352,'steps');tower(.948,.256,'bamboo');
-    blocks(-4,width,true);
-    rect(0,shore,width,2,dark?'#0c2331':'#7097a3');
-    for(let x=0;x<width;x+=2+random()*4){
-      rect(x,shore-1,2,1,random()<.45?'#f4bc7b':'#ecce9c77');
-    }
-    // Distort a sample of the skyline to form broken reflections in the water.
-    const city = ctx.getImageData(0,0,width,shore);
-    for(let y=shore+2;y<height-2;y++){
-      const dy=y-shore;
-      for(let x=0;x<width;x+=Math.ceil(1+random()*3)){
-        const source = (Math.max(0,shore-Math.round(dy*1.65))*width+Math.max(0,Math.min(width-1,Math.round(x+random()*6-3))))*4;
-        const rgb=city.data;
-        ctx.fillStyle='rgb('+rgb[source]+','+rgb[source+1]+','+rgb[source+2]+')';
-        ctx.globalAlpha=(1-dy/(height-shore))*(.37+random()*.53);
-        ctx.fillRect(x,y,Math.ceil(1+random()*6),1);
-      }
-    }
-    ctx.globalAlpha=1;
-    for(let i=0;i<width*.65;i++){
-      const y=shore+3+random()*(height-shore-6);
-      rect(random()*width,y,1+random()*7,1,dark?'#8bcdff21':'#fbffff55');
-    }
-    for(const u of [.093,.167,.245,.611,.73,.815,.941]){
-      for(let i=0;i<9;i++)rect(u*width+(random()-.5)*9,shore+random()*21,random()*4,1,dark?'#f8bf7877':'#ffedbcac');
-    }
+    drawShenzhen(sky, dark);
+    drawShenzhen(compact, dark, true);
   }
   function drawRider(moving) {
     const ctx=sprite.getContext('2d');
