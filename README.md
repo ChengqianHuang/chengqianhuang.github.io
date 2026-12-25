@@ -8,11 +8,11 @@
 
 | 栏目 | 链接 | 内容来源 |
 | --- | --- | --- |
+| AI 动态 | `/#ai-news` | `ai-news.json` |
+| 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
 | 笔记 | `/#notes` | `notes.json` 和 `posts.json` |
 | 项目 | `/#projects` | `projects.json` |
-| AI 动态 | `/#ai-news` | `ai-news.json` |
 | 小游戏 | `/#arcade` | `games.json` |
-| 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
 | 关于 | `/#about` | `index.html`、`about.html` |
 
 原来的 `/#post-list` 仍可进入笔记。导航在 `main.js`，像素画和骑行动画在 `harbor.js`。首页的鹈鹕是装饰，不计入测试结果。
