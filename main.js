@@ -1,4 +1,4 @@
-import { initHarbor } from './harbor.js';
+import { initHarbor } from './harbor.js?v=2';
 import { loadProjects, loadNews, showNews } from './collections.js';
 import { loadNotes, showNotes } from './notes.js?v=4';
 

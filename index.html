@@ -15,7 +15,7 @@
   </script>
   <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="pelican.css?v=1.1.2">
-  <link rel="stylesheet" href="harbor.css?v=3">
+  <link rel="stylesheet" href="harbor.css?v=4">
   <link rel="stylesheet" href="notes.css?v=4">
 </head>
 <body class="harbor">
@@ -32,7 +32,10 @@
   </header>
 
   <div class="panorama" aria-hidden="true">
-    <div class="sky"><canvas></canvas></div>
+    <div class="sky">
+      <canvas></canvas>
+      <canvas class="sky-compact"></canvas>
+    </div>
     <div class="promenade"></div>
     <div class="rider"><canvas width="66" height="54"></canvas></div>
   </div>
@@ -113,7 +116,7 @@
   <button id="back-to-top" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
 
   <script src="theme.js?v=2"></script>
-  <script type="module" src="main.js?v=6"></script>
+  <script type="module" src="main.js?v=7"></script>
   <script src="easter-egg.js"></script>
   <script src="scroll.js?v=3"></script>
 </body>

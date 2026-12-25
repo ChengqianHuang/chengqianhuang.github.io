@@ -34,6 +34,19 @@
     await load('/');
     await until(() => find('.latest:not([hidden])'), '最新笔记未就绪');
     checkSection();
+    const panoramas = all('.sky canvas');
+    assert(panoramas.length === 2 && panoramas[0].height > panoramas[1].height, '全景与窄幅画布尺寸不符');
+    function skyColor(canvas) {
+      // Sample clear sky, away from the city and water.
+      const context = canvas.getContext('2d');
+      return context.getImageData(1, Math.floor(canvas.height * .24), 1, 1).data;
+    }
+    const original = panoramas.map(skyColor);
+    assert(original.every(pixel => pixel[3] === 255), '城市画布没有绘制');
+    find('#theme-toggle').click();
+    const changed = panoramas.map(skyColor);
+    find('#theme-toggle').click();
+    assert(changed.every((pixel, i) => Math.abs(pixel[0] - original[i][0]) > 80), '全景或窄幅没有跟随主题更新');
     const tabs = all('.sections a');
     assert(tabs.map(tab => tab.hash).join() === '#ai-news,#pelican-preview,#notes,#projects,#arcade,#about', '导航顺序错误');
     const tab = id => tabs.find(link => link.hash === '#' + id);
@@ -153,7 +166,7 @@
     await load('/#note-ghost-lap');
     await until(() => find('#note-ghost-lap[open] iframe'), '分享链接没有展开对应演示');
     checkSection('notes');
-    result.textContent = '通过 · 首屏布局、键盘导航、六个栏目、项目链接、动态来源、专题混排、搜索及重置、旧文章地址、最新笔记、游戏入口、动画复用、分享链接';
+    result.textContent = '通过 · 深圳日夜全景与窄幅、首屏布局、键盘导航、六个栏目、项目链接、动态来源、专题混排、搜索及重置、旧文章地址、最新笔记、游戏入口、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;
