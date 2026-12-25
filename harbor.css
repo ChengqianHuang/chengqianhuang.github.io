@@ -99,7 +99,7 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
   place-items: center;
   min-height: 44px;
   min-width: 44px;
-  font-size: clamp(16px, 4.25vw, 56px);
+  font-size: clamp(16px, 3.65vw, 52px);
   font-weight: 680;
   letter-spacing: -.035em;
   line-height: 1.35;
@@ -190,7 +190,8 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .github, .home-back { font-size: 12px; }
   #theme-toggle { margin-left: -9px; }
   .sections { width: 91%; padding-block: 14px 28px; }
-  .sections a { font-size: clamp(16px, 5.15vw, 30px); }
+  .sections a { min-width: 32px; font-size: clamp(14px, 4.15vw, 28px); }
+  .entered .sections a { font-size: clamp(14px, 4vw, 18px); }
   .sections a::after { bottom: 0; }
   .rider { width: clamp(67px, 18vw, 92px); }
   .landing { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 0 18px; }

@@ -1,0 +1,44 @@
+[
+  {
+    "date": "2026-12-21",
+    "source": "Anthropic",
+    "title": "Claude Opus 5.6 和 Sonnet 5.6 发布",
+    "summary": "这次更新加强了空间理解。用 Claude 3D Builds 做模型时，可以直接用文字说明哪里要改。",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+    "date": "2026-12-21",
+    "source": "Anthropic",
+    "title": "Anthropic 公开了两份 Claude 对齐报告",
+    "summary": "一份介绍怎么训练 Claude 遵循预期的行为准则，另一份讲怎么检验训练结果。",
+    "url": "https://www.anthropic.com/research/aligning-claude"
+  },
+  {
+    "date": "2026-12-18",
+    "source": "OpenAI",
+    "title": "GPT-Live-1.2 支持实时双向视频对话",
+    "summary": "在 ChatGPT 和 API 里，模型可以一边看你分享的画面，一边听你说话、实时回应。",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+    "date": "2026-12-18",
+    "source": "Google",
+    "title": "Google 推出面向高频任务的 Gemini Helium",
+    "summary": "Helium 能在多步编程任务中并行调用工具。Google 用一款网页游戏展示了生成耗时和输入量的变化。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+    "date": "2026-12-11",
+    "source": "OpenAI",
+    "title": "GPT-6.3 Astra 给 Codex 带来持久模式",
+    "summary": "Codex 和 Responses API 可以给单个任务留出数小时，让模型根据每轮尝试的结果继续调整方案。",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "date": "2026-12-03",
+    "source": "Google",
+    "title": "Gemini API 可以在对话中途更换工具了",
+    "summary": "Interactions API 开放预览。开发者能按需追加工具、修改系统指令，同时保留已有的提示词缓存。",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+  }
+]
