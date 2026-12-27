@@ -1,0 +1,28 @@
+[
+  {
+    "repo": "dsh-lark",
+    "summary": "在飞书里给本地的 DSH 派活。手机上可以看进度、收文件，还能接着网页里的会话聊。",
+    "post": "dsh-lark"
+  },
+  {
+    "repo": "dsh-personal",
+    "summary": "给 DSH 装一本私人手账。看过的电影、读过的书和手头的任务，都记在本地 SQLite 里。",
+    "post": "dsh-personal-assistant"
+  },
+  {
+    "repo": "agent-ticket",
+    "summary": "用一张工单记录多个 Agent 之间的交接。轮到谁、等谁拍板，重启之后还能接着查。"
+  },
+  {
+    "repo": "tv-remote",
+    "summary": "给电视盒子装个播放器，手机扫码就能换台、调音量。支持自己导入 M3U 和 TXT 频道列表。"
+  },
+  {
+    "repo": "ai-learning",
+    "summary": "从检索一篇文档到给整套资料做问答。每章把原理笔记和可以动手跑的实验放在一起。"
+  },
+  {
+    "repo": "light-code",
+    "summary": "基于 Zed 改的本地代码编辑器，保留了终端、Git 和语言服务，去掉了账号登录和在线协作。"
+  }
+]

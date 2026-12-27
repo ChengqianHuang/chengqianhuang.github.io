@@ -7,7 +7,7 @@
   // 只允许字母数字、连字符、下划线，.md 后缀可省略，防路径穿越
   const m = file.match(/^([A-Za-z0-9_-]+?)(?:\.md)?$/);
   if (!m || !file) {
-    el.innerHTML = '<p>无效的文章地址。</p><p><a href="/">← 返回首页</a></p>';
+    el.innerHTML = '<p>无效的文章地址。</p><p><a href="/#notes">← 返回笔记</a></p>';
     return;
   }
   const mdFile = m[1] + '.md';
@@ -24,7 +24,7 @@
       ${meta.title ? `<h1>${escapeHtml(meta.title)}</h1>` : ''}
       ${byline ? `<p class="post-meta-top">${byline}</p>` : ''}
       ${html}
-      <p style="margin-top:48px"><a href="/">← 返回首页</a></p>`;
+      <p style="margin-top:48px"><a href="/#notes">← 返回笔记</a></p>`;
     document.title = (meta.title ? meta.title + ' - ' : '') + 'Chengqian Huang';
 
     // 代码高亮（CDN 加载失败时静默降级为纯文本代码块）
@@ -35,7 +35,7 @@
     const target = document.getElementById(location.hash.slice(1));
     if (target && el.contains(target)) target.scrollIntoView({ behavior: 'instant' });
   } catch (err) {
-    el.innerHTML = '<p>文章加载失败。</p><p><a href="/">← 返回首页</a></p>';
+    el.innerHTML = '<p>文章加载失败。</p><p><a href="/#notes">← 返回笔记</a></p>';
     console.error(err);
   }
 })();

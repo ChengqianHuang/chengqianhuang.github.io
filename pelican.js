@@ -41,7 +41,7 @@
     reducedMotion.addEventListener('change',event=>{ paused=event.matches; motionState(); });
     const cards=entries.slice(0,home ? 3 : entries.length).map((item,index)=>{
       const href=`#result=${encodeURIComponent(item.id)}`;
-      return `<a class="pelican-card${home ? ' entry' : ''}" href="${esc(href)}" data-result-index="${index}" aria-label="查看 ${esc(item.model)} / ${esc(item.harness)}">
+      return `<a class="pelican-card" href="${esc(href)}" data-result-index="${index}" aria-label="查看 ${esc(item.model)} / ${esc(item.harness)}">
         <div class="pelican-picture"><img src="${esc(imagePath(item))}" ${item.animated ? `data-motion-index="${index}"` : ''} alt="${esc(item.model)} 生成的鹈鹕骑自行车" width="${item.width}" height="${item.height}" loading="lazy"></div>
         <div class="pelican-card-caption"><h3>${esc(item.model)}</h3><p>${esc(item.harness)}</p></div></a>`;
     }).join('');

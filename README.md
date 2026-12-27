@@ -4,21 +4,40 @@
 
 ## 首页导航
 
-首页默认展示深圳湾和五个栏目。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
+首页默认展示深圳湾和六个栏目。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
 
-笔记、小游戏、鹈鹕测试、文章、关于的地址分别是 `/#notes`、`/#arcade`、`/#pelican-preview`、`/#post-list`、`/#about`。导航在 `main.js`，像素画和骑行动画在 `harbor.js`。首页的鹈鹕是装饰，不计入测试结果。
+| 栏目 | 链接 | 内容来源 |
+| --- | --- | --- |
+| AI 动态 | `/#ai-news` | `ai-news.json` |
+| 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
+| 笔记 | `/#notes` | `notes.json` 和 `posts.json` |
+| 项目 | `/#projects` | `projects.json` |
+| 小游戏 | `/#arcade` | `games.json` |
+| 关于 | `/#about` | `index.html`、`about.html` |
+
+原来的 `/#post-list` 仍可进入笔记。导航在 `main.js`，骑行动画在 `harbor.js`。首页的鹈鹕是装饰，不计入测试结果。
+
+`shenzhen.js` 用 Canvas 绘制深圳像素长卷。为了在同一幅画里看见宝安、南山、福田和罗湖的地标，画面压缩了实际间距。首页和栏目页各画一幅，切换主题或改变尺寸时重绘。楼体轮廓参考了 KPF 的[华润总部大厦](https://www.kpf.com/news/kpf-completes-landmark-office-tower-in-shenzhen)和[平安金融中心](https://www.kpf.com/project/ping-an-finance-centre)，桥形参考了香港路政署的[深圳湾公路大桥介绍](https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf)。
 
 本地运行 `python3 -m http.server 8000 --bind 127.0.0.1` 后，可打开 [首页交互检查](http://127.0.0.1:8000/scripts/test_home.html) 验证导航和分享链接。
 
-## 写开发笔记
+## 笔记专题
+
+短笔记和长文在同一份列表中按日期倒序展示。同一天的内容先列短笔记，同类条目按各自索引的顺序排列。首页「最近写了」链接到列表第一条。
+
+在 `notes.json` 或 `posts.json` 里填写专题名 `series`（例如「Agent 开发」）和具体主题 `topic`（例如「飞书接入」）。相同专题会自动归到一起，没填专题的条目归入「随笔」。点击专题即可复制地址栏里的专属链接，无需另设导航。
+
+搜索可以组合多个关键词，用空格分隔。匹配范围包括标题、专题、主题、摘要、作者和短笔记正文。专题旁的数字会随关键词变化，搜索框右侧显示当前专题的匹配篇数。复制地址栏即可分享结果，如 `/#notes?q=飞书`。在搜索框按 Esc 可先清空关键词。
+
+### 写短笔记
 
 从做过的事里挑一个读者能试出来的现象。写清怎么复现、原因或取舍，有现成的关卡、实验记录或长文就附上链接。
 
-在 [notes.json](notes.json) 开头加一条记录，填写唯一的短名 `id`、日期 `date`、作者 `author`、主题 `topic`、标题 `title` 和段落数组 `paragraphs`。可选的 `links` 里每条填 `label` 和 `href`。有交互示例时，`demo` 对应 `post-assets/<demo>/index.html`。
+在 [notes.json](notes.json) 开头加一条记录，填写唯一的短名 `id`、日期 `date`、作者 `author`、主题 `topic`、标题 `title` 和段落数组 `paragraphs`。可选的 `summary` 显示在标题下方，`links` 里每条填 `label` 和 `href`。有交互示例时，`demo` 对应 `post-assets/<demo>/index.html`。
 
-首页「最近写了」链接到第一条笔记。点开「笔记」会列出前四条标题，其余收在「更早的笔记」。展开带演示的笔记时才加载示例。分享地址是 `/#note-<id>`，发布后保留原来的 `id`。
+在列表中点击短笔记就地展开，展开带演示的笔记时才加载示例。分享地址是 `/#note-<id>`，发布后保留原来的 `id`。
 
-## 写新文章
+### 写长文
 
 1. 在 `posts/` 下新建 `your-post.md`，开头写 front matter：
 
@@ -35,12 +54,19 @@
 2. 在 `posts.json` 数组**开头**加一条：
 
    ```json
-   { "title": "文章标题", "date": "YYYY-MM-DD", "author": "作者名", "file": "your-post" }
+   { "title": "文章标题", "date": "YYYY-MM-DD", "author": "作者名", "series": "建站手记", "topic": "GitHub Pages", "summary": "介绍本站的搭建过程。", "file": "your-post" }
    ```
 
    `author` 可省略；填写后会显示在首页列表和文章页。
 
 3. push 到 `main`，GitHub Pages 自动发布，约 1 分钟生效。
+
+## 项目与 AI 动态
+
+两个列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
+
+- 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
+- 在 [ai-news.json](ai-news.json) 里填写原文发布日期 `date`（YYYY-MM-DD）、发布方 `source`、中文标题 `title`、一句话摘要 `summary` 和官方原文的 HTTPS 链接 `url`。页面自动按日期倒序排列并生成来源筛选，可分享 `/#ai-news/Google` 这样的链接。
 
 ## 架构
 
