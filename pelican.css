@@ -1,16 +1,8 @@
 .pelican-home, .pelican-page .container { max-width: 1160px; }
 .pelican-home { padding-bottom: 86px; scroll-margin-top: 90px; }
-.pelican-all, .pelican-back { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
-.pelican-all:hover, .pelican-back:hover { text-decoration: underline; }
-.pelican-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
-.pelican-card { min-width: 0; display: block; color: var(--fg); text-decoration: none; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); overflow: hidden; transition: border-color .2s, transform .2s; }
-.pelican-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-.pelican-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.pelican-back { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+.pelican-back:hover { text-decoration: underline; }
 .pelican-picture { background: #f6f5f1; aspect-ratio: 4 / 3; }
-.pelican-picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.pelican-card-caption { padding: 18px; }
-.pelican-card-caption h3 { font-size: 17px; line-height: 1.4; margin: 0 0 7px; }
-.pelican-card-caption p { color: var(--fg-muted); font-size: 13px; margin: 0; }
 .pelican-page { --accent: #5265ee; }
 :root[data-theme="dark"] .pelican-page { --accent: #8a9aff; }
 .pelican-page .site-header nav a[aria-current] { color: var(--accent); }
@@ -38,11 +30,7 @@
 #pelican-detail-prompt { margin: 0; font: 14px/1.8 "SF Mono",Menlo,Consolas,monospace; overflow-wrap: anywhere; }
 .pelican-home .section-heading > div { flex: 1; }
 body.pelican-modal-open { overflow: hidden; }
-@media (min-width: 761px) {
-  .pelican-grid:has(> .pelican-card:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
 @media (max-width: 760px) {
-  .pelican-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
   .pelican-detail-body { grid-template-columns: 1fr; }
   .pelican-detail-info { border-left: 0; border-top: 1px solid var(--border); }
   .pelican-page .site-header .container { flex-wrap: wrap; gap: 10px; }
@@ -51,10 +39,8 @@ body.pelican-modal-open { overflow: hidden; }
   .pelican-page .site-title { font-size: 15px; }
 }
 @media (max-width: 480px) {
-  .pelican-grid { grid-template-columns: 1fr; }
   .pelican-home .section-heading { display: flex; align-items: end; }
   .pelican-main { padding-top: 28px; }
   .pelican-detail-head { padding: 16px; gap: 10px; }
   .pelican-detail-info { padding: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .pelican-card:hover { transform: none; } }

@@ -14,8 +14,8 @@ let hoverTimer;
 const loaders = new Map([
   ['#projects', loadProjects],
   ['#ai-news', loadNews],
-  ['#arcade', () => import('./games.js?v=3')],
-  ['#pelican-preview', () => import('./pelican.js?v=1.1.5')],
+  ['#arcade', () => import('./games.js?v=4')],
+  ['#pelican-preview', () => import('./pelican.js?v=1.1.6')],
 ]);
 
 function clearHover() {

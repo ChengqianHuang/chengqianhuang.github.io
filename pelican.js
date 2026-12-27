@@ -1,8 +1,8 @@
 // 展示层只呈现模型、harness、提示词；完整提交记录与校验独立保存。
 (async () => {
   const home = document.getElementById('pelican-home-grid');
-  const gallery = document.getElementById('pelican-gallery');
-  if (!home && !gallery) return;
+  const gallery = home || document.getElementById('pelican-gallery');
+  if (!gallery) return;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeAsset = path => typeof path === 'string' && /^pelican-assets\/[A-Za-z0-9_./-]+\.svg$/.test(path) && !path.includes('..');
   try {
@@ -39,24 +39,22 @@
     const motionButton=document.getElementById('pelican-motion-toggle');
     motionButton.hidden=!entries.some(item=>item.animated);
     reducedMotion.addEventListener('change',event=>{ paused=event.matches; motionState(); });
-    const cards=entries.slice(0,home ? 3 : entries.length).map((item,index)=>{
+    const cards=entries.map((item,index)=>{
       const href=`#result=${encodeURIComponent(item.id)}`;
       return `<a class="pelican-card" href="${esc(href)}" data-result-index="${index}" aria-label="查看 ${esc(item.model)} / ${esc(item.harness)}">
         <div class="pelican-picture"><img src="${esc(imagePath(item))}" ${item.animated ? `data-motion-index="${index}"` : ''} alt="${esc(item.model)} 生成的鹈鹕骑自行车" width="${item.width}" height="${item.height}" loading="lazy"></div>
         <div class="pelican-card-caption"><h3>${esc(item.model)}</h3><p>${esc(item.harness)}</p></div></a>`;
     }).join('');
-    (home || gallery).innerHTML=cards || '<p class="pelican-empty">暂无结果。</p>';
+    gallery.innerHTML=cards || '<p class="pelican-empty">暂无结果。</p>';
     motionState();
     const dialog=document.getElementById('pelican-detail');
     let activeIndex=-1;
     let enlargedImage=null;
     let originalPicture=null;
     let closing=false;
-    const detailImages=new Map();
     function restoreImage() {
       if (enlargedImage) {
-        if (originalPicture) originalPicture.append(enlargedImage);
-        else enlargedImage.remove();
+        originalPicture.append(enlargedImage);
       }
       enlargedImage=null;
       originalPicture=null;
@@ -66,21 +64,12 @@
       const wasOpen=dialog.open;
       if (activeIndex!==index) {
         restoreImage();
-        // Reuse the preview's animation; load other results only when requested.
-        const card=(home || gallery).querySelector(`[data-result-index="${index}"]`);
-        let image=card?.querySelector('img') || detailImages.get(index);
-        if (!image) {
-          image=document.createElement('img');
-          image.src=imagePath(item);
-          image.alt=`${item.model} 生成的鹈鹕骑自行车`;
-          image.width=item.width;
-          image.height=item.height;
-          if (item.animated) image.dataset.motionIndex=String(index);
-          detailImages.set(index,image);
-        }
-        enlargedImage=image;
-        originalPicture=image.parentElement;
-        document.getElementById('pelican-detail-image').append(image);
+        // Move the original SVG into the dialog so its animation keeps its place.
+        // A direct link can open a card far below the lazy-loading threshold.
+        originalPicture=gallery.querySelector(`[data-result-index="${index}"] .pelican-picture`);
+        enlargedImage=originalPicture.querySelector('img');
+        enlargedImage.loading='eager';
+        document.getElementById('pelican-detail-image').append(enlargedImage);
       }
       activeIndex=index;
       document.getElementById('pelican-detail-title').textContent=item.model;
@@ -108,7 +97,7 @@
       }
     }
     function step(direction) { if (entries.length) show((activeIndex+direction+entries.length)%entries.length); }
-    (home || gallery).addEventListener('click',event=>{
+    gallery.addEventListener('click',event=>{
       const link=event.target.closest('[data-result-index]');
       if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault(); show(Number(link.dataset.resultIndex));
@@ -138,9 +127,9 @@
     }
     fromHash(); addEventListener('popstate',fromHash); addEventListener('hashchange',fromHash);
   } catch (error) {
-    (home || gallery).innerHTML='<p class="pelican-empty">加载失败，请刷新重试。</p>';
+    gallery.innerHTML='<p class="pelican-empty">加载失败，请刷新重试。</p>';
     console.error(error);
   } finally {
-    (home || gallery).setAttribute('aria-busy','false');
+    gallery.setAttribute('aria-busy','false');
   }
 })();

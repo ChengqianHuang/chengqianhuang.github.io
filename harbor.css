@@ -168,8 +168,9 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
 #about { line-height: 1.95; }
 #about p { margin: 0 0 10px; max-width: 46em; }
 
-/* Use the same full-size cards as the gallery. */
-.pelican-toolbar {
+/* Shared controls for the two homepage galleries. */
+.gallery-toolbar {
+  min-height: 63px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -177,9 +178,13 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   padding: 6px 0 12px;
   border-top: 1px solid var(--border);
 }
-.pelican-toolbar .pelican-all { display: flex; align-items: center; min-height: 44px; }
-.pelican-toolbar .pelican-motion { background: transparent; font-size: 13px; }
-.pelican-card:hover .pelican-card-caption h3 { color: var(--accent); }
+.gallery-toolbar a { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--accent); font-weight: 600; }
+.gallery-toolbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gallery-toolbar .pelican-motion { background: transparent; font-size: 13px; }
+#arcade .game-cover { background: #101b2c; aspect-ratio: 2 / 1; }
+#arcade .game-cover img { object-fit: cover; }
+/* Illustrated covers put their titles near the top. */
+#arcade .game-cover img[src*=".svg"] { object-position: 50% 22%; }
 
 @media (max-width: 700px) {
   :root { --content: 90%; --outer: 90%; --scene: clamp(184px, 39svh, 320px); }

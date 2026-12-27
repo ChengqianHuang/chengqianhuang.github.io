@@ -15,6 +15,8 @@
 | 小游戏 | `/#arcade` | `games.json` |
 | 关于 | `/#about` | `index.html`、`about.html` |
 
+「小游戏」和「鹈鹕测试」共用 `gallery.css`，打开栏目后展示完整清单，封面和动画按需加载。点游戏卡片可直接开玩，点鹈鹕卡片可查看大图和提示词。
+
 原来的 `/#post-list` 仍可进入笔记。导航在 `main.js`，骑行动画在 `harbor.js`。首页的鹈鹕是装饰，不计入测试结果。
 
 `shenzhen.js` 用 Canvas 绘制深圳像素长卷。为了在同一幅画里看见宝安、南山、福田和罗湖的地标，画面压缩了实际间距。首页和栏目页各画一幅，切换主题或改变尺寸时重绘。楼体轮廓参考了 KPF 的[华润总部大厦](https://www.kpf.com/news/kpf-completes-landmark-office-tower-in-shenzhen)和[平安金融中心](https://www.kpf.com/project/ping-an-finance-centre)，桥形参考了香港路政署的[深圳湾公路大桥介绍](https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf)。

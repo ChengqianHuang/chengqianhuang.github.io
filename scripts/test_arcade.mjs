@@ -6,9 +6,12 @@ const games=JSON.parse(readFileSync(new URL('../games.json',import.meta.url)));
 assert.equal(new Set(games.map(g=>g.id)).size,games.length);
 for(const g of games){for(const field of ['url','cover'])assert(existsSync(new URL('..'+g[field].split('?')[0],import.meta.url)),g[field]);
  const page=readFileSync(new URL('..'+g.url,import.meta.url),'utf8');assert(page.includes(`data-game-id="${g.id}"`),'history missing: '+g.id);}
-const home=homeGames(games);assert.equal(home.length,4);assert.equal(new Set(home.map(g=>g.id)).size,4);
+const home=homeGames(games);
+assert.equal(home.length,games.length);
+assert.deepEqual(new Set(home.map(g=>g.id)),new Set(games.map(g=>g.id)));
 assert.deepEqual(home.slice(0,2).map(g=>g.id),['demolition','harbor-rush']);
 const next={id:'future',title:'Future',category:'unknown'};
+assert.equal(homeGames([next,...games]).length,games.length+1);
 assert.equal(homeGames([next,...games])[2].id,'future','a new submission must reach the homepage');
 assert.equal(homeGames([next,...games])[0].id,'demolition','new submissions must not displace featured games');
 const grouped=gameGroups([next,...games]);assert.equal(grouped.flatMap(g=>g.games).length,games.length+1);assert.equal(grouped.at(-1).games[0],next);

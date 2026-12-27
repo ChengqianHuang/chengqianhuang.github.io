@@ -1,0 +1,33 @@
+/* Keep game covers and pelican drawings at their own aspect ratios. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.gallery-grid :is(.game-card, .pelican-card) {
+  min-width: 0;
+  display: block;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.gallery-grid :is(.game-card, .pelican-card):hover { border-color: var(--accent); transform: translateY(-3px); }
+.gallery-grid a:hover h3 { color: var(--accent); }
+.gallery-grid a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.gallery-grid img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-grid :is(.game-card-body, .pelican-card-caption) { padding: 18px; }
+.gallery-grid h3 { font-size: 17px; line-height: 1.4; margin: 0 0 7px; overflow-wrap: anywhere; }
+.gallery-grid p { color: var(--fg-muted); font-size: 13px; margin: 0; }
+@media (max-width: 760px) {
+  .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid :is(.game-card, .pelican-card):hover { transform: none; }
+}

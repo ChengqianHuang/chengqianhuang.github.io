@@ -36,7 +36,7 @@ Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the
 - `schemas/pelican-result.schema.json`：正式记录的 JSON Schema（Draft 2020-12）。
 - `schemas/pelican-manifest.schema.json`：索引格式。
 
-`id` 和 JSON 文件名必须一致。已发布结果和生成原图应保留；模型新版本、新 harness 或重新生成要使用新的 ID。画廊按索引顺序显示，首页最多取前三个结果。有正式结果时，版式示例自动退出展示。
+`id` 和 JSON 文件名必须一致。已发布结果和生成原图应保留；模型新版本、新 harness 或重新生成要使用新的 ID。首页「鹈鹕测试」和独立画廊均按索引顺序展示全部结果，图片按需加载。有正式结果时，版式示例自动退出展示。
 
 ## 一份记录的形状
 
