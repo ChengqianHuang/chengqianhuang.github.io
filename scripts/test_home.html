@@ -141,7 +141,20 @@
     tab('pelican-preview').click();
     checkSection('pelican-preview');
     await until(() => find('.pelican-card img'), '鹈鹕预览加载失败');
-    const card = find('.pelican-card');
+    const cards = all('#pelican-home-grid .pelican-card');
+    assert(cards.length === 3 && find('.pelican-toolbar a[href="/pelican.html"]'), '鹈鹕预览或完整画廊入口缺失');
+    for (const [width, columns] of [[320,1], [390,1], [680,2], [1280,3]]) {
+      frame.width = width;
+      const boxes = cards.map(card => card.getBoundingClientRect());
+      const first = boxes[0];
+      const picture = cards[0].querySelector('.pelican-picture').getBoundingClientRect();
+      const caption = cards[0].querySelector('.pelican-card-caption').getBoundingClientRect();
+      assert(boxes.filter(box => box.top === first.top).length === columns, width + 'px 鹈鹕卡片列数错误');
+      assert(picture.width >= first.width - 3 && picture.height >= picture.width * .74 && caption.top >= picture.bottom - 1,
+        width + 'px 鹈鹕大卡片退化为小图列表');
+    }
+    frame.width = 390;
+    const card = cards[0];
     const image = card.querySelector('img');
     card.click();
     assert(find('dialog[open] img') === image, '大图没有沿用预览的动画');
@@ -166,7 +179,7 @@
     await load('/#note-ghost-lap');
     await until(() => find('#note-ghost-lap[open] iframe'), '分享链接没有展开对应演示');
     checkSection('notes');
-    result.textContent = '通过 · 深圳日夜全景与窄幅、首屏布局、键盘导航、六个栏目、项目链接、动态来源、专题混排、搜索及重置、旧文章地址、最新笔记、游戏入口、动画复用、分享链接';
+    result.textContent = '通过 · 深圳日夜全景与窄幅、首屏布局、键盘导航、六个栏目、项目链接、动态来源、专题混排、搜索及重置、旧文章地址、最新笔记、游戏入口、鹈鹕大卡片、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

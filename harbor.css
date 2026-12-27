@@ -168,24 +168,18 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
 #about { line-height: 1.95; }
 #about p { margin: 0 0 10px; max-width: 46em; }
 
-/* Keep the original animated preview in the row and move it into the dialog. */
-#pelican-home-grid .pelican-card {
+/* Use the same full-size cards as the gallery. */
+.pelican-toolbar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  border: 0;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 6px 0 12px;
   border-top: 1px solid var(--border);
-  border-radius: 0;
-  background: none;
-  padding: 10px 0;
-  transform: none;
 }
-#pelican-home-grid .pelican-card:hover { color: var(--accent); }
-#pelican-home-grid .pelican-card-caption { display: contents; }
-#pelican-home-grid .pelican-card-caption p { order: -2; flex: 0 0 13%; font-size: 12px; }
-#pelican-home-grid .pelican-card-caption h3 { order: -1; font-size: inherit; margin: 0; font-weight: inherit; }
-#pelican-home-grid .pelican-picture { flex: 0 0 88px; margin-left: auto; border-radius: 6px; overflow: hidden; }
-#pelican-home-grid .pelican-card::after { margin: 0; }
+.pelican-toolbar .pelican-all { display: flex; align-items: center; min-height: 44px; }
+.pelican-toolbar .pelican-motion { background: transparent; font-size: 13px; }
+.pelican-card:hover .pelican-card-caption h3 { color: var(--accent); }
 
 @media (max-width: 700px) {
   :root { --content: 90%; --outer: 90%; --scene: clamp(184px, 39svh, 320px); }
@@ -202,10 +196,6 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .latest { font-size: 12px; gap: 7px; }
   .entry, main summary { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 13px 0; }
   .entry::after, main summary::after { grid-column: 2; grid-row: 1 / span 2; }
-  #pelican-home-grid .pelican-card { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 12px; }
-  #pelican-home-grid .pelican-picture { width: 76px; grid-column: 2; grid-row: 1 / span 2; }
-  #pelican-home-grid .pelican-card::after { grid-column: 3; }
-  #pelican-home-grid .pelican-card-caption p { grid-column: 1; grid-row: 1; }
 }
 @media (max-width: 366px) {
   .mast { gap: 7px; }
