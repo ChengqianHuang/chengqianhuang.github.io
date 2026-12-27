@@ -4,16 +4,25 @@
   if(!catalogs.length)return;
   try{
     const [{homeGames,gameGroups,GROUPS,recentIds,RECENT_KEY},{gameStore},response]=await Promise.all([
-      import('./game-catalog.mjs'),import('./game-storage.mjs'),fetch('/games.json',{cache:'no-cache'})
+      import('./game-catalog.mjs?v=2'),import('./game-storage.mjs'),fetch('/games.json',{cache:'no-cache'})
     ]);
     if(!response.ok)throw Error(`HTTP ${response.status}`);
     const games=await response.json();if(!Array.isArray(games))throw Error('Invalid game catalog');
-    function card(game){
+    const categories = new Map(GROUPS);
+    function card(game, compact = false){
       const a=document.createElement('a');a.className='game-card';a.href=game.url;a.setAttribute('aria-label',`玩${game.title}`);
       const picture=document.createElement('div');picture.className='game-cover';
-      const image=document.createElement('img');Object.assign(image,{src:game.cover,alt:'',width:720,height:440,loading:'lazy',decoding:'async'});picture.append(image);
+      const image=document.createElement('img');Object.assign(image,{alt:'',width:720,height:440,loading:'lazy',decoding:'async',src:game.cover});picture.append(image);
       const body=document.createElement('div');body.className='game-card-body';
       const name=document.createElement('h3');name.textContent=game.title;
+      if (compact) {
+        const category = document.createElement('p');
+        category.textContent = categories.get(game.category) || '更多游戏';
+        a.title = game.description;
+        body.append(name, category);
+        a.append(picture, body);
+        return a;
+      }
       const description=document.createElement('p');description.className='game-description';description.textContent=game.description;
       const controls=document.createElement('p');controls.className='game-controls';controls.textContent=game.controls;
       const play=document.createElement('span');play.className='game-play';play.textContent='开始玩 →';
@@ -30,17 +39,7 @@
           const link=document.createElement('a');link.href=`#${section.id}`;link.textContent=group.title;nav.append(link);return section;
         });catalog.replaceChildren(nav,...sections);
       }else{
-        const categories = new Map(GROUPS);
-        catalog.replaceChildren(...homeGames(games).map(game => {
-          const link = document.createElement('a');
-          link.className = 'entry';
-          link.href = game.url;
-          link.title = game.description;
-          const category = document.createElement('small');
-          category.textContent = categories.get(game.category) || '其他';
-          link.append(category, game.title);
-          return link;
-        }));
+        catalog.replaceChildren(...homeGames(games).map(game => card(game, true)));
       }
       catalog.setAttribute('aria-busy','false');
     }

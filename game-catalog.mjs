@@ -7,7 +7,7 @@ export function homeGames(games) {
   const featured = games.filter(g => Number.isInteger(g.featured) && g.featured > 0)
     .sort((a,b) => a.featured-b.featured).slice(0,2);
   const ids = new Set(featured.map(g => g.id));
-  return [...featured, ...games.filter(g => !ids.has(g.id))].slice(0,4);
+  return [...featured, ...games.filter(g => !ids.has(g.id))];
 }
 export function gameGroups(games) {
   const groups = GROUPS.map(([id,title]) => ({id,title,games:games.filter(g=>g.category===id)}));
