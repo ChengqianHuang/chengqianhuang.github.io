@@ -191,3 +191,4 @@
   .topics { gap: 1px; }
   .topics a { padding-inline: 6px; gap: 3px; font-size: 12px; }
 }
+.note-demo[data-demo="shenzhen"] { height: clamp(435px, calc(30vw + 275px), 493px); aspect-ratio: auto; background:transparent; }

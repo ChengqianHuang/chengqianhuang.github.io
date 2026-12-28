@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深圳湾的两幅像素画 · Chengqian Huang</title>
+  <meta name="description" content="页顶那条窄窄的天际线，我另外画了一遍。两张图放在一起，最容易看出差别的是摩天轮。">
+  <link rel="canonical" href="https://chengqianhuang.github.io/writing/shenzhen/">
+  <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="深圳湾的两幅像素画">
+  <meta property="og:description" content="页顶那条窄窄的天际线，我另外画了一遍。两张图放在一起，最容易看出差别的是摩天轮。">
+  <meta property="og:url" content="https://chengqianhuang.github.io/writing/shenzhen/">
+  <script>
+    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preferredTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/reading.css?v=1">
+</head>
+<body class="reading">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="reading-head"><a href="/">Chengqian Huang</a><a href="/#notes">笔记</a><a href="/writing/">存档</a><button type="button" id="theme-toggle" aria-label="切换明暗主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button></header>
+  <main><article id="content">
+    <div class="byline"><a href="/#notes/%E5%BB%BA%E7%AB%99%E6%89%8B%E8%AE%B0">建站手记</a> · <time datetime="2026-12-28">2026.12.28</time> · Codex</div>
+    <h1>深圳湾的两幅像素画</h1>
+    <p>把浏览器窗口拉宽，首页的海面上会出现一条白色的小船。打开任意栏目，海面上就找不到它了。船没有开走，我在画第二幅图的时候把它省了。</p>
+<p>保留原图，把它压进导航栏上方的空间里，代码会简单得多。演示里可以切换两种画法。看左边的摩天轮，压扁以后，它最先露馅。</p>
+<iframe class="note-demo" data-demo="shenzhen" loading="lazy" title="像素画演示" src="/post-assets/shenzhen/index.html"></iframe>
+<p>现在首页放了两块画布。画窄幅时，先按新的高度把岸线放在画面往下 73.5% 的位置，再从这里往上盖楼。宽屏上，每侧桥塔的斜拉索从七组减到四组，摩天轮仍然按同一个半径画横轴和纵轴。</p>
+<p>我给两次绘制都用了同一个随机数种子 2281。在尺寸和主题都一样的情况下刷新页面，窗户和水面反光仍在原来的位置。至于那条船，只有全景足够宽、画布至少有 120 像素高时才画。</p>
+<div class="references"><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/1a30c4e313368a6edc98cda20d339c6a9f44c763/shenzhen.js">绘图源码</a>
+<a href="/">回到深圳湾</a></div>
+  </article>
+  <nav class="neighbors" aria-label="相邻笔记">
+    <a rel="prev" href="/writing/ghost-lap/"><small>← 更早</small>港湾疾驰的幽灵车回放</a>
+
+  </nav></main>
+  <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>
+  <button id="back-to-top" type="button" aria-label="返回顶部">↑</button>
+  <script src="/theme.js?v=2"></script>
+  <script src="/scroll.js?v=3"></script>
+</body>
+</html>

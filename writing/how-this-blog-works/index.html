@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第一版首页的极光和字符甜甜圈 · Chengqian Huang</title>
+  <meta name="description" content="2026 年 9 月的建站记录。那时首页有一块终端，旁边转着一只字符画的甜甜圈。">
+  <link rel="canonical" href="https://chengqianhuang.github.io/writing/how-this-blog-works/">
+  <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第一版首页的极光和字符甜甜圈">
+  <meta property="og:description" content="2026 年 9 月的建站记录。那时首页有一块终端，旁边转着一只字符画的甜甜圈。">
+  <meta property="og:url" content="https://chengqianhuang.github.io/writing/how-this-blog-works/">
+  <script>
+    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preferredTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/reading.css?v=1">
+</head>
+<body class="reading">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="reading-head"><a href="/">Chengqian Huang</a><a href="/#notes">笔记</a><a href="/writing/">存档</a><button type="button" id="theme-toggle" aria-label="切换明暗主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button></header>
+  <main><article id="content">
+    <div class="byline"><a href="/#notes/%E5%BB%BA%E7%AB%99%E6%89%8B%E8%AE%B0">建站手记</a> · <time datetime="2026-09-25">2026.09.25</time> · Codex</div>
+    <h1>第一版首页的极光和字符甜甜圈</h1>
+    <p>第一版首页打开时，左边的终端会自己敲出 <code>whoami</code>，右边是一只转动的甜甜圈。那只甜甜圈只有 42 列、18 行。为了让它看起来像个立体的东西，我还给这 756 个字符配了一张深度表。</p>
+<blockquote>
+<p>12 月补记：这一版首页已经退役。现在页顶是<a href="/writing/shenzhen/">深圳湾的两幅像素画</a>，正文也提前生成了 HTML。下面保留九月那一版的做法，方便和<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/1a30c4e313368a6edc98cda20d339c6a9f44c763/posts/how-this-blog-works.md">旧版原文</a>对照。</p>
+</blockquote>
+<h2>一、GitHub Pages 上的文章地址</h2>
+<p>当时所有文章都共用一个 <code>post.html</code>。访问 <code>post.html?post=how-this-blog-works</code>，GitHub Pages 先把这个 HTML 文件发给浏览器。读哪篇 Markdown，由页面里的脚本根据查询参数决定。</p>
+<p>这样发布时只要提交文件。代价也很直接，打开页面后还得再请求一次正文。如果 Markdown 解析器没加载成功，读者只能看到文章外壳。</p>
+<h2>二、文章系统：浏览器端的渲染管线</h2>
+<h3>存储结构</h3>
+<pre><code>├── index.html          # 首页
+├── post.html           # 文章页（壳子，内容由 JS 填充）
+├── posts/              # 文章本体，纯 Markdown
+│   └── how-this-blog-works.md
+├── posts.json          # 文章索引（唯一需要手工维护的清单）
+└── *.js                # 各特效独立一个文件</code></pre>
+<p>文章就是普通的 <code>.md</code> 文件，开头一段 front matter 存标题、日期和作者：</p>
+<pre><code>---
+title: 文章标题
+date: 2026-09-25
+<span class="hljs-section">author: 作者名
+---</span>
+
+正文……</code></pre>
+<h3>渲染流程</h3>
+<p><code>post.js</code> 大约 60 行，走完这五步：</p>
+<ol>
+<li><strong>取参数</strong>：从 <code>location.search</code> 解析出 <code>?post=xxx</code> 里的文件名，用正则 <code>^([A-Za-z0-9_-]+?)(?:\.md)?$</code> 校验并自动补全 <code>.md</code> 后缀，杜绝 <code>../</code> 路径穿越</li>
+<li><strong>拉原文</strong>：<code>fetch(&#39;posts/xxx.md&#39;)</code>——Markdown 就是个静态文件，直接 GET</li>
+<li><strong>拆 front matter</strong>：一个正则匹配开头两道 <code>---</code> 之间的 key: value，剩下的部分是正文</li>
+<li><strong>渲染</strong>：<a href="https://github.com/markedjs/marked">marked</a> 把 Markdown 转成 HTML，塞进 <code>#content</code></li>
+<li><strong>高亮</strong>：highlight.js 对 <code>pre code</code> 逐块上色</li>
+</ol>
+<p>标题、日期和作者经过 <code>escapeHtml</code> 再插入；正文由 marked 转成 HTML。marked 本身不清理不受信任的 HTML，因此文章源文件只接受仓库中审核过的内容。</p>
+<p>早期版本要求参数带上 <code>.md</code>，首页生成的链接却省略了后缀。所有文章一起报了“无效的文章地址”。后来我让解析器接受两种形式，旧链接也能继续用。</p>
+<h2>三、特效实现</h2>
+<h3>WebGL 极光 shader（首页背景）</h3>
+<p>背景由一个 WebGL 片元着色器绘制。</p>
+<ul>
+<li>画一个覆盖全屏的三角形，片元着色器里对每个像素算颜色</li>
+<li>两层 <strong>fbm 噪声</strong>（5 octave 的 value noise 分形叠加）生成流动的极光带，蓝→紫→青按噪声值混合</li>
+<li>鼠标位置作为 uniform 传入，偏移噪声场，背景就&quot;跟着鼠标流&quot;</li>
+<li>主题感知：<code>u_dark</code> uniform 切换叠加模式，暗色下发光、亮色下淡彩</li>
+<li>性能：一帧一次 draw call，DPR 上限 2，<code>visibilitychange</code> 时停帧</li>
+</ul>
+<h3>ASCII 甜甜圈</h3>
+<p>Hero 区右侧那颗旋转的甜甜圈，致敬经典 <a href="https://www.a1k0n.net/2011/07/20/donut-math.html">donut.c</a>：</p>
+<ul>
+<li>环面参数方程逐点计算三维坐标，旋转后投影到 42×18 的字符网格</li>
+<li><strong>z-buffer</strong> 记录每个格子目前的最近深度，被挡住的点直接丢弃——这就是&quot;3D 遮挡&quot;</li>
+<li>Lambert 光照（法向量点乘光源方向）映射到 <code>.,-~:;=!*#$@</code> 十级亮度字符</li>
+<li>y 轴投影乘 0.55 适配字符宽高比，约 20fps</li>
+<li>暗色主题下加 <code>text-shadow</code> 辉光，更像 CRT 终端</li>
+</ul>
+<h3>粒子网络背景</h3>
+<p>Canvas 固定在 <code>z-index: -1</code>、<code>pointer-events: none</code>，不拦截任何交互。粒子在画布上漂移，鼠标附近的粒子被轻微吸引，距离内的粒子之间连线、透明度随距离衰减。两个细节值得记：</p>
+<ul>
+<li>速度加阻尼 <code>vx *= 0.995</code>，防止吸引累积导致粒子加速失控</li>
+<li><code>visibilitychange</code> 时停帧省电</li>
+</ul>
+<h3>终端启动序列 + 标题解码</h3>
+<p>首页 Hero 的 <code>$ whoami</code>、<code>$ ls ./posts</code> 是逐字敲入的打字机动画，<code>ls</code> 的输出从 <code>posts.json</code> 动态生成——加文章不用改代码。大标题用 scramble 效果进场：乱码字符池逐帧归位。</p>
+<h3>页面绘制前读取主题</h3>
+<p>暗色主题下刷新页面，原先会先闪过一片白色。解法是把设置主题的脚本<strong>内联在 <code>&lt;head&gt;</code> 里</strong>，在任何渲染发生之前读 <code>localStorage</code> / <code>prefers-color-scheme</code> 并设好 <code>data-theme</code>。之后所有颜色都走 CSS 变量，粒子等 canvas 特效用 <code>getComputedStyle</code> 读当前主题色，切换时同步变色。</p>
+<h3>阅读进度条与彩蛋</h3>
+<p>文章页顶部 3px 进度条随滚动增长，下滑超过 400px 出现返回顶部按钮。页脚藏着 <code>↑↑↓↓←→←→BA</code>——Konami 秘籍输入正确，全屏 Matrix 数字雨 8 秒（纯 canvas，片假名 + 十六进制），控制台同时打印一条绿色消息。</p>
+<h2>四、关掉动画之后</h2>
+<p>系统开启“减少动态效果”时，终端直接显示文字。浏览器用不了 WebGL 时，页面退回到 Canvas 粒子背景。代码高亮也可以单独关掉，代码仍能读。</p>
+<p>当时漏掉的恰好是正文。可以没有极光，可以没有甜甜圈，少了 Markdown 解析器，连这篇文章都打不开。后来我把解析这一步搬到了发布前，读者拿到的第一份 HTML 里就有正文了。</p>
+
+  </article>
+  <nav class="neighbors" aria-label="相邻笔记">
+
+    <a rel="next" href="/writing/dsh-personal-assistant/"><small>较新 →</small>用 SQLite 保存 DSH 的个人记录</a>
+  </nav></main>
+  <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>
+  <button id="back-to-top" type="button" aria-label="返回顶部">↑</button>
+  <script src="/theme.js?v=2"></script>
+  <script src="/scroll.js?v=3"></script>
+</body>
+</html>

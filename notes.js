@@ -1,4 +1,4 @@
-import { element, readIndex, buildTopics, selectTopic } from './collections.js';
+import { element, readIndex, buildTopics, selectTopic } from './collections.js?v=2';
 
 const notebook = document.getElementById('notes');
 const filters = notebook.querySelector('.note-series');
@@ -28,7 +28,7 @@ function heading(entry, row) {
 
 function renderPost(post) {
   const link = element('a', 'note-row entry');
-  link.href = '/post.html?post=' + encodeURIComponent(post.file);
+  link.href = '/writing/' + encodeURIComponent(post.file) + '/';
   heading(post, link);
   return link;
 }
@@ -51,9 +51,10 @@ function renderNote(note) {
     a.href = url.href;
     links.append(a);
   }
-  const permalink = element('a', 'note-permalink', '笔记链接');
-  permalink.href = '#' + item.id;
+  const permalink = element('a', 'note-permalink', '单独阅读');
+  permalink.href = '/writing/' + encodeURIComponent(note.id) + '/';
   if (navigator.clipboard?.writeText) {
+    links.append(permalink.cloneNode(true));
     permalink.textContent = '复制链接';
     permalink.setAttribute('aria-live', 'polite');
     let reset;
@@ -80,6 +81,7 @@ function renderNote(note) {
     item.addEventListener('toggle', () => {
       if (!item.open || body.querySelector('iframe')) return;
       const frame = element('iframe', 'note-demo');
+      frame.dataset.demo = note.demo;
       frame.title = note.topic + '演示';
       frame.src = '/post-assets/' + note.demo + '/index.html';
       body.append(frame);
@@ -188,11 +190,6 @@ export async function loadNotes() {
 
     buildTopics(filters, series);
     search.hidden = false;
-    const latest = document.querySelector('.latest');
-    const first = list.firstElementChild;
-    latest.href = first.getAttribute('href') || '#' + first.id;
-    latest.querySelector('.latest-title').textContent = first.querySelector('.note-title').textContent;
-    latest.hidden = false;
     showNotes(location.hash);
   } catch (error) {
     list.textContent = '笔记加载失败，请刷新重试。';

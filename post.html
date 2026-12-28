@@ -1,60 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文章 - Chengqian Huang</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚒️</text></svg>">
-  <script>
-    (function () {
-      var t = localStorage.getItem('theme')
-        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" id="hl-light" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css" disabled>
-  <link rel="stylesheet" id="hl-dark" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css" disabled>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>笔记 · Chengqian Huang</title>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/reading.css?v=1">
+  <script src="/post.js?v=4" defer></script>
 </head>
-<body>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div id="progress-bar" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="/">Chengqian Huang</a>
-      <nav class="site-nav">
-        <a href="/#ai-news">AI 动态</a>
-        <a href="/pelican.html">鹈鹕测试</a>
-        <a href="/#notes" aria-current="location">笔记</a>
-        <a href="/#projects">项目</a>
-        <a href="/games.html">小游戏</a>
-        <a href="/about.html">关于</a>
-        <a href="https://github.com/ChengqianHuang" target="_blank" rel="noopener">GitHub</a>
-        <button id="theme-toggle" type="button"></button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <article id="content">
-      <p class="loading">加载中…</p>
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Chengqian Huang · <a href="https://github.com/ChengqianHuang/chengqianhuang.github.io" target="_blank" rel="noopener">本站源码</a></p>
-    </div>
-  </footer>
-
-  <button id="back-to-top" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
-
-  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-  <script src="theme.js"></script>
-  <script src="post.js?v=3"></script>
-  <script src="particles.js"></script>
-  <script src="scroll.js"></script>
+<body class="reading">
+  <main><h1>笔记</h1><p>笔记已迁至<a href="/writing/">按月存档</a>。</p></main>
 </body>
 </html>

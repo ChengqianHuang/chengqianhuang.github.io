@@ -6,16 +6,17 @@
   <title>鹈鹕测试 - Chengqian Huang</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚒️</text></svg>">
   <script>
-    // 主题预设：在任何渲染前设置，避免闪烁
-    (function () {
-      var t = localStorage.getItem('theme')
-        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', t);
-    })();
+    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preferredTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="gallery.css?v=1">
   <link rel="stylesheet" href="pelican.css?v=1.1.3">
+  <link rel="stylesheet" href="/section.css?v=1">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Chengqian Huang · 笔记">
 </head>
 <body class="pelican-page">
   <header class="site-header">
@@ -29,7 +30,12 @@
         <a href="/games.html">小游戏</a>
         <a href="/about.html">关于</a>
         <a href="https://github.com/ChengqianHuang" target="_blank" rel="noopener">GitHub</a>
-        <button id="theme-toggle" type="button"></button>
+        <button type="button" id="theme-toggle" aria-label="切换明暗主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button>
       </nav>
     </div>
   </header>
@@ -48,7 +54,7 @@
   </dialog>
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Chengqian Huang · <a href="https://github.com/ChengqianHuang/chengqianhuang.github.io" target="_blank" rel="noopener">本站源码</a></p>
+      <p><a href="/writing/">笔记存档</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/ChengqianHuang/chengqianhuang.github.io" target="_blank" rel="noopener">本站源码</a></p>
     </div>
   </footer>
   <script src="theme.js"></script>

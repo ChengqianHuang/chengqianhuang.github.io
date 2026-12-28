@@ -4,7 +4,7 @@
 
 ## 首页导航
 
-首页默认展示深圳湾和六个栏目。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
+首页展示深圳湾、六个栏目、近期笔记、AI 动态和鹈鹕画廊入口。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
 
 | 栏目 | 链接 | 内容来源 |
 | --- | --- | --- |
@@ -25,7 +25,7 @@
 
 ## 笔记专题
 
-短笔记和长文在同一份列表中按日期倒序展示。同一天的内容先列短笔记，同类条目按各自索引的顺序排列。首页「最近写了」链接到列表第一条。
+短笔记和长文在同一份列表中按日期倒序展示。同一天的内容先列短笔记，同类条目按各自索引的顺序排列。首页列出最近五篇，完整目录见 [按月存档](writing/index.html)。
 
 在 `notes.json` 或 `posts.json` 里填写专题名 `series`（例如「Agent 开发」）和具体主题 `topic`（例如「飞书接入」）。相同专题会自动归到一起，没填专题的条目归入「随笔」。点击专题即可复制地址栏里的专属链接，无需另设导航。
 
@@ -37,7 +37,7 @@
 
 在 [notes.json](notes.json) 开头加一条记录，填写唯一的短名 `id`、日期 `date`、作者 `author`、主题 `topic`、标题 `title` 和段落数组 `paragraphs`。可选的 `summary` 显示在标题下方，`links` 里每条填 `label` 和 `href`。有交互示例时，`demo` 对应 `post-assets/<demo>/index.html`。
 
-在列表中点击短笔记就地展开，展开带演示的笔记时才加载示例。分享地址是 `/#note-<id>`，发布后保留原来的 `id`。
+在列表中点击短笔记就地展开，展开带演示的笔记时才加载示例。分享地址是 `/writing/<id>/`，旧链接 `/#note-<id>` 仍在栏目内展开，发布后保留原来的 `id`。
 
 ### 写长文
 
@@ -61,19 +61,33 @@
 
    `author` 可省略；填写后会显示在首页列表和文章页。
 
-3. push 到 `main`，GitHub Pages 自动发布，约 1 分钟生效。
+3. 按下面的步骤生成静态页面，与源文件一起提交。
+
+## 发布笔记和动态
+
+标题直接写对象和具体问题，摘要写观察或结果。不要在标题里故意藏起答案。实验附复现方法、数据或代码。引述外部消息时保留原文日期和链接。
+
+提交前在仓库根目录运行以下命令，使用 Node.js 22 或更高版本。
+
+```sh
+npm ci --prefix scripts/publish --ignore-scripts
+npm run build --prefix scripts/publish
+npm run check --prefix scripts/publish
+```
+
+编辑 `notes.json`、`posts.json`、`posts/*.md`、`ai-news.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。短笔记 id 和长文 file 共用网址空间，发布后保留。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
 
 ## 项目与 AI 动态
 
-两个列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
+首页预排最近三条动态。两个完整列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
 
 - 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
 - 在 [ai-news.json](ai-news.json) 里填写原文发布日期 `date`（YYYY-MM-DD）、发布方 `source`、中文标题 `title`、一句话摘要 `summary` 和官方原文的 HTTPS 链接 `url`。页面自动按日期倒序排列并生成来源筛选，可分享 `/#ai-news/Google` 这样的链接。
 
 ## 架构
 
-- 博客与普通小游戏是纯静态 HTML/CSS/JS，无 SSG；3D 赛车在 `racing/` 独立构建，产物随仓库提交。CI 校验鹈鹕记录与赛车构建。
-- 文章渲染：浏览器端 marked.js（CDN），front matter 在 `post.js` 内解析
+- 博客与普通小游戏是纯静态 HTML/CSS/JS；3D 赛车在 `racing/` 独立构建，产物随仓库提交。CI 校验鹈鹕记录与赛车构建。
+- 笔记由 `scripts/publish/build.mjs` 用 marked 和 highlight.js 提前生成。旧链接通过 `post.js` 保留段落锚点。
 - `.nojekyll`：跳过 GitHub Pages 的 Jekyll 处理，保证 `_` 开头文件也能被服务
 - 暗色模式：CSS `prefers-color-scheme` 自动跟随系统
 

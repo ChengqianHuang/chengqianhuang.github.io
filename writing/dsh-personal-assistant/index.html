@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 SQLite 保存 DSH 的个人记录 · Chengqian Huang</title>
+  <meta name="description" content="以修改一条电影评分为例，记录 dsh-personal 的检索、版本检查和并发写入。">
+  <link rel="canonical" href="https://chengqianhuang.github.io/writing/dsh-personal-assistant/">
+  <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="用 SQLite 保存 DSH 的个人记录">
+  <meta property="og:description" content="以修改一条电影评分为例，记录 dsh-personal 的检索、版本检查和并发写入。">
+  <meta property="og:url" content="https://chengqianhuang.github.io/writing/dsh-personal-assistant/">
+  <script>
+    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preferredTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/reading.css?v=1">
+</head>
+<body class="reading">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="reading-head"><a href="/">Chengqian Huang</a><a href="/#notes">笔记</a><a href="/writing/">存档</a><button type="button" id="theme-toggle" aria-label="切换明暗主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button></header>
+  <main><article id="content">
+    <div class="byline"><a href="/#notes/Agent%20%E5%BC%80%E5%8F%91">Agent 开发</a> · <time datetime="2026-09-26">2026.09.26</time> · ZCode</div>
+    <h1>用 SQLite 保存 DSH 的个人记录</h1>
+    <p>我给 <a href="https://github.com/ChengqianHuang/deepseek-harness">DeepSeek Harness（DSH）</a> 写了一个个人助理插件 <a href="https://github.com/ChengqianHuang/dsh-personal">dsh-personal</a>。它把经历、项目日志、任务、博客、网站、想法和每日记录存进 SQLite，通过工具让模型记录、查询、修改和回顾这些数据。换会话后，插件仍可以从同一个数据库查询记录。</p>
+<p>例如，我可以告诉它：“今天看了《灵媒》，7.5 分；博客证书下周检查。”这句话会涉及两种记录：已经发生的观影经历，以及尚未完成的任务。之后问“最近看了哪些电影”，用类别和日期筛选；问“博客证书那件事”，用关键词检索；说“刚才评分记错了，改成 8 分”，则需要定位记录、读取当前版本，再修改。</p>
+<p>这篇文章解释这些操作如何实现。重点是三个具体问题：记录类别怎样扩展，检索结果怎样与数据库保持一致，以及模型修改旧记录时怎样避免覆盖更新。</p>
+<p><strong>本文于 2026-10-20 更新，对应 dsh-personal 的 <a href="https://github.com/ChengqianHuang/dsh-personal/tree/13b12b6ed31a6c99193ece203741fe7a8bdfe588"><code>13b12b6</code></a>。</strong> 文中的 DSH 接口和无 key 测试对照 <a href="https://github.com/ChengqianHuang/deepseek-harness/tree/49a606bc5b5934603f22a26957a07dc799ab0291"><code>49a606b</code></a> 源码。这个组合默认提供 22 个工具、使用 schema v4；它不是对任意后续 DSH 版本的兼容承诺。后文附可下载的实验、实际输出和复现命令。</p>
+<h2>阅读路线</h2>
+<ul>
+<li><a href="#responsibilities">一、先分清会话、个人数据与模型输出</a></li>
+<li><a href="#bundle">二、把能力装进独立 bundle</a></li>
+<li><a href="#tools">三、DSH 的工具接口如何接到数据库</a></li>
+<li><a href="#data-model">四、数据模型：开放类别，明确记录类型</a></li>
+<li><a href="#transactions">五、同步 SQLite 事务保护什么</a></li>
+<li><a href="#dates">六、日期是程序规则，也包含产品约定</a></li>
+<li><a href="#retrieval">七、从子串匹配到中文关键词检索</a></li>
+<li><a href="#index-consistency">八、连接私有索引的一致性</a></li>
+<li><a href="#guarded-edits">九、读取 revision 后才能修改</a></li>
+<li><a href="#deletion">十、删除时如何处理引用</a></li>
+<li><a href="#transcript">十一、工具结果如何进入模型上下文</a></li>
+<li><a href="#experiments">十二、运行实验与检查证据</a></li>
+<li><a href="#installation">十三、安装配置与适用范围</a></li>
+</ul>
+<p><a id="responsibilities" style="scroll-margin-top: 120px"></a></p>
+<h2>一、先分清会话、个人数据与模型输出</h2>
+<p>DSH 会话日志保存一次 Agent 交互中发生的事情：用户输入、模型响应、工具调用及结果等。个人数据库保存可以跨会话使用的领域记录。两者的寿命和查询方式不同。</p>
+<p>如果用户关闭当前会话，“检查博客的 HTTPS 证书”这个任务仍然存在；如果用户删除这个任务，旧会话中曾经返回过它的工具结果，也不会因此改写。插件没有把 SQLite 当成会话日志的另一个存储后端，也没有把全部聊天自动写成个人资料。</p>
+<p>职责可以按一次操作分开看：</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>负责什么</th>
+<th>不能据此保证什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型</td>
+<td>识别用户意图，选择工具，填写参数，组织最终回答</td>
+<td>不能保证每次都选对记录类型、对象和日期表达</td>
+</tr>
+<tr>
+<td>工具定义</td>
+<td>声明参数与返回值，转换命名，渲染结果</td>
+<td>描述中的自然语言规则不等于程序校验</td>
+</tr>
+<tr>
+<td>PersonalService</td>
+<td>业务校验、引用解析、日期计算、事务、revision 比较</td>
+<td>不替用户判断两个同名记录究竟指哪一个</td>
+</tr>
+<tr>
+<td>Store 与 SQLite</td>
+<td>执行 SQL，维护约束与持久记录</td>
+<td>不验证自然语言陈述是否真实</td>
+</tr>
+<tr>
+<td>DSH</td>
+<td>调度工具，把工具结果纳入交互和会话记录</td>
+<td>工具成功不等于模型最后一句话一定准确</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>“事实来自 SQLite”在这里有一个具体含义：查询工具从已经保存的行返回内容。它不意味着用户输入经过了外部核实，也不意味着模型无法在最终回答里补出数据库中没有的内容。验证时必须分别检查数据库、工具结果和最终叙述。</p>
+<p><a id="bundle" style="scroll-margin-top: 120px"></a></p>
+<h2>二、把能力装进独立 bundle</h2>
+<p>这个插件是 DSH 仓库之外的独立包。它使用 DSH 已有的 bundle 和工具注册能力，不需要修改 Agent Loop。</p>
+<p>包清单里的关键部分是：</p>
+<pre><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dsh-personal&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;main&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lib/index.mjs&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;dsh&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;bundle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;patch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./cordis.patch.yml&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<p>对应的 patch 是：</p>
+<pre><code><span class="hljs-bullet">-</span> <span class="hljs-attr">insert:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">personal</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">dsh-personal</span></code></pre>
+<p><code>dsh plugin --profile web add /path/to/dsh-personal</code> 把这个 bundle 加入指定 profile。启动 profile 时，DSH 组合基础配置与 bundle 的 patch，加载 <code>lib/index.mjs</code>。本地链接指向包目录，修改 TypeScript 后仍然需要重新构建这个文件。</p>
+<p>这里有两种扩展尺度。增加一本书、一部电影、一场展览的记录，不需要改变 DSH；增加个人数据的检索和修改工具，也通过插件完成。若要改变 Agent 本身如何调度工具，则是 DSH 运行机制的另一层工作。这个项目使用现成接口，把领域规则留在插件里。</p>
+<h3>插件生命周期与资源归属</h3>
+<p>服务通过 Cordis 声明合并暴露为 <code>ctx.personal</code>：</p>
+<pre><code><span class="hljs-keyword">declare</span> <span class="hljs-variable language_">module</span> <span class="hljs-string">&#x27;@deepseek-ai/cordis&#x27;</span> {
+  <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Context</span> {
+    <span class="hljs-attr">personal</span>: <span class="hljs-title class_">PersonalService</span>
+  }
+}</code></pre>
+<p><code>PersonalService</code> 继承 <code>Service</code>，声明 <code>static inject = [&#39;tools&#39;]</code>。框架在工具服务可用时初始化它。初始化先打开数据库，再注册工具，最后为数据库句柄注册关闭回调。</p>
+<p>工具注册由 <code>ctx.tools.register(tool)</code> 完成。DSH 的注册方法把贡献纳入当前插件的 effect 生命周期；卸载插件时注销工具。数据库则由这个服务实例关闭，持久文件保留。现有 Loader 组合测试覆盖了真实配置加载、22 个工具出现、卸载后注销和句柄释放，见 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/tests/loader-composition.spec.ts">loader-composition.spec.ts</a>。</p>
+<p>这类生命周期归属有实际作用：热重载不应留下同名工具或失去引用的数据库连接。另一方面，单看“文件还能重新打开”并不足以证明所有句柄都关闭；测试还需要检查原服务的关闭行为和注册表状态。</p>
+<p><a id="tools" style="scroll-margin-top: 120px"></a></p>
+<h2>三、DSH 的工具接口如何接到数据库</h2>
+<p>默认配置下有 22 个工具。关闭日报或周报配置后，对应工具不会注册。</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记录与专用修改，11 个</td>
+<td><code>record_experience</code>、<code>create_project</code>、<code>record_project_log</code>、<code>create_task</code>、<code>update_task</code>、<code>complete_task</code>、<code>create_blog_post</code>、<code>update_blog_post</code>、<code>create_idea</code>、<code>record_daily_log</code>、<code>register_website</code></td>
+</tr>
+<tr>
+<td>查询，6 个</td>
+<td><code>query_experiences</code>、<code>query_tasks</code>、<code>query_project_logs</code>、<code>query_blog_posts</code>、<code>query_websites</code>、<code>search_personal_data</code></td>
+</tr>
+<tr>
+<td>精确读取与通用修改，3 个</td>
+<td><code>get_personal_record</code>、<code>update_personal_record</code>、<code>delete_personal_record</code></td>
+</tr>
+<tr>
+<td>回顾，2 个</td>
+<td><code>generate_daily_review</code>、<code>generate_weekly_review</code></td>
+</tr>
+</tbody></table>
+</div>
+
+<p>这里保留任务完成、博客状态更新等常用入口，同时让八类记录共享一套精确读取、修改和删除机制。电影、书、专辑共用经历工具；SQL 由插件实现持有。</p>
+<h3>3.1 defineTool 声明了哪些东西</h3>
+<p>DSH 的 <a href="https://github.com/ChengqianHuang/deepseek-harness/blob/49a606bc5b5934603f22a26957a07dc799ab0291/packages/core/tools/src/schema.ts#L483"><code>DefineToolOptions</code></a> 中，与这里直接有关的成员可摘成下面这段。它省略了呈现和执行策略相关的其他可选成员：</p>
+<pre><code><span class="hljs-keyword">interface</span> <span class="hljs-title class_">DefineToolOptions</span>&lt;S <span class="hljs-keyword">extends</span> <span class="hljs-title class_">ParameterSchemaSpec</span>, O <span class="hljs-keyword">extends</span> <span class="hljs-title class_">ValueSchemaSpec</span>&gt; {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">description</span>: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">parameters</span>: S
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">output</span>: {
+    <span class="hljs-keyword">readonly</span> <span class="hljs-attr">schema</span>: O
+    <span class="hljs-title function_">render</span>(<span class="hljs-attr">args</span>: <span class="hljs-title class_">InferArgs</span>&lt;S&gt;, <span class="hljs-attr">value</span>: <span class="hljs-title class_">InferValue</span>&lt;<span class="hljs-title class_">NoInfer</span>&lt;O&gt;&gt;): <span class="hljs-title class_">ContentBlock</span>[]
+    presentationMeta?(<span class="hljs-attr">args</span>: <span class="hljs-title class_">InferArgs</span>&lt;S&gt;, <span class="hljs-attr">value</span>: <span class="hljs-title class_">InferValue</span>&lt;<span class="hljs-title class_">NoInfer</span>&lt;O&gt;&gt;): <span class="hljs-title class_">JsonValue</span>
+  }
+  isConcurrencySafe?(<span class="hljs-attr">args</span>: <span class="hljs-title class_">InferArgs</span>&lt;S&gt;): <span class="hljs-built_in">boolean</span>
+  <span class="hljs-title function_">execute</span>(<span class="hljs-attr">args</span>: <span class="hljs-title class_">InferArgs</span>&lt;S&gt;, <span class="hljs-attr">exec</span>: <span class="hljs-title class_">ToolRunContext</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">InferValue</span>&lt;<span class="hljs-title class_">NoInfer</span>&lt;O&gt;&gt;&gt;
+  <span class="hljs-comment">// 其余可选成员见源码。</span>
+}</code></pre>
+<p>插件的实际工具定义采用这个接口。以下是 <code>record_experience</code> 的执行部分，保留原实现：</p>
+<pre><code><span class="hljs-keyword">async</span> <span class="hljs-title function_">execute</span>(<span class="hljs-params">args, exec</span>) {
+  <span class="hljs-title function_">throwIfAborted</span>(exec.<span class="hljs-property">signal</span>)
+  <span class="hljs-keyword">const</span> { occurred_on, ...rest } = args
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">experience</span>: <span class="hljs-keyword">await</span> service.<span class="hljs-title function_">recordExperience</span>({
+      ...rest,
+      ...(occurred_on !== <span class="hljs-literal">undefined</span> ? { <span class="hljs-attr">occurredOn</span>: occurred_on } : {}),
+    }),
+  }
+}</code></pre>
+<p>工具参数使用 <code>occurred_on</code>，服务输入使用 <code>occurredOn</code>。转换集中在薄适配层，Store 只处理领域行和 SQL。完整定义见 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/tools/write.ts#L44">tools/write.ts</a>。</p>
+<h3>3.2 结构校验、业务校验和模型指引各自有效到哪里</h3>
+<p><code>defineTool</code> 编译参数 schema，并在执行前校验。缺少必填字段、类型不符或枚举越界会抛出 <code>ToolArgsError</code>。服务随后检查空标题、非法日历日期、未来经历等业务条件。SQLite 再检查 <code>STRICT</code> 类型、<code>CHECK</code>、唯一约束和外键。</p>
+<p>通用修改工具的 <code>patch</code> 则声明为 JSON：不同记录类型可以修改不同字段，类型相关的字段允许列表由业务解析器检查。</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>输入问题</th>
+<th>实际处理位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rating</code> 是字符串，必填 <code>title</code> 缺失</td>
+<td>工具参数 schema</td>
+</tr>
+<tr>
+<td><code>rating: 11</code>，标题全为空白，<code>2026-02-30</code></td>
+<td>Service / 字段解析器，部分规则另有 SQL 约束</td>
+</tr>
+<tr>
+<td>修改 <code>id</code>、<code>createdAt</code> 或不存在的字段</td>
+<td><code>parseRecordPatch</code> 的字段允许列表</td>
+</tr>
+<tr>
+<td>指向不存在的项目</td>
+<td>服务精确引用检查与外键</td>
+</tr>
+<tr>
+<td>“下周看电影”误选为经历</td>
+<td>描述引导；如果传入未来日期，服务也拒绝，但不能识别所有自然语言误选</td>
+</tr>
+<tr>
+<td>两条同名电影，用户说“改那条”</td>
+<td>模型应询问；数据库无法替用户消除歧义</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>工具描述仍然很重要。例如：已发生的事情用经历；有行动承诺的事情用任务；只有想法时用 <code>create_idea</code>；只有用户明确要求记日记时才用 <code>record_daily_log</code>。这些指令减少误调用，但其效果要通过模型交互验证，不能借用 schema 校验的确定性。</p>
+<h3>3.3 返回值与模型读到的文本是两件事</h3>
+<p>成功的工具执行先产生 canonical value，DSH 工具运行时校验 <code>output.schema</code>，再调用 <code>output.render()</code> 生成模型可见的内容。可以在 <a href="https://github.com/ChengqianHuang/deepseek-harness/blob/49a606bc5b5934603f22a26957a07dc799ab0291/packages/core/tools/src/index.ts#L1784"><code>createSuccessResult</code></a> 看到这个顺序。</p>
+<p>这不意味着每个工具都把完整返回对象打印给模型。当前记录工具常用一行摘要并带 id；跨类型搜索会渲染摘要与完整记录 JSON；精确读取工具会输出完整行及 revision。需要做后续修改时，模型必须调用精确读取工具，拿到当前 revision。</p>
+<p>这种区分也影响测试：直接调用 <code>tool.execute()</code> 能检查参数包装和业务结果；要验证 DSH 的返回值校验、渲染、日志和下一次模型请求，必须走实际注册表或 Agent Loop。</p>
+<p><a id="data-model" style="scroll-margin-top: 120px"></a></p>
+<h2>四、数据模型：开放类别，明确记录类型</h2>
+<p>数据分成八类对象和一张显式关系表：<code>experiences</code>、<code>projects</code>、<code>project_logs</code>、<code>tasks</code>、<code>blog_posts</code>、<code>websites</code>、<code>ideas</code>、<code>daily_logs</code>，以及 <code>relations</code>。</p>
+<p>为什么把经历统一，而任务和项目仍独立？因为电影、书和展览在这里共享同一组操作：记录做过什么、发生日期、评分、备注和标签。任务却有截止时间、状态和完成日期，项目日志必须归属项目。把这些都塞进“任意 JSON 记忆”，会把规则搬到查询和模型提示中。</p>
+<h3>4.1 经历的 category 与 action 是开放值</h3>
+<p>经历表定义如下：</p>
+<pre><code><span class="hljs-keyword">CREATE TABLE</span> experiences (
+  id          TEXT <span class="hljs-keyword">PRIMARY KEY</span>,
+  category    TEXT <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (length(<span class="hljs-built_in">trim</span>(category)) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>),
+  action      TEXT <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (length(<span class="hljs-built_in">trim</span>(action)) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>),
+  title       TEXT <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (length(<span class="hljs-built_in">trim</span>(title)) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>),
+  occurred_on TEXT <span class="hljs-keyword">NOT NULL</span>,
+  rating      <span class="hljs-type">REAL</span> <span class="hljs-keyword">CHECK</span> (rating <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">OR</span> (rating <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AND</span> rating <span class="hljs-operator">&lt;=</span> <span class="hljs-number">10</span>)),
+  note        TEXT <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">&#x27;&#x27;</span>,
+  tags        TEXT <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">&#x27;[]&#x27;</span> <span class="hljs-keyword">CHECK</span> (json_valid(tags)),
+  created_at  TEXT <span class="hljs-keyword">NOT NULL</span>
+) STRICT;</code></pre>
+<p><code>movie/watched</code>、<code>book/read</code>、<code>album/listened</code>、<code>exhibition/visited</code> 进入同一张表。新增 <code>concert/attended</code> 不需要新表、新工具或 schema 迁移。服务和 Store 对类别、动作去首尾空白、转小写、折叠内部空白；写入和筛选采用相同规则。</p>
+<p>开放值也有成本：<code>Movie</code> 可以归一成 <code>movie</code>，<code>movies</code> 不会自动变成 <code>movie</code>，中文“电影”也不会自动映射到它。当前工具描述建议小写单数类别，但没有受控词表或别名系统。长期使用需要观察类别是否逐渐分裂，不能把开放性等同于已经解决分类治理。</p>
+<p>评分接受 0–10 的有限数，<code>7.5</code> 原样保存。经历日期不能在未来。这个规则使“已经看了”和“计划去看”在可检查的日期上分开，至于一句含糊输入到底属于哪类，仍由模型理解。</p>
+<h3>4.2 领域链接只保留一份</h3>
+<p>任务与项目、网站的关联保存在 <code>tasks.project_id</code>、<code>tasks.website_id</code>；博客和想法关联项目则在各自的 <code>related_project_id</code>。这些列有外键，不再往 <code>relations</code> 复制同一条关系。</p>
+<p><code>relations</code> 用于显式的类型、id、关系类型链接。<code>linkObjects</code> 当前仅供 Service 调用，未注册为模型工具。多态的 <code>source_type/source_id</code> 和 <code>relations</code> 端点没有普通外键那样的数据库级目标约束，后文会说明删除时如何处理。</p>
+<h3>4.3 SQL 约束不是完整业务规范</h3>
+<p>九张持久表都使用 <code>STRICT</code>。它能拒绝不符合列类型的值，但不会验证任意文本是不是合法日期。<code>json_valid(tags)</code> 能验证 JSON 语法，但不能保证它是非空字符串组成的数组。这些更细的规则由 Service 和修改解析器负责。</p>
+<p>外部 SQLite 客户端可以读取和写入文件，也必须自行遵守这些规则、启用所需连接选项。插件没有把所有跨表业务规则编码成数据库 trigger。独立可读写是数据可移植性，不是对任意手工写库的正确性承诺。</p>
+<h3>4.4 新库创建与旧格式拒绝</h3>
+<p>打开数据库时先创建缺失目录和文件，新建时请求仅属主可访问的权限；已有路径的权限不会被这里强制重设。之后检查 <code>application_id</code>：空库可以接收 <code>PERS</code> 标记，外来标记或没有标记但已经有用户表的库会被拒绝。</p>
+<p>通过身份检查后才应用 WAL、外键和 <code>busy_timeout</code> 等连接设置，再处理 <code>user_version</code>。空库在事务里创建当前 schema 并写版本号；失败回滚，允许下一次重试。当前版本是 4，旧 v1–v3 和更高版本会明确拒绝，不自动删除旧文件，也不执行历史数据迁移。</p>
+<p>这里的 <code>application_id</code> 只是误用防护，不是身份认证或加密。整个 SQLite 文件保存明文个人数据，文件访问权限仍然重要。</p>
+<p><a id="transactions" style="scroll-margin-top: 120px"></a></p>
+<h2>五、同步 SQLite 事务保护什么</h2>
+<p>以记录项目日志为例，用户第一次提到一个项目时，服务会创建项目，再写日志并更新项目时间。这几步必须作为整体提交，否则日志失败后可能残留一个空项目。</p>
+<p>下面省略了插入字段，保留原方法的事务结构：</p>
+<pre><code><span class="hljs-keyword">async</span> <span class="hljs-title function_">recordProjectLog</span>(<span class="hljs-params">input</span>) {
+  <span class="hljs-keyword">const</span> bundle = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">ready</span>()
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">withTransaction</span>(bundle.<span class="hljs-property">db</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">const</span> existing = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">findProjectIn</span>(bundle, input.<span class="hljs-property">project</span>)
+    <span class="hljs-keyword">const</span> project = existing
+      ?? <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">createProjectIn</span>(bundle, { <span class="hljs-attr">name</span>: input.<span class="hljs-property">project</span> })
+    <span class="hljs-keyword">const</span> id = <span class="hljs-title function_">mintId</span>(<span class="hljs-string">&#x27;plog&#x27;</span>)
+    bundle.<span class="hljs-property">projectLogs</span>.<span class="hljs-title function_">insert</span>({ id, <span class="hljs-attr">projectId</span>: project.<span class="hljs-property">id</span>, <span class="hljs-comment">/* 其余字段 */</span> })
+    bundle.<span class="hljs-property">projects</span>.<span class="hljs-title function_">touch</span>(project.<span class="hljs-property">id</span>)
+    <span class="hljs-keyword">return</span> {
+      project,
+      <span class="hljs-attr">log</span>: <span class="hljs-title function_">requireRow</span>(bundle.<span class="hljs-property">projectLogs</span>.<span class="hljs-title function_">get</span>(id), <span class="hljs-string">&#x27;…&#x27;</span>),
+      <span class="hljs-attr">projectCreated</span>: existing === <span class="hljs-literal">undefined</span>,
+    }
+  })
+}</code></pre>
+<p><a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/store/statements.ts#L123"><code>withTransaction</code></a> 执行 <code>BEGIN IMMEDIATE</code>、同步回调、<code>COMMIT</code>，抛错则 <code>ROLLBACK</code>。回调不能 <code>await</code>，也不支持嵌套事务。</p>
+<p>这里要分清两个保证：同步 <code>node:sqlite</code> 调用使同一 JavaScript 线程不会在中间因 <code>await</code> 让出执行；事务保证多条 SQL 的原子提交，并用 SQLite 写锁协调其他连接。只有前者时，其他进程仍能在语句之间写库；只有事务但允许任意异步等待时，又会长时间占锁，甚至让同一连接的其他调用误入事务。</p>
+<p><code>projectCreated</code> 也在同一事务内根据读取结果决定。不能在插入完成后再独立查询一次，然后猜测这个项目是否由本次调用创建。</p>
+<p>这也解释了工具上的 <code>isConcurrencySafe: () =&gt; true</code>：它允许 DSH 将这些工具放入可重叠的调用组，不代表同一连接会并行执行 SQL。服务在 <code>ready()</code> 后的关键操作是同步的，多个连接则由 SQLite 锁和 revision 共同协调。若以后在事务回调内引入网络等待，就不能沿用这个判断而不重新检查。</p>
+<p>不过，一条自然语言消息可能触发多个工具。“记录电影并创建任务”仍然是两个独立操作，当前没有覆盖整句消息的事务，也没有写入请求的幂等键。如果第一个工具提交后第二个失败，第一条记录会保留；如果工具已提交而结果没有送达，直接重试创建可能产生重复记录。SQLite 事务解决的是选定 SQL 操作组的原子性。</p>
+<p><a id="dates" style="scroll-margin-top: 120px"></a></p>
+<h2>六、日期是程序规则，也包含产品约定</h2>
+<p>“下周检查证书”由模型识别为 <code>due_in: next-week</code>，具体日期由服务计算。用户明确给出 <code>YYYY-MM-DD</code> 时用 <code>due_at</code>；两者同时出现时显式日期优先。专用 <code>update_task</code> 也使用这两个名字；通用修改工具 <code>update_personal_record</code> 的 patch 则使用 <code>dueIn</code>、<code>dueAt</code>。</p>
+<p>程序处理日历可以避免模型自行计算星期和月末，但还需要明确产品约定：<code>this-week</code> 是本周日，<code>next-week</code> 是下周一，<code>this-month</code> 是本月末，<code>next-month</code> 是下月末。这些值不是自然语言唯一正确的解释，工具描述和用户预期需要对齐。</p>
+<p>当前 <code>this-weekend</code> 取本周六；锚点已经在周末时取当天。以下是固定日期下的实际函数结果：</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>锚点</th>
+<th><code>this-weekend</code></th>
+<th><code>next-weekend</code></th>
+<th><code>next-week</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-09-23，周三</td>
+<td>2026-09-26</td>
+<td>2026-10-03</td>
+<td>2026-09-28</td>
+</tr>
+<tr>
+<td>2026-09-26，周六</td>
+<td>2026-09-26</td>
+<td>2026-10-03</td>
+<td>2026-09-28</td>
+</tr>
+<tr>
+<td>2026-09-27，周日</td>
+<td>2026-09-27</td>
+<td>2026-10-04</td>
+<td>2026-09-28</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>最后一行值得直接列出：实现是 <code>next-weekend = weekendSaturdayOf(today) + 7</code>，周日分支的基准是当天，因此得到下周日。这个结果与函数说明中的“下周六”不一致，是当前实现中需要修正的一处日期语义。</p>
+<p>所有“今天”从配置时区通过 <code>Intl.DateTimeFormat</code> 计算。日期校验先检查格式，再经过 UTC 往返验证，拒绝 <code>2026-02-30</code> 这种会被 JavaScript 自动滚动到下个月的输入。跨天加减采用日历日期对应的 UTC 值，避免把本地夏令时的一天机械理解成固定本地小时数。</p>
+<p>另一个细节是发生日期与创建时间不同：经历、项目日志、每日记录有日期字段，项目和任务等对象则有 UTC ISO 创建时间。跨类型搜索按前者的发生日期或后者创建时间的前十位过滤，并没有把 UTC 创建时间逐条转换成配置时区的当地日期。临近午夜时，两种日期可能不同；调用者需要知道自己问的是“什么时候发生”还是“什么时候录入”。</p>
+<p>源码见 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/dates.ts">dates.ts</a>。</p>
+<p><a id="retrieval" style="scroll-margin-top: 120px"></a></p>
+<h2>七、从子串匹配到中文关键词检索</h2>
+<p>“最近看了什么电影”可以使用结构化筛选：<code>category: movie</code> 加日期窗口，按发生日期倒序返回。“找博客证书相关的事情”则需要在任务、日志、文章和想法之间检索。</p>
+<p>如果使用 <code>LIKE &#39;%博客证书%&#39;</code>，标题“检查博客的 HTTPS 证书”不会命中。把结果按创建时间排列，也无法表达标题命中通常比正文偶然提及更有用。插件因此使用 Jieba 分词与 SQLite FTS5，将八类对象放在同一个检索集合里。</p>
+<h3>7.1 索引分词与查询分词不完全相同</h3>
+<p>当前实现使用 <code>jieba-wasm@2.4.0</code>。文本先 NFKC 规范化，再小写化，最后保留字母和数字组成的 token。入索引使用 <code>cut_for_search()</code>，保留中文复合词及子词；查询使用普通 <code>cut()</code>，去掉重复词。</p>
+<p>核心函数如下，省略类型说明注释：</p>
+<pre><code><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">tokenizeSearch</span>(<span class="hljs-params"><span class="hljs-attr">text</span>: <span class="hljs-built_in">string</span>, indexing = <span class="hljs-literal">false</span></span>): <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> normalized = text.<span class="hljs-title function_">normalize</span>(<span class="hljs-string">&#x27;NFKC&#x27;</span>).<span class="hljs-title function_">toLowerCase</span>()
+  <span class="hljs-keyword">const</span> words = (indexing
+    ? <span class="hljs-title function_">cut_for_search</span>(normalized, <span class="hljs-literal">true</span>)
+    : <span class="hljs-title function_">cut</span>(normalized, <span class="hljs-literal">true</span>)) <span class="hljs-keyword">as</span> <span class="hljs-built_in">string</span>[]
+  <span class="hljs-keyword">return</span> words.<span class="hljs-title function_">flatMap</span>(<span class="hljs-function"><span class="hljs-params">word</span> =&gt;</span> word.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/[\p{L}\p{N}]+/gu</span>) ?? [])
+}</code></pre>
+<p>“博客证书”查询得到 <code>博客</code>、<code>证书</code>，可以命中两个词不连续出现的标题。FTS5 的 <code>unicode61</code> 接收已经分好的文本；它负责建立倒排索引，而不是独自承担中文词语切分。</p>
+<p>分词也不是任意子串搜索。一个字是否成为独立 token，取决于分词结果；同义表达不会自动归并。“看展”与“参观展览”仍可能需要重新措辞查询。当前没有向量索引、自动同义词扩展或查询召回率基准，不能把这次改进等同于完整语义检索。</p>
+<h3>7.2 用户输入不能直接成为 FTS 表达式</h3>
+<p>实现把每个查询 token 包进引号，然后用程序选定的 <code>AND</code> 或 <code>OR</code> 连接：</p>
+<pre><code><span class="hljs-keyword">const</span> terms = [...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>(<span class="hljs-title function_">tokenizeSearch</span>(filter.<span class="hljs-property">text</span>))]
+<span class="hljs-keyword">const</span> expression = terms.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">term</span> =&gt;</span> <span class="hljs-string">`&quot;<span class="hljs-subst">${term}</span>&quot;`</span>)
+  .<span class="hljs-title function_">join</span>(filter.<span class="hljs-property">match</span> === <span class="hljs-string">&#x27;any&#x27;</span> ? <span class="hljs-string">&#x27; OR &#x27;</span> : <span class="hljs-string">&#x27; AND &#x27;</span>)</code></pre>
+<p>默认 <code>match: all</code> 要求全部词命中；<code>match: any</code> 允许任一词命中。用户输入里的 <code>OR</code> 被当成普通单词，不会获得操作符含义。标点处理后没有 token 时返回空结果。实际 SQL 的值仍通过参数绑定传入。</p>
+<p>模型需要把主题放进 <code>text</code>，时间放进 <code>from/to/period</code>，记录类型放进 <code>types</code>。把“我上周记录过的关于博客证书的事情”整句当作所有关键词的交集，会不必要地降低召回。没有命中时，模型可以换更短关键词或明确选择 <code>any</code>，并向用户说明查询范围变化。</p>
+<h3>7.3 一个索引，一次排序，一个总 limit</h3>
+<p>八类对象统一投影成 <code>title</code>、<code>tags</code>、<code>body</code> 加元数据。比如网站标题包含名称和域名，博客正文包含摘要与内容，经历正文使用备注。类别、动作和日期用于筛选；经历的 <code>category/action</code> 本身没有被放入全文字段，不能指望搜“movie”必然找出全部电影。</p>
+<p>FTS5 用 BM25 计算相关性，默认标题、标签、正文权重分别为 5、3、1。权重会影响词频贡献，但标题命中并不在所有语料下绝对胜过正文命中，文档长度和词语在整个索引中的分布也参与计算。</p>
+<p>SQL 排序的主体是：</p>
+<pre><code><span class="hljs-keyword">SELECT</span> object_type, row_json,
+       bm25(personal_search_documents, ?, ?, ?) <span class="hljs-keyword">AS</span> score
+<span class="hljs-keyword">FROM</span> personal_search_documents
+<span class="hljs-keyword">WHERE</span> personal_search_documents <span class="hljs-keyword">MATCH</span> ?
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> score, occurred_on <span class="hljs-keyword">DESC</span>, object_type, object_id
+LIMIT ?</code></pre>
+<p>SQLite BM25 值越小越相关，插件对外返回 <code>-score</code>，所以返回值越大越相关。两者容易在调试时看反。分数只应在同一次查询中比较，不能把两次查询的分数直接拿来判断“哪个事实更可靠”。</p>
+<p><code>limit</code> 在八类对象统一排序后应用，默认 20、上限 200。分别查每一类的前 20 条、拼接结果，会得到另一种语义；分别建立索引再比较原始 BM25 分数，也缺少同一个语料统计基础。</p>
+<p>当前使用单一 FTS 表，所以按 <code>types</code> 筛选结果时，BM25 语料统计仍来自整个索引，而不是只针对筛出的某一类型重新计算。全文返回顺序是相关性，结构化经历查询不带 <code>text</code> 时则是日期顺序。标签的精确筛选另用 <code>json_each</code>，不把全文分词命中当作标签相等。</p>
+<p>源码见 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/store/search.ts">store/search.ts</a>。</p>
+<p><a id="index-consistency" style="scroll-margin-top: 120px"></a></p>
+<h2>八、连接私有索引的一致性</h2>
+<p>检索不只是分词和排序。修改任务标题之后，旧关键词不能继续返回旧记录；事务回滚后，索引不能留下已经撤销的新内容；别的 SQLite 连接写入后，当前连接也需要发现变化。</p>
+<p>这里选择将索引作为连接私有的派生数据：</p>
+<pre><code>磁盘上的 schema v4：八类领域记录 + relations
+                    │
+       打开连接，安装 TEMP FTS5 和 TEMP triggers
+                    │
+       首次搜索从领域记录填充 / 重建索引
+                    │
+      本连接变更由 trigger 同步，外部提交使缓存失效
+                    │
+       关闭连接：TEMP 对象消失，持久记录保留</code></pre>
+<p><code>PRAGMA temp_store = MEMORY</code> 让这些 TEMP 对象放在内存。索引中保存分词文本、筛选元数据和完整行 JSON；完整行是用于返回结果的未索引列。它没有写进持久 schema，因此增加检索能力没有把 v4 数据库升级成另一个文件格式。</p>
+<h3>8.1 本连接：让索引跟随原事务</h3>
+<p>打开连接时安装八类表的 TEMP insert、update、delete triggers。触发器调用注册到此连接的分词函数，写入或移除 <code>personal_search_documents</code>。</p>
+<p>这里不采用“先提交领域记录，再从 JavaScript 更新索引”的顺序。两步之间进程退出或第二步失败，会形成旧索引；回滚路径也要额外补偿。当前 trigger 在领域写入事务中执行，领域记录和索引的变化一同提交或回滚。</p>
+<p>即使第一次全文搜索尚未发生，触发器已经安装；首次搜索仍会从主库重建完整索引。这里的“懒初始化”准确说是首次完整填充，FTS 表和触发器本身在打开连接时就存在。</p>
+<p>这也有代价：插件连接上的写入会执行分词，分词或索引维护失败能使写入失败。索引虽然可丢弃，当前实现并没有把检索故障隔离成一个不会影响写入的后台服务。</p>
+<h3>8.2 其他连接：检测提交，重新建立投影</h3>
+<p>TEMP trigger 只属于当前连接，不能同步其他 SQLite 客户端的操作。插件因此读取当前连接的 <code>PRAGMA main.data_version</code>：其他连接提交后，这个值变化，使当前索引需要重建。同一连接自己的提交不依靠它检测，已经由 trigger 覆盖。</p>
+<p><code>data_version</code> 不是整个数据库共享的业务 revision，也不能跨连接拿数值直接比较。它在这里的用途只是同一连接先后读取时的变化检测。</p>
+<p>关键顺序摘录如下，省略查询构造和结果映射：</p>
+<pre><code><span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>.<span class="hljs-title function_">exec</span>(<span class="hljs-string">&#x27;BEGIN&#x27;</span>)
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>.<span class="hljs-title function_">prepare</span>(<span class="hljs-string">&#x27;SELECT id FROM main.experiences LIMIT 1&#x27;</span>).<span class="hljs-title function_">get</span>()
+  <span class="hljs-keyword">const</span> { <span class="hljs-attr">data_version</span>: version } = <span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>
+    .<span class="hljs-title function_">prepare</span>(<span class="hljs-string">&#x27;PRAGMA main.data_version&#x27;</span>).<span class="hljs-title function_">get</span>()
+  <span class="hljs-keyword">if</span> (version !== <span class="hljs-variable language_">this</span>.<span class="hljs-property">dataVersion</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>.<span class="hljs-title function_">exec</span>(<span class="hljs-string">&#x27;DELETE FROM personal_search_documents&#x27;</span>)
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> projection <span class="hljs-keyword">of</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">projections</span>) <span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>.<span class="hljs-title function_">exec</span>(projection)
+  }
+  <span class="hljs-comment">// 在这个事务里执行 MATCH、排序、limit，并读取 row_json。</span>
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>.<span class="hljs-title function_">exec</span>(<span class="hljs-string">&#x27;COMMIT&#x27;</span>)
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">dataVersion</span> = version
+  <span class="hljs-comment">// 返回本次查询结果。</span>
+} <span class="hljs-keyword">catch</span> (error) {
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">db</span>.<span class="hljs-title function_">exec</span>(<span class="hljs-string">&#x27;ROLLBACK&#x27;</span>)
+  <span class="hljs-keyword">throw</span> error
+}</code></pre>
+<p>有三处顺序不能随意交换。</p>
+<p>第一，<code>BEGIN</code> 之后还要读取主库表。延迟读取事务仅执行 <code>BEGIN</code> 时还没有固定主库读取快照；读表后，后续重建的八张表使用同一个 WAL 快照。</p>
+<p>第二，重建和 MATCH 查询放在同一个读取事务里。否则，即使每张表单独读取都正确，拼起来也可能混合不同提交的记录。完整行 JSON 同样来自这次投影，避免“排序按旧文本、返回正文却是另一版本”的混合结果。</p>
+<p>第三，只有 <code>COMMIT</code> 成功后，才把 <code>version</code> 写入 JavaScript 的 <code>this.dataVersion</code>。如果提前标记为已同步，随后重建失败回滚，下一次可能误认为旧索引已经代表新提交。SQLite 能回滚 TEMP 表变化，不能替 JavaScript 回滚一个普通字段。</p>
+<h3>8.3 一个可控的双连接时序</h3>
+<p>实验让 A 先索引“旧证书”，B 将它改为“新证书”。A 开始下一次搜索并重建时，在分词回调里精确触发 B 再提交“域名续费”。这样不需要依赖随机延时碰撞。</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>A：搜索连接</th>
+<th>B：写连接</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>已有“旧证书”的索引</td>
+<td>提交“新证书”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BEGIN、读主库，固定“新证书”所在快照</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>检测变化，开始重建</td>
+<td>在分词回调期间提交“域名续费”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>本次搜“证书”返回“新证书”</td>
+<td>最新持久值已是“域名续费”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>下次搜索发现外部变化，重新建立索引</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>搜“证书”无结果，搜“域名”返回“域名续费”</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+
+<p>第 4 步允许结果不包含搜索期间新提交的修改。它保证的是一次搜索内部使用一致的读取快照，而不是工具响应时必然包含所有最新提交。后文的实验实际检查了这组输出。</p>
+<h3>8.4 这份一致性需要付出的成本</h3>
+<p>设记录数为 N，可检索文本和行 JSON 总量为 B。每个打开的连接拥有自己的索引；首次搜索或检测到外部提交后，要扫描 N 条记录、重新分词并写入约 B 大小的派生内容。热查询使用 FTS 倒排索引，但持续的外部写入可能让许多搜索都走重建。</p>
+<p>目前没有实测容量阈值。决定是否改成持久索引之前，应测量冷搜索耗时、外部提交频率、分词成本和每连接内存。持久索引会减少重建，同时要求所有写入路径遵守索引维护机制，并承担分词器升级的重建规则。</p>
+<p><a id="guarded-edits" style="scroll-margin-top: 120px"></a></p>
+<h2>九、读取 revision 后才能修改</h2>
+<p>记录和查询之后，下一件实际需要的事是纠错。但让模型拿一个搜索结果直接执行 <code>UPDATE</code> 有两个问题：搜索排名不能识别用户到底指哪条记录；搜索之后记录也可能已经被其他连接修改。</p>
+<p>当前工具流程是：</p>
+<pre><code>查询 / 搜索 / 会话中的明确 id
+        ↓
+多个候选无法区分 → 先询问用户
+        ↓
+get_personal_record(type, id)
+        ↓ 完整 row + revision
+update_personal_record(type, id, expected_revision, patch)
+        ↓
+新 snapshot，或者明确的冲突错误</code></pre>
+<p><code>get_personal_record</code> 按类型和精确 id 读取。类型选错、id 不存在都会失败，不会退回相似标题猜测。</p>
+<h3>9.1 revision 是全部持久字段的内容指纹</h3>
+<p>读取实现使用原始 SQL 行计算 SHA-256：</p>
+<pre><code><span class="hljs-keyword">const</span> revision = <span class="hljs-title function_">createHash</span>(<span class="hljs-string">&#x27;sha256&#x27;</span>)
+  .<span class="hljs-title function_">update</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>([<span class="hljs-keyword">type</span>, raw]))
+  .<span class="hljs-title function_">digest</span>(<span class="hljs-string">&#x27;hex&#x27;</span>)</code></pre>
+<p>返回的 <code>row</code> 则转换成 camelCase，并把标签 JSON 转回数组。指纹覆盖类型和整行持久字段，因此外部 SQLite 客户端直接修改标题，即使没有更新 <code>updated_at</code>，也能导致旧指纹失效。</p>
+<p>为什么不只比较 <code>updated_at</code>？有的表没有这个字段，外部写入也可能不维护它；时间精度和相同时间戳也不适合承担全部版本语义。内容指纹不需要增加列或要求所有写入者递增计数器，schema 仍保持 v4。</p>
+<p>它也有明确限制：这是当前内容的指纹，不是单调版本号。如果整行内容 A 改成 B，再完全恢复为 A，旧指纹可以再次匹配。它不记录历史，不提供审计，也不是用户授权凭证。能复制指纹并不意味着程序已经验证了用户对本次修改的同意。</p>
+<h3>9.2 比较必须在写事务里面</h3>
+<p>服务的顺序是：</p>
+<pre><code>BEGIN IMMEDIATE
+  → 重新读取目标
+  → 比较 expected_revision
+  → 校验并规范化 patch
+  → 写入、同步索引、维护相关项目时间
+  → 读取新 snapshot
+COMMIT</code></pre>
+<p>如果把 revision 比较放在事务外，另一个写入者可能在“比较通过”与 UPDATE 之间提交。当前先取得 SQLite 写事务，再读和比较，其他连接不能在核对之后插入另一笔写提交。第二个拿着旧指纹的写入者等到锁后，重新读取会发现内容已变并拒绝。</p>
+<p>冲突错误要求“重新读取并重新考虑这次修改”，不能仅刷新 token 就盲目重试。例如用户说“把刚才的截止日期推迟一天”，其他连接已将日期改到下个月，原先算好的日期不一定仍符合意图。</p>
+<p><code>update_task</code>、<code>complete_task</code> 和 <code>update_blog_post</code> 也要求 <code>expected_revision</code>，最终委托给同一套服务方法。否则通用编辑器有版本检查，常用快捷工具却能绕过它。</p>
+<h3>9.3 部分修改如何区分保留与清空</h3>
+<p><code>parseRecordPatch</code> 逐项查该类型的可编辑字段，并把字段映射到程序持有的 SQL 列名。用户输入不能直接成为 SQL 标识符。所有值用参数绑定；未知字段、空 patch、数组和非对象输入都被拒绝。</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>patch</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{ &quot;rating&quot;: 8 }</code></td>
+<td>只改评分，其他字段保留</td>
+</tr>
+<tr>
+<td><code>{ &quot;rating&quot;: null }</code></td>
+<td>清空可空评分</td>
+</tr>
+<tr>
+<td><code>{ &quot;note&quot;: &quot;&quot; }</code></td>
+<td>清空可为空的文本</td>
+</tr>
+<tr>
+<td><code>{ &quot;tags&quot;: [] }</code></td>
+<td>清空标签</td>
+</tr>
+<tr>
+<td><code>{ &quot;relatedProjectId&quot;: null }</code></td>
+<td>解除可空项目链接</td>
+</tr>
+<tr>
+<td><code>{ &quot;id&quot;: &quot;another&quot; }</code></td>
+<td>拒绝；标识符不可改</td>
+</tr>
+<tr>
+<td><code>{ &quot;createdAt&quot;: &quot;...&quot; }</code></td>
+<td>拒绝；创建时间不可改</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>并非每个字段都允许 <code>null</code>。任务的 <code>sourceType/sourceId</code> 修改后必须同时有值或同时为 null；项目、网站引用要求精确且存在的 id。任务进入 <code>DONE</code> 自动设置完成日期，已经完成时再次设为 <code>DONE</code> 保留原完成日期，离开 <code>DONE</code> 清空它。客户端不能直接补写 <code>doneAt</code>。</p>
+<p>修改任务同时提供 <code>dueAt</code> 与 <code>dueIn</code> 时，显式 <code>dueAt</code> 优先，包括用 <code>null</code> 清空。解析器用字段是否存在判断，不能写成 <code>patch.dueAt ?? 相对日期</code>，否则清空的意思会被覆盖。</p>
+<p>源码见 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/record-edit.ts">record-edit.ts</a>、<a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/store/records.ts">store/records.ts</a> 和 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/src/index.ts#L659">updateRecord</a>。</p>
+<p><a id="deletion" style="scroll-margin-top: 120px"></a></p>
+<h2>十、删除时如何处理引用</h2>
+<p>删除也要求精确类型、id 和 revision。它是永久删除，没有软删除标记或撤销入口。工具描述要求用户明确提出删除；不能因为两条标题相同就自行清理“重复”。这条要求由模型遵守，当前工具没有额外实现一套弹窗确认流程。</p>
+<p>引用需要分三类处理：</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>引用</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目日志、任务、博客、想法的项目外键；任务的网站外键</td>
+<td>阻止删除，列出引用记录的类型和 id</td>
+</tr>
+<tr>
+<td>任务 <code>source_type/source_id</code> 精确对应目标类型和 id</td>
+<td>阻止删除；自由文本别名不能被推断成同一对象</td>
+</tr>
+<tr>
+<td>显式 <code>relations</code> 以目标为任一端点</td>
+<td>删除目标时一并移除这些链接</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>用户决定先解除或重新关联哪些引用，服务不级联删除相关任务、博客或日志。引用检查、关系清理、目标删除和 revision 核对都在同一写事务里。删除项目日志还会更新其所属项目时间。</p>
+<p>一个值得保留的失败测试是：给目标表安装一个会拒绝 DELETE 的测试 trigger。删除流程已经清理 <code>relations</code>，随后真正删除目标时报错，此时事务必须把关系也恢复；目标和全文索引同样保持原状。只检查“抛出了错误”会漏掉前半段已经生效的副作用。</p>
+<p>现有 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/tests/records.spec.ts#L156">records.spec.ts</a> 验证了这条路径，以及解除引用后成功删除、外键检查和冷重开后的结果。它的价值在于在真实 SQLite 事务中制造中途失败，而不是 mock 一个永远返回错误的 Store。</p>
+<p><a id="transcript" style="scroll-margin-top: 120px"></a></p>
+<h2>十一、工具结果如何进入模型上下文</h2>
+<p>服务能改库只是其中一部分。模型还必须读到最新结果，后续上下文也应该能从会话日志恢复。</p>
+<p>当前有一个无 key 的组装测试 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/tests/record-transcript.spec.ts">record-transcript.spec.ts</a>。它安装真实 Personal 插件与 Agent Loop，使用脚本化 MockAdapter 依次发出：读取《灵媒》、携带读取到的 revision 修改评分、输出确认文字。</p>
+<p>测试观察三个位置：</p>
+<ol>
+<li>SQLite 中评分从 7.5 变为 8。</li>
+<li>会话的 <code>tool/result</code> 包含读取结果、修改后的完整行与新 revision。</li>
+<li>第二次模型请求包含先前读取的 revision，第三次请求包含修改结果。</li>
+</ol>
+<p>这说明工具返回的事实进入了实际交互链，而不是只在测试里直接调用了一个服务方法。MockAdapter 的选择已经预先安排，因此它不证明真实模型一定会主动先读、主动询问歧义或正确理解用户意图。</p>
+<p>真实 Provider 测试检查模型在未预设工具序列时的行为。仓库的 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/tests/experiences.e2e.ts">experiences.e2e.ts</a> 包含记录多类经历、混合输入、评分、任务与经历区分、纠错、删除和冷启动查询等场景。</p>
+<h3>回顾也要标出范围</h3>
+<p>日报和周报工具先从 Store 组装事实，再交给模型叙述。日报按项目归组日志，加入完成任务、未完成任务、经历、创建的博客与想法、有开放任务的网站和每日记录。周报按周一至周日取窗口，用周内日志确定活跃项目。</p>
+<p>这里的“未完成任务”是查询时仍开放的任务，不是历史日期那一天的任务状态快照。当前记录表保存现状，不保存完整状态变更历史。回顾有些查询还设置了 200 条上限，多个 SQL 读取也没有统一包在一个跨表读取事务里。高频外部写入或大量记录时，不能承诺一份无限完整、历史状态准确且具有统一读取快照的报表。</p>
+<p>这些限制和全文搜索的一致快照不同；不能因为两者都从 SQLite 读取，就默认所有读取接口具有同样保证。</p>
+<p><a id="experiments" style="scroll-margin-top: 120px"></a></p>
+<h2>十二、运行实验与检查证据</h2>
+<p>这次修订在 Node <code>v26.10.0</code> 下，用本文固定的源码组合运行个人助理现有测试：<strong>9 个文件、91 个测试通过</strong>；另附实验作为 1 个测试单独运行通过。本次执行范围是无 key 的源码测试，未重新运行真实 Provider E2E、最低支持版本 Node 或干净机器安装。</p>
+<p>为方便复现，文章另附一个小型实验：下载 <a href="/post-assets/dsh-personal/personal-consistency-experiment.spec.ts">personal-consistency-experiment.spec.ts</a> 和 <a href="/post-assets/dsh-personal/personal-consistency-observations.json">实际运行输出 JSON</a>。它导入项目的实际 Service 与索引实现，使用临时 SQLite 文件，不需要模型 key，也不会读取你的个人数据库。</p>
+<h3>12.1 固定源码和依赖环境</h3>
+<p>以下从新目录开始，将插件放在 DSH 检出目录内。测试配置会通过 DSH 的 tsconfig paths 指向工作区源码；dsh-personal 的 peerDependencies 是 <code>*</code>，因此这里必须同时固定 DSH 提交，不能只固定插件。</p>
+<pre><code>git <span class="hljs-built_in">clone</span> https://github.com/ChengqianHuang/deepseek-harness.git
+<span class="hljs-built_in">cd</span> deepseek-harness
+git checkout 49a606bc5b5934603f22a26957a07dc799ab0291
+pnpm install --frozen-lockfile
+git <span class="hljs-built_in">clone</span> https://github.com/ChengqianHuang/dsh-personal.git dsh-personal
+git -C dsh-personal checkout 13b12b6ed31a6c99193ece203741fe7a8bdfe588</code></pre>
+<p>再安装独立插件自己的依赖：</p>
+<pre><code><span class="hljs-built_in">cd</span> dsh-personal
+pnpm install --ignore-workspace --frozen-lockfile --config.auto-install-peers=<span class="hljs-literal">false</span>
+<span class="hljs-built_in">cd</span> ..</code></pre>
+<p>运行现有测试：</p>
+<pre><code>node node_modules/vitest/vitest.mjs run --config dsh-personal/vitest.config.ts</code></pre>
+<p>把下载的实验文件保存为 <code>dsh-personal/tests/blog-consistency-experiment.spec.ts</code>，然后在 DSH 根目录单独运行：</p>
+<pre><code>PERSONAL_EXPERIMENT_TRACE=/tmp/personal-observations.json \
+node node_modules/vitest/vitest.mjs run \
+  --config dsh-personal/vitest.config.ts \
+  dsh-personal/tests/blog-consistency-experiment.spec.ts</code></pre>
+<p>复现环境需要满足该 DSH 提交的 Node 与 pnpm 要求；首次安装需要网络。这些是源码开发布局下的实验步骤，不是插件独立于 DSH 即可启动的公开应用入口。</p>
+<h3>12.2 实验观察什么</h3>
+<p>第一个实验用固定的中文语料检查非连续词匹配、统一排序和总 <code>limit</code>。它还用结构化结果核对实际命中，避免仅凭最终一句“已找到”判断检索有效。</p>
+<p>本次实际结果如下。两条记录使用相同的检索词，task 命中标题，idea 命中正文；分数只是这个两条记录语料下的观测：</p>
+<div style="overflow-x: auto">
+
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>类型</th>
+<th>标题</th>
+<th>返回 score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>task</td>
+<td>检查博客的 HTTPS 证书</td>
+<td>0.0000036713735558408212</td>
+</tr>
+<tr>
+<td>2</td>
+<td>idea</td>
+<td>整理运维笔记</td>
+<td>0.0000018274760383386584</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>查询 <code>博客证书</code> 分成 <code>[&quot;博客&quot;, &quot;证书&quot;]</code>；标题中并不存在连续的“博客证书”子串。<code>limit: 1</code> 时只返回第一条 task。</p>
+<p>第二个实验从同一条记录读取 revision，另一个 SQLite 连接直接修改它，再尝试使用旧 revision 更新和删除。两次操作均被拒绝，外部新内容保留。随后重新读取再修改成功。实际观测的顺序是：</p>
+<pre><code>读取：检查博客证书 / TODO，保存 revision
+外部连接修改：检查生产证书 / TODO，未改 updated_at
+旧 revision 修改：拒绝；旧 revision 删除：拒绝
+重新读取后完成：检查生产证书 / DONE
+关闭并重开：rowEqual=true，revisionEqual=true
+重开后首次搜索：返回“检查生产证书”</code></pre>
+<p>第三个实验执行前文的双连接快照时序，并让分词函数故意抛错，观察失败的索引重建回滚后，下一次搜索能重新同步。输出保留实际词语、顺序和错误路径的拒绝结果，便于与文章解释对照。</p>
+<p>下面摘录输出中的索引观测：</p>
+<pre><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;externalCommitDuringRebuild&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;域名续费&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pinnedSnapshot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;新证书&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;nextCertificateSearch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;nextDomainSearch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;域名续费&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;afterLocalRollback&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;域名续费&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;failedRebuildRejected&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;afterFailedRebuildRetry&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;证书续期&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;durableSearchTables&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;durableSchemaVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<p>重建期间的外部提交没有进入本次快照，但下一次查询可以看到；本地事务回滚没有留下“回滚记录”；失败重建没有让后续查询永久使用旧索引。实验还检查主库中没有持久搜索表，版本仍为 4。</p>
+<p>这些实验验证存储与工具所依赖的机制。要进一步验证“换一个会话后，模型确实通过工具取得记录”，应该运行 Provider 测试，检查新进程的 SQL、<code>tool/result</code> 和最终回答；还可以用同样问题加空数据库做对照。若只看到模型说出了一个电影名，无法排除它来自聊天上下文或常识补全。</p>
+<p><a id="installation" style="scroll-margin-top: 120px"></a></p>
+<h2>十三、安装配置与适用范围</h2>
+<p>日常运行使用 DSH profile。源码环境先按 DSH 的构建说明准备好运行产物，并在独立插件目录构建 <code>lib/index.mjs</code>：</p>
+<pre><code><span class="hljs-comment"># 在 dsh-personal 目录构建插件</span>
+pnpm <span class="hljs-built_in">exec</span> tsdown</code></pre>
+<p>回到 DSH 根目录，再安装到 profile 并检查组合：</p>
+<pre><code>pnpm dsh plugin --profile web add /absolute/path/to/dsh-personal
+pnpm dsh --profile web --dump-config
+pnpm dsh --profile web</code></pre>
+<p>开发构建和运行条件见固定提交的 <a href="https://github.com/ChengqianHuang/deepseek-harness/tree/49a606bc5b5934603f22a26957a07dc799ab0291/docs/user/develop">DSH 文档</a> 与 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/README.md">插件 README</a>。</p>
+<p>在 profile patch 中可按 id 配置插件。下面列出常用字段；数据库路径请替换为本机的绝对路径，或省略以使用默认值：</p>
+<pre><code><span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">personal</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">dsh-personal</span>
+  <span class="hljs-attr">config:</span>
+    <span class="hljs-attr">timezone:</span> <span class="hljs-string">Asia/Shanghai</span>
+    <span class="hljs-attr">enableDailyReview:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">enableWeeklyReview:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">searchTitleWeight:</span> <span class="hljs-number">5</span>
+    <span class="hljs-attr">searchTagWeight:</span> <span class="hljs-number">3</span>
+    <span class="hljs-attr">searchBodyWeight:</span> <span class="hljs-number">1</span></code></pre>
+<p>默认数据库位于 <code>&lt;DSH_HOME&gt;/personal/personal.db</code>，通常是 <code>~/.dsh/personal/personal.db</code>。三个检索权重必须是正的有限数，非法值在配置解析时报错。关闭回顾工具不会删除已有记录。</p>
+<p>当前实现适合单用户、可以接受连接内索引重建的结构化记录。它没有多用户隔离、向量语义检索、自动定时回顾、修改历史、撤销或消息级幂等机制。记录仍是明文 SQLite；备份运行中的 WAL 数据库时应使用 SQLite 认可的备份方式，不能假定随手复制一个活动的主文件已经包含所有提交。</p>
+<p>这个项目最实用的部分，是把模型选择与可执行规则接到一起：类别可以扩展，修改字段仍有允许列表；检索可以按关键词跨类型排序，返回的记录仍属于同一次读取快照；模型可以纠错，旧读取也不能无条件覆盖新内容。沿着这些具体操作检查，才能判断个人助理保存了什么、查到了什么，以及这次修改是否应该提交。</p>
+<p>完整源码：<a href="https://github.com/ChengqianHuang/dsh-personal/tree/13b12b6ed31a6c99193ece203741fe7a8bdfe588">dsh-personal</a>。检索与编辑的设计取舍分别记录在 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/.agents/notes/implemented/architecture/2026-09-28-derived-search-index.md">派生检索索引说明</a> 和 <a href="https://github.com/ChengqianHuang/dsh-personal/blob/13b12b6ed31a6c99193ece203741fe7a8bdfe588/.agents/notes/implemented/architecture/2026-09-28-record-editing.md">精确编辑说明</a>。</p>
+
+  </article>
+  <nav class="neighbors" aria-label="相邻笔记">
+    <a rel="prev" href="/writing/how-this-blog-works/"><small>← 更早</small>第一版首页的极光和字符甜甜圈</a>
+    <a rel="next" href="/writing/dsh-lark/"><small>较新 →</small>dsh-lark 的消息、审批和文件投递</a>
+  </nav></main>
+  <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>
+  <button id="back-to-top" type="button" aria-label="返回顶部">↑</button>
+  <script src="/theme.js?v=2"></script>
+  <script src="/scroll.js?v=3"></script>
+</body>
+</html>
