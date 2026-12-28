@@ -1,28 +1,28 @@
 [
   {
     "repo": "dsh-lark",
-    "summary": "在飞书里给本地的 DSH 派活。手机上可以看进度、收文件，还能接着网页里的会话聊。",
+    "summary": "把飞书私聊和群话题接到本地 DSH，支持会话续接、审批和文件回传。",
     "post": "dsh-lark"
   },
   {
     "repo": "dsh-personal",
-    "summary": "给 DSH 装一本私人手账。看过的电影、读过的书和手头的任务，都记在本地 SQLite 里。",
+    "summary": "用 SQLite 保存电影评分、读书记录和待办事项。不同会话可以查询和修改同一份数据。",
     "post": "dsh-personal-assistant"
   },
   {
     "repo": "agent-ticket",
-    "summary": "用一张工单记录多个 Agent 之间的交接。轮到谁、等谁拍板，重启之后还能接着查。"
+    "summary": "记录多个 Agent 之间的任务交接，包括当前负责人、待确认事项和处理历史。"
   },
   {
     "repo": "tv-remote",
-    "summary": "给电视盒子装个播放器，手机扫码就能换台、调音量。支持自己导入 M3U 和 TXT 频道列表。"
+    "summary": "在电视盒子上播放 M3U 或 TXT 频道列表，手机扫码后可以换台和调音量。"
   },
   {
     "repo": "ai-learning",
-    "summary": "从检索一篇文档到给整套资料做问答。每章把原理笔记和可以动手跑的实验放在一起。"
+    "summary": "文档检索和问答实验，每章附原理笔记和示例代码。"
   },
   {
     "repo": "light-code",
-    "summary": "基于 Zed 改的本地代码编辑器，保留了终端、Git 和语言服务，去掉了账号登录和在线协作。"
+    "summary": "在 Zed 上保留终端、Git 和语言服务，移除了账号登录和在线协作。"
   }
 ]

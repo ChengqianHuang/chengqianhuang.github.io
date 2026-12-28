@@ -1,0 +1,16 @@
+name: Check published notes
+on:
+  pull_request:
+    paths: ['index.html', 'notes.json', 'posts.json', 'posts/**', 'ai-news.json', 'writing/**', 'scripts/publish/**', 'feed.xml', 'sitemap.xml', '.github/workflows/validate-writing.yml']
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/publish --ignore-scripts
+      - run: npm run check --prefix scripts/publish

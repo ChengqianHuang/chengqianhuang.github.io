@@ -1,0 +1,13 @@
+/* The standalone catalogues and about page share the waterfront palette. */
+:root { --bg:#f7f8f5; --fg:#172934; --fg-muted:#526473; --border:#24394728; --header-bg:#f7f8f5f5; }
+:root[data-theme=dark] { color-scheme: dark; --bg:#0c1119; --fg:#edf2f7; --fg-muted:#a2b1bf; --border:#bbcfe225; --header-bg:#0c1119f5; }
+:root body { --accent:#116357; }
+:root[data-theme=dark] body:has(.site-header) { --accent:#a8eed8; }
+.site-header .container, .site-footer .container { max-width:1160px; }
+.site-title { letter-spacing:-.04em; }
+.site-header #theme-toggle { border:0; color:var(--fg); display:grid; place-items:center; }
+#theme-toggle svg { width:19px; height:19px; }
+[data-theme=light] .sun, [data-theme=dark] .moon { display:none; }
+.games-page-heading h1, .pelican-page-heading h1 { font-size:clamp(26px,3vw,34px); letter-spacing:-.02em; }
+.about-page { font-size:17px; line-height:1.95; }
+.about-page a { text-underline-offset:4px; }

@@ -1,6 +1,6 @@
 import { initHarbor } from './harbor.js?v=2';
-import { loadProjects, loadNews, showNews } from './collections.js';
-import { loadNotes, showNotes } from './notes.js?v=4';
+import { loadProjects, loadNews, showNews } from './collections.js?v=2';
+import { loadNotes, showNotes } from './notes.js?v=5';
 
 const nav = document.querySelector('.sections');
 const tabs = [...nav.querySelectorAll('a')];
@@ -12,6 +12,7 @@ let hoverTimer;
 
 // Start the catalog and gallery only when their section is actually visited.
 const loaders = new Map([
+  ['#notes', loadNotes],
   ['#projects', loadProjects],
   ['#ai-news', loadNews],
   ['#arcade', () => import('./games.js?v=4')],
@@ -70,11 +71,9 @@ function navigate(hash) {
   showSection();
 }
 
-for (const link of [...tabs, brand, document.querySelector('.home-back'), landing.querySelector('.latest')]) {
+for (const link of [...tabs, ...landing.querySelectorAll('a[href^="#"]'), brand, document.querySelector('.home-back')]) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    // When a long post is the newest entry, follow its regular page link.
-    if (link.classList.contains('latest') && !link.hash) return;
     event.preventDefault();
     navigate(link === active ? '' : link.hash);
     if (link.classList.contains('home-back')) brand.focus({ preventScroll: true });
@@ -126,4 +125,3 @@ function tick() {
 tick();
 showSection();
 window.addEventListener('hashchange', showSection);
-loadNotes();

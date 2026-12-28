@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深圳湾 · 两种窄幅画法</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; font: 14px/1.5 system-ui,sans-serif; color: #223942; background:#edf2f2 }
+body.night { background:#101d2b; color:#e0f2f4 }
+header, label { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px }
+button { font: inherit; border: 1px solid #899a9e77; color:inherit; border-radius:6px; background:none; cursor:pointer; padding:6px 10px }
+canvas { display:block; width:100%; image-rendering:pixelated }
+#original { height:clamp(152px,30vw,218px) }
+#strip { height:76px }
+input { flex:1; min-width:0; accent-color:#338474; height:32px }
+output { min-width:48px; text-align:right; font-variant-numeric:tabular-nums }
+</style>
+<header>首页全景<button id="night">夜景</button></header>
+<canvas id="original" aria-label="按全景比例绘制的深圳湾"></canvas>
+<header><strong id="mode">按高度重画</strong><button id="compare">改为压缩原图</button></header>
+<canvas id="strip" aria-label="调整高度后的深圳湾"></canvas>
+<label>窄幅高度<input type="range" min="48" max="120" value="76"><output>76 px</output></label>
+<script type="module">
+import {drawShenzhen} from '/shenzhen.js';
+const original=document.querySelector('#original'), strip=document.querySelector('#strip');
+const range=document.querySelector('input'), compare=document.querySelector('#compare'), night=document.querySelector('#night');
+let dark=matchMedia('(prefers-color-scheme: dark)').matches, squash=false;
+function update() {
+  strip.style.height=range.value+'px';
+  document.querySelector('output').value=range.value+' px';
+  if (squash) {
+    strip.width=strip.clientWidth;
+    strip.height=strip.clientHeight;
+    strip.getContext('2d').drawImage(original,0,0,strip.width,strip.height);
+  } else drawShenzhen(strip,dark,true);
+}
+function paint() {
+  document.body.classList.toggle('night',dark);
+  night.textContent=dark?'日景':'夜景';
+  drawShenzhen(original,dark);
+  update();
+}
+compare.onclick=()=>{
+  squash=!squash;
+  document.querySelector('#mode').textContent=squash?'压缩原图':'按高度重画';
+  compare.textContent=squash?'改为按高度重画':'改为压缩原图';
+  update();
+};
+night.onclick=()=>{dark=!dark;paint()};
+range.oninput=update;
+new ResizeObserver(paint).observe(original);
+paint();
+</script>
+</html>

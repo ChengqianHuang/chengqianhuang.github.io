@@ -7,10 +7,10 @@
   --accent: #116357;
   --lane: #576e76;
   --ease: cubic-bezier(.2, .74, .22, 1);
-  --scene: clamp(204px, 44svh, 420px);
+  --scene: clamp(175px, 20vw, 302px);
   --compact: clamp(74px, 9.6vw, 103px);
   --content: min(86%, 1220px);
-  --outer: min(89.2%, 1270px);
+  --outer: var(--content);
   scroll-behavior: auto;
 }
 :root[data-theme="dark"] {
@@ -28,20 +28,20 @@ body { min-height: 100svh; font-size: 15px; line-height: 1.6; }
 :is(a, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
-.mast, .landing, footer {
+.mast, footer {
   display: flex;
   align-items: center;
   width: var(--outer);
   margin-inline: auto;
 }
-.mast { gap: 18px; height: clamp(70px, 9svh, 92px); }
+.mast { gap: 18px; height: clamp(62px, 7svh, 82px); }
 .mast h1 { margin: 0; font-size: clamp(16px, 2.1vw, 20px); letter-spacing: -.045em; font-weight: 710; }
 .mast a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .github, .home-back { color: var(--fg-muted); }
-.github { gap: 3px; font-weight: 510; font-size: 14px; margin-left: auto; }
+.github { gap: 3px; font-weight: 510; font-size: 14px; }
 .github svg { width: 13px; height: 13px; }
 .home-back { font-size: 13px; }
-body:not(.entered) :is(.home-back, footer) { display: none; }
+body:not(.entered) .home-back { display: none; }
 #theme-toggle {
   display: grid;
   place-items: center;
@@ -93,7 +93,7 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
   justify-content: space-between;
   width: var(--content);
   margin: 0 auto;
-  padding-block: clamp(13px, 2.7vw, 36px) clamp(22px, 4.3vw, 56px);
+  padding-block: clamp(12px, 1.65vw, 23px) clamp(22px, 2vw, 32px);
   transition: padding .54s var(--ease);
 }
 .sections a {
@@ -102,7 +102,7 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
   place-items: center;
   min-height: 44px;
   min-width: 44px;
-  font-size: clamp(16px, 3.65vw, 52px);
+  font-size: clamp(16px, 2.65vw, 37px);
   font-weight: 680;
   letter-spacing: -.035em;
   line-height: 1.35;
@@ -133,15 +133,53 @@ body:not(.entered) :is(.home-back, footer) { display: none; }
 .entered .sections a:is([aria-expanded="true"], .target, :focus-visible) { color: var(--fg); }
 .entered .sections a::after { bottom: -3px; }
 
-.landing { gap: 24px; padding: 22px 0 25px; border-top: 1px solid var(--border); }
-.clock, .latest, footer { color: var(--fg-muted); font-size: 13px; gap: 10px; }
-.clock, .latest { display: flex; align-items: center; min-height: 44px; }
-.clock { white-space: nowrap; font-variant-numeric: tabular-nums; gap: 7px; margin-left: auto; }
+.clock, .subscribe { color: var(--fg-muted); font-size: 13px; }
+.clock { display: flex; align-items: center; gap: 7px; margin-left: auto; font-variant-numeric: tabular-nums; }
 .clock svg { width: 15px; height: 15px; }
-.latest span:first-child { flex: none; }
-.latest-title { color: var(--fg); font-weight: 500; opacity: .86; }
-.latest:hover .latest-title { color: var(--accent); }
-footer { width: var(--content); justify-content: space-between; font-size: 12px; padding: 32px 0; }
+footer { color:var(--fg-muted); border-top:1px solid var(--border); gap:20px; font-size:13px; padding:24px 0 32px; margin-top:42px; }
+footer .hint { margin-left:auto; letter-spacing:.1em; }
+.landing {
+  width:var(--content);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(0, 1.9fr) minmax(275px, 1fr);
+  gap:clamp(44px, 6vw, 94px);
+}
+.column-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top: 2px solid var(--fg);
+  border-bottom: 1px solid var(--border);
+  min-height:54px;
+  margin-bottom:2px;
+}
+.column-head h2 { margin:0; font-size:17px; font-weight:650; color:var(--fg); }
+.column-head :is(a,span), .browse { display:flex; align-items:center; min-height:44px; color:var(--accent); font-size:13px; }
+.column-head a:hover, .browse:hover, .sketches:hover span { text-decoration:underline; text-underline-offset:4px; }
+.dispatch, .brief { display:block; padding:20px 0; border-bottom:1px solid var(--border); }
+.dispatch div, .brief div { display:flex; align-items:center; gap:14px; font-size:13px; color:var(--accent); font-weight:500; }
+.landing time { font: 12px/1.6 ui-monospace, Menlo, monospace; color:var(--fg-muted); }
+.dispatch h3 { margin:5px 0 4px; font-size:clamp(19px,1.65vw,23px); line-height:1.5; letter-spacing:-.02em; }
+.dispatch p { font-size:15px; line-height:1.8; margin:0; color:var(--fg-muted); }
+.browse { margin-top:8px; width:fit-content; }
+.brief { font-size:16px; line-height:1.6; font-weight:550; padding:18px 0; }
+.brief div { margin-bottom:6px; }
+.sketches { display:block; margin-top:36px; }
+.triptych { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; margin-top:16px; }
+.triptych img { width:100%; aspect-ratio:4 / 3; object-fit:contain; background:#f6f5f1; border-radius:5px; }
+@media (max-width: 800px) {
+  .landing { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .dispatch, .brief { padding:15px 0; }
+  .dispatch p { font-size:14px; }
+}
+@media (max-width: 600px) {
+  .clock { display:none; }
+  .subscribe { margin-left:auto; }
+  footer .hint { display:none; }
+  .entered .subscribe { display:none; }
+  .entered .github { margin-left:auto; }
+}
 
 /* Shared rows for notes, games and articles. */
 main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto; animation: reveal .32s ease-out; }
@@ -163,9 +201,10 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
 .entry > small { flex: 0 0 13%; font-size: 12px; color: var(--fg-muted); font-weight: 400; }
 .entry::after, main summary::after { content: "↗"; margin-left: auto; color: var(--fg-muted); font: 400 17px/1 system-ui; }
 .more { display: flex; justify-content: space-between; align-items: center; }
-.more a, #about a { color: var(--accent); font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; }
+.more a, #about > a { color: var(--accent); font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; }
 .more a:hover, #about a:hover { text-decoration: underline; text-underline-offset: 4px; }
-#about { line-height: 1.95; }
+#about { line-height: 1.95; font-size:16px; }
+#about p a { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
 #about p { margin: 0 0 10px; max-width: 46em; }
 
 /* Shared controls for the two homepage galleries. */
@@ -187,7 +226,7 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
 #arcade .game-cover img[src*=".svg"] { object-position: 50% 22%; }
 
 @media (max-width: 700px) {
-  :root { --content: 90%; --outer: 90%; --scene: clamp(184px, 39svh, 320px); }
+  :root { --content: 90%; --outer: 90%; --scene: clamp(162px, 42vw, 220px); }
   .mast { height: 60px; gap: 12px; }
   .github, .home-back { font-size: 12px; }
   #theme-toggle { margin-left: -9px; }
@@ -196,9 +235,6 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .entered .sections a { font-size: clamp(14px, 4vw, 18px); }
   .sections a::after { bottom: 0; }
   .rider { width: clamp(67px, 18vw, 92px); }
-  .landing { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 0 18px; }
-  .clock { min-height: 22px; font-size: 12px; margin: 0; }
-  .latest { font-size: 12px; gap: 7px; }
   .entry, main summary { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 13px 0; }
   .entry::after, main summary::after { grid-column: 2; grid-row: 1 / span 2; }
 }
@@ -206,7 +242,7 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .mast { gap: 7px; }
   .mast h1 { font-size: 15px; }
   .home-back { font-size: 11px; }
-  .github svg, .latest span:first-child { display: none; }
+  .github svg { display: none; }
   .rider { width: 62px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -214,7 +250,6 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .mast { height: 48px; }
   .sections { padding-block: 8px 16px; }
   .rider { width: min(20svh, 88px); }
-  .landing { padding-block: 6px; flex-direction: row; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   main > section { animation: none; }

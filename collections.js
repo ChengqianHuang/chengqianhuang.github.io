@@ -69,7 +69,7 @@ export async function loadProjects() {
     intro.append(heading, element('p', '', project.summary));
     if (project.post) {
       const post = element('a', 'project-post', '开发笔记 →');
-      post.href = '/post.html?post=' + encodeURIComponent(project.post);
+      post.href = '/writing/' + encodeURIComponent(project.post) + '/';
       post.setAttribute('aria-label', project.repo + ' 开发笔记');
       intro.append(post);
     }

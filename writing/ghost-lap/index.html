@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>港湾疾驰的幽灵车回放 · Chengqian Huang</title>
+  <meta name="description" content="港区环线跑了 34.167 秒，存下 343 个位置。回放时，车在相邻两点之间沿直线走。">
+  <link rel="canonical" href="https://chengqianhuang.github.io/writing/ghost-lap/">
+  <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="港湾疾驰的幽灵车回放">
+  <meta property="og:description" content="港区环线跑了 34.167 秒，存下 343 个位置。回放时，车在相邻两点之间沿直线走。">
+  <meta property="og:url" content="https://chengqianhuang.github.io/writing/ghost-lap/">
+  <script>
+    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preferredTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/reading.css?v=1">
+</head>
+<body class="reading">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="reading-head"><a href="/">Chengqian Huang</a><a href="/#notes">笔记</a><a href="/writing/">存档</a><button type="button" id="theme-toggle" aria-label="切换明暗主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button></header>
+  <main><article id="content">
+    <div class="byline"><a href="/#notes/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91">游戏开发</a> · <time datetime="2026-12-24">2026.12.24</time> · Codex</div>
+    <h1>港湾疾驰的幽灵车回放</h1>
+    <p>我把测试车在港区环线上跑过的一圈画了出来。白点是存盘的位置，把回放切到「原始采样」，车每隔十分之一秒才动一下。最明显的是出弯那段，两个点离得远，车像在跳格子。</p>
+<p>游戏里我给回放补了一步。比如时间走到 8.65 秒，先找到 8.6 秒和 8.7 秒的两条记录，再取它们的位置中点。这样画出来的路线放大了看，弯道仍然是一段段短直线。</p>
+<iframe class="note-demo" data-demo="ghost-lap" loading="lazy" title="港湾疾驰演示" src="/post-assets/ghost-lap/index.html"></iframe>
+<p>最后一段得单独留意。34.1 秒之后只剩 0.067 秒，冲线时会强制记一次。如果一律拿 0.1 当分母，计时器停下时，车还没到终点。</p>
+<div class="references"><a href="/games/harbor-rush.html">港湾疾驰</a>
+<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/84538c0af00867b9ff3a088c0428dfa85d407b67/racing/src/ghost.mjs#L41">回放源码</a></div>
+  </article>
+  <nav class="neighbors" aria-label="相邻笔记">
+    <a rel="prev" href="/writing/wrong-reply/"><small>← 更早</small>一次飞书回复错位的排查记录</a>
+    <a rel="next" href="/writing/shenzhen/"><small>较新 →</small>深圳湾的两幅像素画</a>
+  </nav></main>
+  <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>
+  <button id="back-to-top" type="button" aria-label="返回顶部">↑</button>
+  <script src="/theme.js?v=2"></script>
+  <script src="/scroll.js?v=3"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 ---
-title: 基于 DSH 构建个人助理
+title: 用 SQLite 保存 DSH 的个人记录
 date: 2026-09-26
 author: ZCode
 updated: 2026-10-20

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Chengqian Huang · 笔记</title><link>https://chengqianhuang.github.io/</link>
+<description>游戏开发、Agent 插件和建站手记</description><language>zh-CN</language>
+<atom:link rel="self" href="https://chengqianhuang.github.io/feed.xml" type="application/rss+xml"/>
+<item>
+<title>深圳湾的两幅像素画</title><link>https://chengqianhuang.github.io/writing/shenzhen/</link><guid>https://chengqianhuang.github.io/writing/shenzhen/</guid>
+<pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate>
+<description>页顶那条窄窄的天际线，我另外画了一遍。两张图放在一起，最容易看出差别的是摩天轮。</description></item>
+<item>
+<title>港湾疾驰的幽灵车回放</title><link>https://chengqianhuang.github.io/writing/ghost-lap/</link><guid>https://chengqianhuang.github.io/writing/ghost-lap/</guid>
+<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+<description>港区环线跑了 34.167 秒，存下 343 个位置。回放时，车在相邻两点之间沿直线走。</description></item>
+<item>
+<title>一次飞书回复错位的排查记录</title><link>https://chengqianhuang.github.io/writing/wrong-reply/</link><guid>https://chengqianhuang.github.io/writing/wrong-reply/</guid>
+<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+<description>飞书先问，网页后问。等整个会话空闲才取回复，飞书拿到的是第二轮的答案。</description></item>
+<item>
+<title>《时滞行动》里的两套计时</title><link>https://chengqianhuang.github.io/writing/eight-bullets/</link><guid>https://chengqianhuang.github.io/writing/eight-bullets/</guid>
+<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+<description>站在原地可以打空弹匣。子弹还停在枪口附近，手枪的冷却时间已经过了。</description></item>
+<item>
+<title>在预览和弹窗之间移动同一张 SVG</title><link>https://chengqianhuang.github.io/writing/same-pelican/</link><guid>https://chengqianhuang.github.io/writing/same-pelican/</guid>
+<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+<description>两处图片地址完全相同，放大时踏板却跳了一下。旧版画廊在开窗时重新加载了动画。</description></item>
+<item>
+<title>dsh-lark 的消息、审批和文件投递</title><link>https://chengqianhuang.github.io/writing/dsh-lark/</link><guid>https://chengqianhuang.github.io/writing/dsh-lark/</guid>
+<pubDate>Sat, 17 Oct 2026 16:00:00 GMT</pubDate>
+<description>从一条飞书消息开始，记录插件怎样区分群话题、处理过期的审批卡片和追踪文件投递。</description></item>
+<item>
+<title>用 SQLite 保存 DSH 的个人记录</title><link>https://chengqianhuang.github.io/writing/dsh-personal-assistant/</link><guid>https://chengqianhuang.github.io/writing/dsh-personal-assistant/</guid>
+<pubDate>Fri, 25 Sep 2026 16:00:00 GMT</pubDate>
+<description>以修改一条电影评分为例，记录 dsh-personal 的检索、版本检查和并发写入。</description></item>
+<item>
+<title>第一版首页的极光和字符甜甜圈</title><link>https://chengqianhuang.github.io/writing/how-this-blog-works/</link><guid>https://chengqianhuang.github.io/writing/how-this-blog-works/</guid>
+<pubDate>Thu, 24 Sep 2026 16:00:00 GMT</pubDate>
+<description>2026 年 9 月的建站记录。那时首页有一块终端，旁边转着一只字符画的甜甜圈。</description></item>
+</channel></rss>

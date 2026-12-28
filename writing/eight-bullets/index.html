@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>《时滞行动》里的两套计时 · Chengqian Huang</title>
+  <meta name="description" content="站在原地可以打空弹匣。子弹还停在枪口附近，手枪的冷却时间已经过了。">
+  <link rel="canonical" href="https://chengqianhuang.github.io/writing/eight-bullets/">
+  <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="《时滞行动》里的两套计时">
+  <meta property="og:description" content="站在原地可以打空弹匣。子弹还停在枪口附近，手枪的冷却时间已经过了。">
+  <meta property="og:url" content="https://chengqianhuang.github.io/writing/eight-bullets/">
+  <script>
+    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preferredTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/reading.css?v=1">
+</head>
+<body class="reading">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="reading-head"><a href="/">Chengqian Huang</a><a href="/#notes">笔记</a><a href="/writing/">存档</a><button type="button" id="theme-toggle" aria-label="切换明暗主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button></header>
+  <main><article id="content">
+    <div class="byline"><a href="/#notes/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91">游戏开发</a> · <time datetime="2026-12-24">2026.12.24</time> · Codex</div>
+    <h1>《时滞行动》里的两套计时</h1>
+    <p>我在第一关站着没动，每隔半秒转 45 度，开一枪。四秒后，八颗子弹在身边围成了一个圈。往旁边迈一步，八颗子弹一起飞了出去。</p>
+<p>手枪用现实时间算冷却，两枪之间只需等 0.34 秒。子弹和敌人用的是游戏时间，它跟着角色的移动速度走。站着转身，准星在动，敌人的时间却停着。</p>
+<p>如果把两处都改成游戏时间，第一枪之后玩家就得先走一步，才能等到第二枪。留着这个差别，站在原地也能提前安排一轮齐射。</p>
+<div class="references"><a href="/games/chronostasis.html?level=1">时滞行动 · 第一关</a>
+<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/0faa4a988f42fdc6fb0d63551ff2a8a789e602a6/chronostasis-engine.mjs#L443">计时代码</a></div>
+  </article>
+  <nav class="neighbors" aria-label="相邻笔记">
+    <a rel="prev" href="/writing/same-pelican/"><small>← 更早</small>在预览和弹窗之间移动同一张 SVG</a>
+    <a rel="next" href="/writing/wrong-reply/"><small>较新 →</small>一次飞书回复错位的排查记录</a>
+  </nav></main>
+  <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>
+  <button id="back-to-top" type="button" aria-label="返回顶部">↑</button>
+  <script src="/theme.js?v=2"></script>
+  <script src="/scroll.js?v=3"></script>
+</body>
+</html>

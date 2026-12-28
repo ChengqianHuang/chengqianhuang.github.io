@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-23",
+    "source": "OpenAI",
+    "title": "用 GPT-Ada 制作可编辑的三维动画",
+    "summary": "这组动画习作保留了三维场景。角色、环境和摄影机运动可以分开修改，文中展示了几种布光和运镜方式。",
+    "url": "https://openai.com/index/animating-worlds/"
+  },
+  {
     "date": "2026-12-21",
     "source": "Anthropic",
     "title": "Claude Opus 5.6 和 Sonnet 5.6 发布",
@@ -9,7 +16,7 @@
   {
     "date": "2026-12-21",
     "source": "Anthropic",
-    "title": "Anthropic 公开了两份 Claude 对齐报告",
+    "title": "Claude 对齐训练与评估报告",
     "summary": "一份介绍怎么训练 Claude 遵循预期的行为准则，另一份讲怎么检验训练结果。",
     "url": "https://www.anthropic.com/research/aligning-claude"
   },
@@ -30,14 +37,14 @@
   {
     "date": "2026-12-11",
     "source": "OpenAI",
-    "title": "GPT-6.3 Astra 给 Codex 带来持久模式",
+    "title": "GPT-6.3 Astra 与 Codex 的持久模式",
     "summary": "Codex 和 Responses API 可以给单个任务留出数小时，让模型根据每轮尝试的结果继续调整方案。",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
   },
   {
     "date": "2026-12-03",
     "source": "Google",
-    "title": "Gemini API 可以在对话中途更换工具了",
+    "title": "Gemini API 支持在会话中途更换工具",
     "summary": "Interactions API 开放预览。开发者能按需追加工具、修改系统指令，同时保留已有的提示词缓存。",
     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
   }
