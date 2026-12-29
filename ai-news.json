@@ -2,6 +2,22 @@
   {
     "date": "2026-12-28",
     "published": "2026-12-28",
+    "source": "Dexmal",
+    "title": "Dexmal 发布 50 亿参数机器人模型 DM1-Flash",
+    "summary": "模型把任务推理和机器人的精细操作结合起来。vLLM-Omni 已支持单卡运行，用户可选择是否开启推理模式。",
+    "url": "https://github.com/dexmal/opendm"
+  },
+  {
+    "date": "2026-12-28",
+    "published": "2026-12-28",
+    "source": "蚂蚁数科",
+    "title": "蚂蚁数科公开 DT-OCR 1.0 权重和代码",
+    "summary": "这个 8 亿参数的模型能识别文字、转写公式并还原表格。配合版面分析模型，可以按阅读顺序把多页 PDF 转成 Markdown。",
+    "url": "https://github.com/ant-research/DT-OCR"
+  },
+  {
+    "date": "2026-12-28",
+    "published": "2026-12-28",
     "source": "IT之家",
     "title": "月之暗面开放 Kimi K3.2 Flash API",
     "summary": "开发者可以在五档推理强度之间切换。官方建议日常任务选 medium 或 high，复杂任务再试 xhigh 或 max。",
