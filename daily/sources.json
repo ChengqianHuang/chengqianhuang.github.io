@@ -1,0 +1,24 @@
+{
+  "domains": [
+    "openai.com", "developers.openai.com", "platform.openai.com", "help.openai.com",
+    "anthropic.com", "alignment.anthropic.com", "claude.com", "platform.claude.com",
+    "deepmind.google", "blog.google", "research.google", "developers.googleblog.com", "ai.google.dev", "cloud.google.com",
+    "blogs.nvidia.com", "developer.nvidia.com", "nvidianews.nvidia.com", "research.nvidia.com", "nvidia.com",
+    "ai.meta.com", "about.fb.com", "engineering.fb.com", "ai.microsoft.com", "blogs.microsoft.com", "microsoft.com", "devblogs.microsoft.com",
+    "github.blog", "aws.amazon.com", "amazon.science", "machinelearning.apple.com", "apple.com",
+    "mistral.ai", "x.ai", "cohere.com", "ai21.com", "cursor.com", "vercel.com", "pytorch.org", "blog.vllm.ai", "ollama.com",
+    "api-docs.deepseek.com", "deepseek.com", "qwen.ai", "qwenlm.github.io", "kimi.com", "platform.moonshot.cn",
+    "minimax.io", "minimaxi.com", "z.ai", "bigmodel.cn", "seed.bytedance.com", "hy.tencent.com", "hunyuan.tencent.com",
+    "bair.berkeley.edu", "hai.stanford.edu", "news.mit.edu", "allenai.org", "ai2.org"
+  ],
+  "github.com": [
+    "openai", "anthropics", "google", "google-deepmind", "google-gemini", "meta-llama", "facebookresearch", "nvidia", "microsoft", "apple",
+    "huggingface", "vllm-project", "sgl-project", "ggml-org", "ollama", "pytorch", "jax-ml", "triton-lang", "ml-explore", "langchain-ai",
+    "mistralai", "xai-org", "deepseek-ai", "qwenlm", "moonshotai", "minimax-ai", "zai-org", "thudm", "tencent", "tencent-hunyuan",
+    "bytedance", "inclusionai", "ant-research", "whitecircle", "dexmal", "allenai", "modelcontextprotocol", "agentscope-ai", "baidu", "paddlepaddle"
+  ],
+  "huggingface.co": [
+    "openai", "google", "meta-llama", "nvidia", "microsoft", "apple", "huggingface", "huggingfacetb", "mistralai",
+    "deepseek-ai", "qwen", "moonshotai", "minimaxai", "zai-org", "tencent", "bytedance", "inclusionai", "allenai", "paddlepaddle"
+  ]
+}
