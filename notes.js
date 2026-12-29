@@ -33,69 +33,6 @@ function renderPost(post) {
   return link;
 }
 
-function renderNote(note) {
-  const item = element('details', 'note-row');
-  item.id = 'note-' + note.id;
-  const body = element('div', 'note-body');
-  const text = element('div', 'note-text');
-  const summary = element('summary');
-  heading(note, summary);
-  item.append(summary);
-  for (const paragraph of note.paragraphs) text.append(element('p', '', paragraph));
-
-  const links = element('div', 'note-links');
-  for (const link of note.links || []) {
-    const url = new URL(link.href, location.href);
-    if (!['https:', 'http:'].includes(url.protocol)) continue;
-    const a = element('a', '', link.label);
-    a.href = url.href;
-    links.append(a);
-  }
-  const permalink = element('a', 'note-permalink', '单独阅读');
-  permalink.href = '/writing/' + encodeURIComponent(note.id) + '/';
-  if (navigator.clipboard?.writeText) {
-    links.append(permalink.cloneNode(true));
-    permalink.textContent = '复制链接';
-    permalink.setAttribute('aria-live', 'polite');
-    let reset;
-    permalink.addEventListener('click', async event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      try {
-        await navigator.clipboard.writeText(permalink.href);
-        permalink.textContent = '已复制';
-        clearTimeout(reset);
-        reset = setTimeout(() => { permalink.textContent = '复制链接'; }, 1800);
-      } catch {
-        location.hash = item.id;
-        permalink.textContent = '可复制地址栏链接';
-      }
-    });
-  }
-  links.append(permalink);
-  text.append(links);
-  body.append(text);
-
-  if (note.demo && /^[a-z0-9-]+$/.test(note.demo)) {
-    // A closed notebook should not run the interactive replay in the background.
-    item.addEventListener('toggle', () => {
-      if (!item.open || body.querySelector('iframe')) return;
-      const frame = element('iframe', 'note-demo');
-      frame.dataset.demo = note.demo;
-      frame.title = note.topic + '演示';
-      frame.src = '/post-assets/' + note.demo + '/index.html';
-      body.append(frame);
-    });
-  }
-  item.append(body);
-  item.addEventListener('toggle', () => {
-    if (!item.open && location.hash === '#' + item.id) {
-      history.replaceState(null, '', '#notes');
-    }
-  });
-  return item;
-}
-
 function normalize(text) {
   return text.normalize('NFKC').toLowerCase();
 }
@@ -104,10 +41,16 @@ function queryString(value) {
   return value ? '?q=' + encodeURIComponent(value) : '';
 }
 
-// Keep the same nodes when switching topics, including any open demo.
+// Old #note- links now open the complete article.
 export function showNotes(hash) {
   if (!filters.firstElementChild) return;
   const [path, query] = hash.split('?');
+  if (path.startsWith('#note-')) {
+    const slug = path.slice(6);
+    if (slug === 'wrong-reply') return location.replace('/writing/dsh-lark/#ownership-experiment');
+    const article = document.getElementById('note-' + slug);
+    if (article?.matches('#notes .entry')) return location.replace(article.href);
+  }
   const value = path.startsWith('#notes') ? new URLSearchParams(query).get('q') || '' : '';
   if (input.value !== value) input.value = value;
   clear.hidden = !value;
@@ -130,13 +73,6 @@ export function showNotes(hash) {
   const count = matches.get(selected) || 0;
   status.textContent = count + ' 篇';
   empty.hidden = count !== 0;
-  if (!path.startsWith('#note-')) return;
-  const item = document.getElementById(path.slice(1));
-  if (!item?.matches('#notes details.note-row')) return;
-  item.open = true;
-  const summary = item.querySelector('summary');
-  summary.focus({ preventScroll: true });
-  if (item !== list.firstElementChild) summary.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 function searchNotes() {
@@ -164,29 +100,25 @@ input.addEventListener('keydown', event => {
 
 export async function loadNotes() {
   try {
-    // A failed index should never make the other collection disappear.
-    const results = await Promise.allSettled([readIndex('notes.json'), readIndex('posts.json')]);
-    const entries = results.flatMap(result => result.value ?? []);
+    const entries = await readIndex('posts.json');
     entries.sort((a, b) => b.date.localeCompare(a.date));
     list.replaceChildren();
     const series = [];
     for (const entry of entries) {
-      const row = entry.file ? renderPost(entry) : renderNote(entry);
+      const row = renderPost(entry);
+      row.id = 'note-' + entry.file;
       row.dataset.series = entry.series || '随笔';
       series.push(row.dataset.series);
       searchText.set(row, normalize([
         row.dataset.series, entry.topic, entry.title.replaceAll('\n', ''), entry.summary, entry.author,
-        ...(entry.paragraphs || [])
+        entry.keywords
       ].join(' ')));
       list.append(row);
     }
-    if (results.some(result => result.status === 'rejected')) {
-      notebook.append(element('p', 'note-error', entries.length
-        ? '部分笔记加载失败，请刷新重试。' : '笔记加载失败，请刷新重试。'));
-    } else if (!entries.length) {
+    if (!entries.length) {
       list.textContent = '暂无笔记。';
+      return;
     }
-    if (!entries.length) return;
 
     buildTopics(filters, series);
     search.hidden = false;

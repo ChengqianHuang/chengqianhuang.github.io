@@ -71,7 +71,7 @@
 .no-matches { padding: 44px 0; text-align: center; color: var(--fg-muted); }
 .no-matches a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
-#notes :is(.entry, summary) {
+#notes .entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22px;
   align-items: center;
@@ -81,7 +81,7 @@
   line-height: 1.5;
 }
 #notes .note-row { border-bottom: 1px solid var(--border); }
-.note-byline, .note-error {
+.note-byline {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -101,38 +101,12 @@
   line-height: 1.7;
   color: var(--fg-muted);
 }
-#notes :is(.entry, summary)::after {
+#notes .entry::after {
   grid-area: 1 / 2 / span 2;
   margin: 0;
   text-align: center;
   color: var(--fg-muted);
 }
-#notes summary { list-style: none; cursor: pointer; scroll-margin-top: 16px; }
-#notes summary::-webkit-details-marker { display: none; }
-#notes summary::after { content: "+"; font-size: 22px; }
-#notes details[open] > summary::after { content: "−"; }
-#notes details[open] .excerpt { display: none; }
-#notes summary:hover, #notes details[open] > summary { color: var(--accent); }
-#notes details[open] summary { padding-bottom: 4px; }
-.note-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  padding: 0 0 26px;
-}
-.note-body:has(.note-demo) { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
-.note-text { max-width: 44em; }
-.note-links { display: flex; align-items: center; flex-wrap: wrap; }
-.note-text p { margin: 12px 0 0; font-size: 16px; line-height: 1.85; }
-.note-links { gap: 6px 24px; margin-top: 18px; font-size: 14px; }
-.note-links a { font-weight: 600; color: var(--accent); padding: 5px 0; }
-.note-links a::after { content: " ↗"; }
-.note-links .note-permalink { color: var(--fg-muted); font-weight: 400; font-size: 12px; }
-.note-links .note-permalink::after { content: ""; }
-.note-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.note-demo { display: block; width: 100%; aspect-ratio: 1.58; border: 0; border-radius: 15px; background: #183937; }
-
 /* Project icons share the skyline's pixel grid. */
 .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5%; }
 .project {
@@ -197,9 +171,6 @@
   .issue-picker { display:block; }
 }
 
-@media (max-width: 1040px) {
-  .note-body:has(.note-demo) { grid-template-columns: 1fr; }
-}
 @media (max-width: 760px) {
   .directory { display: block; padding-top: 10px; }
   .topics { position: static; flex-flow: row wrap; gap: 4px; margin: 0 -6px 10px; font-size: 13px; }
@@ -208,11 +179,8 @@
   .note-search { gap: 8px; padding-inline: 12px; }
   .note-search input { font-size: 16px; }
   .note-search input::placeholder { font-size: 14px; }
-  #notes :is(.entry, summary) { padding: 17px 0; gap: 5px 10px; grid-template-columns: minmax(0,1fr) 18px; }
+  #notes .entry { padding: 17px 0; gap: 5px 10px; grid-template-columns: minmax(0,1fr) 18px; }
   .note-byline { font-size: 12px; gap: 10px; }
-  .note-body { gap: 18px; }
-  .note-text p { font-size: 15px; line-height: 1.8; }
-  .note-links { gap: 0 18px; margin-top: 12px; font-size: 13px; }
   .project-list { grid-template-columns: 1fr; }
   .project h2 { font-size: 18px; }
   .project p, .excerpt { font-size: 13px; }
@@ -221,4 +189,3 @@
   .topics { gap: 1px; }
   .topics a { padding-inline: 6px; gap: 3px; font-size: 12px; }
 }
-.note-demo[data-demo="shenzhen"] { height: clamp(435px, calc(30vw + 275px), 493px); aspect-ratio: auto; background:transparent; }

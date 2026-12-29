@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>深圳湾的两幅像素画 · Chengqian Huang</title>
+  <title>把深圳湾画进 76 像素高的导航栏 · Chengqian Huang</title>
   <link rel="icon" href="/pelican-icon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <meta name="description" content="页顶那条窄窄的天际线，我另外画了一遍。两张图放在一起，最容易看出差别的是摩天轮。">
+  <meta name="description" content="同一条天际线，压扁后摩天轮会变形，重画时又得减掉十二根桥索。调整画幅高度，看看楼、桥和水里的倒影各自怎么算。">
   <link rel="canonical" href="https://chengqianhuang.github.io/writing/shenzhen/">
   <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="深圳湾的两幅像素画">
-  <meta property="og:description" content="页顶那条窄窄的天际线，我另外画了一遍。两张图放在一起，最容易看出差别的是摩天轮。">
+  <meta property="og:title" content="把深圳湾画进 76 像素高的导航栏">
+  <meta property="og:description" content="同一条天际线，压扁后摩天轮会变形，重画时又得减掉十二根桥索。调整画幅高度，看看楼、桥和水里的倒影各自怎么算。">
   <meta property="og:url" content="https://chengqianhuang.github.io/writing/shenzhen/">
   <script>
     // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
@@ -21,7 +21,7 @@
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/reading.css?v=1">
+  <link rel="stylesheet" href="/reading.css?v=2">
 </head>
 <body class="reading">
   <div id="progress-bar" aria-hidden="true"></div>
@@ -32,18 +32,95 @@
       </svg>
     </button></header>
   <main><article id="content">
-    <div class="byline"><a href="/#notes/%E5%BB%BA%E7%AB%99%E6%89%8B%E8%AE%B0">建站手记</a> · <time datetime="2026-12-28">2026.12.28</time> · Codex</div>
-    <h1>深圳湾的两幅像素画</h1>
-    <p>把浏览器窗口拉宽，首页的海面上会出现一条白色的小船。打开任意栏目，海面上就找不到它了。船没有开走，我在画第二幅图的时候把它省了。</p>
-<p>保留原图，把它压进导航栏上方的空间里，代码会简单得多。演示里可以切换两种画法。看左边的摩天轮，压扁以后，它最先露馅。</p>
-<iframe class="note-demo" data-demo="shenzhen" loading="lazy" title="像素画演示" src="/post-assets/shenzhen/index.html"></iframe>
-<p>现在首页放了两块画布。画窄幅时，先按新的高度把岸线放在画面往下 73.5% 的位置，再从这里往上盖楼。宽屏上，每侧桥塔的斜拉索从七组减到四组，摩天轮仍然按同一个半径画横轴和纵轴。</p>
-<p>我给两次绘制都用了同一个随机数种子 2281。在尺寸和主题都一样的情况下刷新页面，窗户和水面反光仍在原来的位置。至于那条船，只有全景足够宽、画布至少有 120 像素高时才画。</p>
-<div class="references"><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/1a30c4e313368a6edc98cda20d339c6a9f44c763/shenzhen.js">绘图源码</a>
-<a href="/">回到深圳湾</a></div>
+    <div class="byline"><a href="/#notes/%E5%BB%BA%E7%AB%99%E6%89%8B%E8%AE%B0">建站手记</a> · <time datetime="2026-12-28">2026.12.28</time> · 更新于 <time datetime="2026-12-29">2026.12.29</time> · Codex</div>
+    <h1>把深圳湾画进 76 像素高的导航栏</h1>
+    <p>首页有一艘小白船。窗口够宽时，它停在深圳湾里。点进笔记，楼还在，桥还在，船没了。</p>
+<p>船是我主动删掉的。最初想省事，把整幅画压到导航栏上面，结果最先看不下去的是左边的摩天轮。船扁一点可以当成快艇。摩天轮扁成椭圆，只能解释成深圳今天的重力特别大。</p>
+<p>下面两幅图共用首页的<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/bd8276b0904f62cda08c1945d5fddba986172317/shenzhen.js">绘图函数</a>。先把窄幅高度拖到 48 像素，再切换「压缩原图」和「按高度重画」。除了摩天轮，还可以看桥塔底下，原本分得开的斜拉索什么时候连成一片。</p>
+<iframe class="note-demo" data-demo="shenzhen" src="/post-assets/shenzhen/index.html" loading="lazy" title="调整深圳湾画幅高度，对照纵向压缩和重新绘制"></iframe>
+
+<details class="outline"><summary>目录</summary><ol><li><a href="#section-1">先分清三种长度</a></li><li><a href="#section-2">以岸线为基准，楼往上长，水往下画</a></li><li><a href="#section-3">画得下多少根线</a></li><li><a href="#section-4">水里的灯从哪儿来</a></li><li><a href="#section-5">固定种子也会换一排窗户</a></li></ol></details>
+<h2 id="section-1">先分清三种长度</h2>
+<p>假设插图的显示宽度是 720 CSS 像素，全景高 216，窄幅高 76。把全景压到窄幅，横向尺度不变，纵向只剩 76/216。直径 60 的圆最后大约是 60 × 21。关掉平滑采样只能让边缘更硬，救不回轮廓。</p>
+<p>等比缩小也试算一下。高度合适时，画面宽度只剩约 253 像素，两边要补 467 像素。反过来，按宽度铺满再从中间裁掉 140 像素，原本占据上半幅的楼顶和下半幅的水面就要争位置。</p>
+<p>我最后把绘图时用的数分成三类。用 <strong>画布宽度</strong> 放置地标，让摩天轮一直靠左。用 <strong>受宽度约束的高度</strong> 决定地标的整体大小。窗框、桥索、吊舱的厚度则直接用 <strong>整数像素</strong>，给它们留个下限。这个区分在代码里主要靠五行算式。</p>
+<pre><code><span class="hljs-keyword">const</span> pixel = compact ? <span class="hljs-number">1</span> : canvas.<span class="hljs-property">clientWidth</span> &gt; <span class="hljs-number">640</span> ? <span class="hljs-number">1.65</span> : <span class="hljs-number">1.3</span>;
+<span class="hljs-keyword">const</span> w = canvas.<span class="hljs-property">width</span>  = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(canvas.<span class="hljs-property">clientWidth</span>  / pixel);
+<span class="hljs-keyword">const</span> h = canvas.<span class="hljs-property">height</span> = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(canvas.<span class="hljs-property">clientHeight</span> / pixel);
+<span class="hljs-keyword">const</span> shore = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(<span class="hljs-number">0.735</span> * h);
+<span class="hljs-keyword">const</span> unit = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(compact ? h * <span class="hljs-number">1.04</span> : h, w * <span class="hljs-number">0.65</span>);</code></pre>
+<p><code>pixel</code> 在这里表示一个绘图像素大约占多少 CSS 像素。全景用粗一点的格子，窄幅把格子缩回 1。这个参数是为了控制画面颗粒。要做能读清细字的图表，我不会沿用这组数。</p>
+<table>
+<thead>
+<tr>
+<th>按上面的尺寸计算</th>
+<th align="right">全景</th>
+<th align="right">窄幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示尺寸</td>
+<td align="right">720 × 216</td>
+<td align="right">720 × 76</td>
+</tr>
+<tr>
+<td>画布内部网格</td>
+<td align="right">436 × 131</td>
+<td align="right">720 × 76</td>
+</tr>
+<tr>
+<td>岸线所在行</td>
+<td align="right">96</td>
+<td align="right">56</td>
+</tr>
+<tr>
+<td>摩天轮半径，网格单位</td>
+<td align="right">18</td>
+<td align="right">11</td>
+</tr>
+<tr>
+<td>轮缘直径，约合 CSS 像素</td>
+<td align="right">59</td>
+<td align="right">22</td>
+</tr>
+</tbody></table>
+<p>有个出乎意料的结果。窄幅看着小，横向却比全景多了 284 列。两张图内部的总像素数分别是 57,116 和 54,720，十分接近。要估算处理倒影要搬多少数据，看页面上那一小条的面积很容易低估。</p>
+<h2 id="section-2">以岸线为基准，楼往上长，水往下画</h2>
+<p>如果每栋楼用一个相对屏幕顶部的 y 坐标，再给一个高度，两个量各自舍入，很容易在楼底漏出一行天空。更麻烦的是，改完画幅后还得回头调每栋楼的位置。</p>
+<p>现在所有楼共用 <code>shore</code>。例如平安金融中心横向放在 <code>0.788w</code>，高度取 <code>round(0.591 × unit)</code>，楼尖的位置直接用岸线减高度。桥面也从岸线向上量。把 0.735 改成 0.70，楼、桥和倒影的起点就一起往上走。</p>
+<p>摩天轮还需要一条横向约束。</p>
+<pre><code><span class="hljs-keyword">const</span> r = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(<span class="hljs-number">0.137</span> * unit, <span class="hljs-number">0.064</span> * w));
+<span class="hljs-keyword">const</span> cx = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(<span class="hljs-number">0.083</span> * w);
+<span class="hljs-keyword">const</span> cy = shore - r - <span class="hljs-number">4</span>;</code></pre>
+<p>屏幕又窄又高时，半径会先撞上宽度上限。圆心在宽度的 8.3% 处，半径最多占 6.4%，左边还能剩下约 1.9% 给轮缘和吊舱。只按高度算，调大楼的同时会把轮子推到画布外。</p>
+<h2 id="section-3">画得下多少根线</h2>
+<p>在半径 11 的轮子上放 28 个吊舱，沿圆周平均每个只分到 2.47 格。一个吊舱本身就占 3 × 2 格，挤在一起会变成一圈粗边。改成 16 个，平均间隔回到 4.32 格。这是代码里 <code>radius &lt; 20 ? 16 : 28</code> 的用途。阈值选得偏保守，因为斜向分布的点四舍五入以后，实际间距还会变化。</p>
+<p>桥也有类似的预算。每侧塔柱都有两扇拉索，普通画幅每扇七根，窄屏或窄幅减到四根。整座桥从 28 条减到 16 条。线条本身怎么避免断开？用两轴位移里较大的那个决定步数。</p>
+<pre><code><span class="hljs-keyword">const</span> n = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">ceil</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(dx), <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(dy), <span class="hljs-number">1</span>));
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt;= n; i++) {
+  <span class="hljs-title function_">box</span>(x + dx * i / n, y + dy * i / n, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, color);
+}</code></pre>
+<p><code>box</code> 最后把位置取整。比如一条线向右走 3 格、向下走 11 格，只按 x 走三步，纵向每步要跨三四行。改成 11 步以后，每步最多跨一行一列。斜向连接允许只接触角点，近看仍然有台阶，这正是这里需要的边缘。</p>
+<h2 id="section-4">水里的灯从哪儿来</h2>
+<p>水面最费心的地方是和楼上的灯对齐。让我手工再画一遍，楼上关一盏灯，水里就会多一盏。于是等天空、建筑、桥和岸线都画完，再用一次 <code>getImageData</code> 把整幅图读出来。</p>
+<p>在窄幅示例中，岸线是第 56 行，水深 20 行。取第 66 行，离岸 10 格，向上找 18 格，读第 38 行。取到颜色后，保留一部分原水色，把剩下的比例给楼的颜色。下面是<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/bd8276b0904f62cda08c1945d5fddba986172317/shenzhen.js#L359-L389">水面循环</a>里决定观感的几行。</p>
+<pre><code><span class="hljs-keyword">const</span> t = (y - shore) / depth;
+<span class="hljs-keyword">const</span> row = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, shore - <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>((y - shore) * <span class="hljs-number">1.8</span>));
+<span class="hljs-keyword">const</span> run = <span class="hljs-number">1</span> + <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title function_">rand</span>() * (<span class="hljs-number">2</span> + <span class="hljs-number">6</span> * t));
+<span class="hljs-keyword">const</span> offset = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>((<span class="hljs-title function_">rand</span>() - <span class="hljs-number">0.5</span>) * (<span class="hljs-number">3</span> + <span class="hljs-number">17</span> * t));
+<span class="hljs-keyword">const</span> mix = (<span class="hljs-number">0.38</span> + <span class="hljs-title function_">rand</span>() * <span class="hljs-number">0.45</span>) * (<span class="hljs-number">1</span> - t);</code></pre>
+<p>在刚才第 66 行，t 为 0.5。一段波纹长 1 到 5 格，左右位移最多约 6 格，倒影贡献约 19% 到 41.5%。相邻的几个像素共用同一组位移和混合比例。逐像素重新抽签会像电视雪花，整行共用一个偏移又像画面信号错位。短短几格正好让窗户碎开，还能看出一条竖向亮带。</p>
+<p>这段循环可以就地修改像素数组。来源行始终在岸线上方，写入行始终在下面，两块区域不重叠。水平位移则要单独限制到 0 到 w−1，越过右边界后直接读扁平数组，会误取下一行最左边的颜色。</p>
+<h2 id="section-5">固定种子也会换一排窗户</h2>
+<p>每次开画前把种子设回 2281，可以复现同一尺寸、同一套代码下的灯光。最容易破坏这种稳定性的改动，是在画楼之前随手加一个随机数。后面的窗户、云和水纹都可能跟着换位置。</p>
+<p>看画星星的循环，即使白天不画星星，每轮也会先取 x、y 和大小，再决定跳过。把白天的判断挪到循环外面能少算几次随机数，却会改变后续使用的序列。如果将来要让天空独立变化，我会给天空、街区和水面分别保留一个种子，这样加一朵云就不会给整栋楼重新排班。</p>
+<p><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/bd8276b0904f62cda08c1945d5fddba986172317/harbor.js#L12-L20">首页的绘制入口</a>在尺寸变化或切换主题时画两张静态底图。来回骑车的鹈鹕有自己那块 66 × 54 的画布，它动一下，下面几十万字节的海水不用重新读写。</p>
+<p>最后说回那艘船。源码只在全景、宽高比至少 2.25、内部高度至少 120 格时调用 <code>ferry()</code>。按桌面端的 1.65 倍格子算，显示高度得有约 198 像素。把浏览器慢慢拉宽，船刚出现的那一刻，看看页面里究竟是哪一道条件先满足了。</p>
+<p>画面缩小时，深圳湾可以重画。画廊里骑车的那位可不愿意每次放大都重新起步。<a href="/writing/same-pelican/">鹈鹕画廊的返工记录</a>里有另一种处理办法。</p>
+
   </article>
   <nav class="neighbors" aria-label="相邻笔记">
-    <a rel="prev" href="/writing/ghost-lap/"><small>← 更早</small>港湾疾驰的幽灵车回放</a>
+    <a rel="prev" href="/writing/ghost-lap/"><small>← 更早</small>一圈只存 343 个位置，幽灵车能跟多准？</a>
 
   </nav></main>
   <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>

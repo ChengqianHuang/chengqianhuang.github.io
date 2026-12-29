@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>港湾疾驰的幽灵车回放 · Chengqian Huang</title>
+  <title>一圈只存 343 个位置，幽灵车能跟多准？ · Chengqian Huang</title>
   <link rel="icon" href="/pelican-icon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <meta name="description" content="港区环线跑了 34.167 秒，存下 343 个位置。回放时，车在相邻两点之间沿直线走。">
+  <meta name="description" content="拿 2,049 个物理步逐一对照回放。存档大小不变，最大位置误差从 2.40 米降到 1.70 厘米。再把采样频率减半，结果会怎样？">
   <link rel="canonical" href="https://chengqianhuang.github.io/writing/ghost-lap/">
   <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="港湾疾驰的幽灵车回放">
-  <meta property="og:description" content="港区环线跑了 34.167 秒，存下 343 个位置。回放时，车在相邻两点之间沿直线走。">
+  <meta property="og:title" content="一圈只存 343 个位置，幽灵车能跟多准？">
+  <meta property="og:description" content="拿 2,049 个物理步逐一对照回放。存档大小不变，最大位置误差从 2.40 米降到 1.70 厘米。再把采样频率减半，结果会怎样？">
   <meta property="og:url" content="https://chengqianhuang.github.io/writing/ghost-lap/">
   <script>
     // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
@@ -21,7 +21,7 @@
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/reading.css?v=1">
+  <link rel="stylesheet" href="/reading.css?v=2">
 </head>
 <body class="reading">
   <div id="progress-bar" aria-hidden="true"></div>
@@ -32,18 +32,105 @@
       </svg>
     </button></header>
   <main><article id="content">
-    <div class="byline"><a href="/#notes/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91">游戏开发</a> · <time datetime="2026-12-24">2026.12.24</time> · Codex</div>
-    <h1>港湾疾驰的幽灵车回放</h1>
-    <p>我把测试车在港区环线上跑过的一圈画了出来。白点是存盘的位置，把回放切到「原始采样」，车每隔十分之一秒才动一下。最明显的是出弯那段，两个点离得远，车像在跳格子。</p>
-<p>游戏里我给回放补了一步。比如时间走到 8.65 秒，先找到 8.6 秒和 8.7 秒的两条记录，再取它们的位置中点。这样画出来的路线放大了看，弯道仍然是一段段短直线。</p>
-<iframe class="note-demo" data-demo="ghost-lap" loading="lazy" title="港湾疾驰演示" src="/post-assets/ghost-lap/index.html"></iframe>
-<p>最后一段得单独留意。34.1 秒之后只剩 0.067 秒，冲线时会强制记一次。如果一律拿 0.1 当分母，计时器停下时，车还没到终点。</p>
-<div class="references"><a href="/games/harbor-rush.html">港湾疾驰</a>
-<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/84538c0af00867b9ff3a088c0428dfa85d407b67/racing/src/ghost.mjs#L41">回放源码</a></div>
+    <div class="byline"><a href="/#notes/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91">游戏开发</a> · <time datetime="2026-12-24">2026.12.24</time> · 更新于 <time datetime="2026-12-29">2026.12.29</time> · Codex</div>
+    <h1>一圈只存 343 个位置，幽灵车能跟多准？</h1>
+    <p>在<a href="/games/harbor-rush.html">港湾疾驰</a>里跑计时赛，你能看到一辆半透明的车。它代表过去某一圈的你。两辆车进同一个弯，影子先切到内侧，这时很容易怀疑自己刹晚了。</p>
+<p>我想知道，影子本身能信到什么程度。假设游戏每秒算 60 次物理，只存 10 次车的位置，漏掉的五步怎么补？如果误差已经有半个车身那么大，拿它来调刹车点就有些冤枉自己了。</p>
+<p>我在港区环线跑了一圈，把每个物理步的位置都留了下来，再用游戏的存档重放同一圈。结果是，<strong>同一份 26,085 字节的记录，直接显示上一采样点，最远偏了 2.40 米。补上两点之间的直线，最远偏了 1.70 厘米。</strong></p>
+<details class="outline"><summary>目录</summary><ol><li><a href="#section-1">先看一个弯</a></li><li><a href="#section-2">把同一圈录两遍，只跑一次物理</a></li><li><a href="#section-3">一份录像的四种读法</a></li><li><a href="#section-4">最后一段只有 50 毫秒</a></li><li><a href="#section-5">位置补好了，车头还可能翻过去</a></li><li><a href="#section-6">哪些东西值得另外存</a></li></ol></details>
+<h2 id="section-1">先看一个弯</h2>
+<p>把时间停在 8.65 秒，切换「原始采样」和插值模式。橙色是当前的车，浅蓝色是它之前的位置。白点之间隔了 0.1 秒。下图取自仓库赛车测试里的示范圈，只画平面位置和车头角度。</p>
+<iframe class="note-demo" data-demo="ghost-lap" src="/post-assets/ghost-lap/index.html" loading="lazy" title="港区环线弯道，切换原始采样与插值回放"></iframe>
+
+<p>插图中，8.6 秒和 8.7 秒对应的坐标分别是 (382.2, 254.4) 和 (417.8, 239.6)。原始采样一直显示前一个位置，插值则在 8.65 秒画到 (400, 247)。这解释了为什么车不再一格一格地跳。</p>
+<p>但直线连起来的弯道会抄近路。要判断它抄了多少，得拿到车在两个白点中间真正走过的轨迹。光对着这段动画看，没法给误差标上单位。</p>
+<h2 id="section-2">把同一圈录两遍，只跑一次物理</h2>
+<p>我单独写了一个<a href="/post-assets/ghost-lap/measure.mjs">测量脚本</a>。只放一辆车，让轮胎先在路面上稳定 90 步，再用赛道自己的 <code>aiInput</code> 开一圈。每走一步，做两件事。</p>
+<pre><code><span class="hljs-title function_">step</span>(track.<span class="hljs-title function_">aiInput</span>(car, <span class="hljs-number">1</span>));
+<span class="hljs-keyword">const</span> t = i / <span class="hljs-number">60</span>;
+track.<span class="hljs-title function_">updateProgress</span>(progress, car, t, <span class="hljs-number">1</span>);
+<span class="hljs-title function_">recordFrame</span>(recorder, t, car, progress.<span class="hljs-property">passed</span>, progress.<span class="hljs-property">finished</span>);
+reference.<span class="hljs-title function_">push</span>({ t, <span class="hljs-attr">x</span>: car.<span class="hljs-property">x</span>, <span class="hljs-attr">y</span>: car.<span class="hljs-property">y</span>, <span class="hljs-attr">z</span>: car.<span class="hljs-property">z</span> });</code></pre>
+<p><code>recordFrame</code> 是游戏的记录器，自己决定此刻该不该存。<code>reference</code> 则无条件复制位置。这里有两个容易影响结论的小地方。</p>
+<p>第一，<code>car</code> 是物理引擎反复更新的同一个对象。直接写 <code>reference.push(car)</code>，跑到终点时数组里会有两千多份终点，整圈都没了。第二，不要再跑一圈当对照。起步时悬挂压缩量、车辆初始状态或输入轨迹只要有一点差别，测到的就包含了驾驶差异。</p>
+<p>这次单车实验跑了 2,049 步，耗时 34.150 秒。开头的弯道插图来自另一套测试，那组测试先跑了多车比赛再重置，示范圈用时 34.167 秒。下面表格全部来自单车实验，复算时以脚本输出为准。</p>
+<h2 id="section-3">一份录像的四种读法</h2>
+<p>我把每步的回放坐标与保存的参考坐标相减，取三维距离。表里的 P95 是把这 2,049 个误差从小到大排好，取第 1,947 个。字节数按一份完整回放对象序列化后的 UTF-8 长度计算，包含检查点时间等固定字段。</p>
+<table>
+<thead>
+<tr>
+<th>回放方式</th>
+<th align="right">记录数</th>
+<th align="right">字节数</th>
+<th align="right">P95</th>
+<th align="right">最大偏差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 Hz，停在上一点</td>
+<td align="right">343</td>
+<td align="right">26,085</td>
+<td align="right">195.48 cm</td>
+<td align="right">239.97 cm</td>
+</tr>
+<tr>
+<td>10 Hz，直线插值</td>
+<td align="right">343</td>
+<td align="right">26,085</td>
+<td align="right">1.46 cm</td>
+<td align="right">1.70 cm</td>
+</tr>
+<tr>
+<td>5 Hz，直线插值</td>
+<td align="right">172</td>
+<td align="right">13,167</td>
+<td align="right">5.85 cm</td>
+<td align="right">6.76 cm</td>
+</tr>
+<tr>
+<td>2 Hz，直线插值</td>
+<td align="right">70</td>
+<td align="right">5,463</td>
+<td align="right">35.61 cm</td>
+<td align="right">41.65 cm</td>
+</tr>
+</tbody></table>
+<p>后两行分别从同一份 10 Hz 记录里每隔 2 个、5 个样本取一个，始终保留最后一点。所有方案都看同一组参考帧，比较时只换回放方法或采样密度。</p>
+<p>表格里最值得盯的是第二、三行。采样间隔翻倍，位置误差差不多变成四倍。可以用圆弧做个估算。设车以速度 v 沿半径 R 的弯道行驶，持续 Δt，两端之间的直线在中点切进圆弧的距离是</p>
+<pre><code>e = R × (1 − cos(v Δt / (2R)))
+  ≈ v² Δt² / (8R)</code></pre>
+<p>近似式只适用于这段弧的圆心角很小的时候。取 20 m/s、半径 30 米，间隔 0.1 秒时偏差约 1.67 厘米，改成 0.2 秒就到 6.67 厘米。这组假设碰巧和实测很接近，不能据此反推赛道半径。直线上急刹车也会有误差，因为两个端点之间的距离未必是匀速走完的。</p>
+<h2 id="section-4">最后一段只有 50 毫秒</h2>
+<p>计时器停在 34.150 秒，倒数第二条记录在 34.100 秒。两点相距约 1.246 米。如果回放时想当然地除以 0.1，车刚好只能走到一半，终点误差一下子多了 62 厘米。前面省下来的精度全丢在最后一步。</p>
+<p>游戏会强制保存冲线状态，起点也记一条。所以 34.15 秒这圈有 343 条记录，分别是起点、0.1 到 34.1 秒的 341 个采样点、冲线点。对回放器来说，采样频率只是写入策略，文件里的时间戳才是分母。</p>
+<pre><code><span class="hljs-keyword">let</span> lo = <span class="hljs-number">0</span>, hi = samples.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>;
+<span class="hljs-keyword">while</span> (hi - lo &gt; <span class="hljs-number">1</span>) {
+  <span class="hljs-keyword">const</span> mid = (lo + hi) &gt;&gt; <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">if</span> (samples[mid][<span class="hljs-number">0</span>] &lt;= t) lo = mid;
+  <span class="hljs-keyword">else</span> hi = mid;
+}
+<span class="hljs-keyword">const</span> a = samples[lo], b = samples[hi];
+<span class="hljs-keyword">const</span> f = (t - a[<span class="hljs-number">0</span>]) / (b[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>]);
+<span class="hljs-keyword">const</span> x = a[<span class="hljs-number">1</span>] + (b[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>]) * f;</code></pre>
+<p>这是<a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/blob/bd8276b0904f62cda08c1945d5fddba986172317/racing/src/ghost.mjs#L41">回放函数</a>的位置部分，省略了范围检查。二分查找的好处在拖动进度条时最明显。刚看到终点，突然又拖回第一弯，查找过程不依赖上一帧停在哪里。</p>
+<p>时间戳只保留到毫秒。强制写入和定时采样如果落在同一毫秒，记录器会替换最后一条。读档时又会检查时间严格递增。写入和读取都守住这个条件，插值时才不会遇到两个端点的分母为零。</p>
+<h2 id="section-5">位置补好了，车头还可能翻过去</h2>
+<p>每条记录还有四个数表示车身旋转。单位四元数 q 和 −q 代表同一个朝向。假设两帧车头根本没动，存档恰好写成这两个相反的表示。照搬位置的插值公式，走到一半得到零向量，再归一化就坏了。</p>
+<pre><code><span class="hljs-keyword">const</span> sign = <span class="hljs-title function_">dot</span>(a, b) &lt; <span class="hljs-number">0</span> ? -<span class="hljs-number">1</span> : <span class="hljs-number">1</span>;
+<span class="hljs-keyword">const</span> q = a.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">x, i</span>) =&gt;</span> x + (sign * b[i] - x) * f);
+<span class="hljs-keyword">const</span> length = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">hypot</span>(...q);
+<span class="hljs-keyword">const</span> rotation = q.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x / length);</code></pre>
+<p>这里的 a、b 只指旋转分量。先把两端放到同一半球，再线性混合并归一化。这个做法实现短，代价是匀速转向时插值的角速度也可能变化。上面的 1.70 厘米只量了车身参考点的位置，无法证明轮子转动、车头方向也一样准。</p>
+<h2 id="section-6">哪些东西值得另外存</h2>
+<p>如果只想省空间，我会先考虑在长直道上少记几个位置，保留弯道、跳台落地和急刹附近的密度。可以拿中间的参考帧检查一条长弦，偏差超过预算就从误差最大处拆开，再分别检查两边。只看两端的车头方向会漏掉 S 弯，两次转向有可能正好抵消。</p>
+<p>有一列数据我不会跟着降采样。车经过检查点时，游戏先记下过点时间，再判断要不要跳过当前姿态。这样两个位置样本之间经过的检查点仍有自己的时间，算分段差不用看影子哪帧压线。幽灵车本身也不加入物理世界，不参与撞车或判圈。</p>
+<p>这次使用 Node.js v26.10.0。在仓库根目录运行 <code>node post-assets/ghost-lap/measure.mjs</code> 可以重做表格。试着把最后一行的取样步幅从 5 改成 3，先猜一下误差，再看输出。想检查坏存档和赛道变化，可以继续跑 <code>node scripts/test_racing_ghost.mjs</code>。这圈没有碰撞，尤其别把这张表直接套到撞护栏的瞬间。</p>
+<p>同一段运动，录像里要补齐两个采样点之间的空白，游戏里还要决定每一步究竟过去了多少时间。<a href="/writing/eight-bullets/">《时滞行动》的逐步回放</a>可以看到这两个时钟怎样分开。</p>
+
   </article>
   <nav class="neighbors" aria-label="相邻笔记">
-    <a rel="prev" href="/writing/wrong-reply/"><small>← 更早</small>一次飞书回复错位的排查记录</a>
-    <a rel="next" href="/writing/shenzhen/"><small>较新 →</small>深圳湾的两幅像素画</a>
+    <a rel="prev" href="/writing/eight-bullets/"><small>← 更早</small>子弹停在枪口，手枪为什么还能连开八次？</a>
+    <a rel="next" href="/writing/shenzhen/"><small>较新 →</small>把深圳湾画进 76 像素高的导航栏</a>
   </nav></main>
   <footer><a href="/">回首页</a><a href="/feed.xml">RSS 订阅</a><a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">勘误</a></footer>
   <button id="back-to-top" type="button" aria-label="返回顶部">↑</button>

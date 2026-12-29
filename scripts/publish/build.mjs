@@ -14,7 +14,7 @@ const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
 const join = (rows, fn) => rows.map(fn).join('\n');
 const newest = (a,b) => b.date.localeCompare(a.date);
-const entries = [...data('notes.json'), ...data('posts.json')].sort(newest);
+const entries = data('posts.json').sort(newest);
 const news = data('ai-news.json');
 const sources = new Set();
 for (const story of news) {
@@ -31,7 +31,7 @@ for (const story of news) {
 const issues = dailyIssues(news);
 const home = read('index.html');
 const paths = new Set();
-const url = entry => '/writing/' + (entry.file || entry.id) + '/';
+const url = entry => '/writing/' + entry.file + '/';
 const date = item => '<time datetime="'+item.date+'">'+item.date.replaceAll('-', '.')+'</time>';
 const changes = [];
 function emit(file, content) {
@@ -58,23 +58,22 @@ function longText(entry) {
   for (const key of ['title','date','author']) {
     if (entry[key]) assert(head.split(/\r?\n/).includes(key+': '+entry[key]), entry.file+' '+key);
   }
-  const html = md.parse(body).replace(/(src|href)="post-assets\//g,'$1="/post-assets/');
+  let html = md.parse(body).replace(/(src|href)="post-assets\//g,'$1="/post-assets/');
+  if (entry.outline) {
+    const links = [];
+    html = html.replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
+      const id = 'section-' + (links.length + 1);
+      links.push('<li><a href="#'+id+'">'+heading+'</a></li>');
+      return '<h2 id="'+id+'">'+heading+'</h2>';
+    });
+    assert(links.length, entry.file+' missing sections');
+    const toc = '<details class="outline"><summary>目录</summary><ol>'+links.join('')+'</ol></details>';
+    html = html.replace('<h2 ', () => toc+'\n<h2 ');
+  }
   for (const [,id] of html.matchAll(/href="#([^"]+)"/g)) {
     assert(html.includes('id="'+id+'"'), entry.file+' missing anchor '+id);
   }
   return html;
-}
-function shortText(entry) {
-  const parts = entry.paragraphs.map(text => '<p>'+esc(text)+'</p>');
-  if (entry.demo) {
-    assert(/^[a-z0-9-]+$/.test(entry.demo) && existsSync('post-assets/'+entry.demo+'/index.html'));
-    const frame = '<iframe class="note-demo" data-demo="'+entry.demo+'" loading="lazy" title="'+esc(entry.topic)+'演示" src="/post-assets/'+entry.demo+'/index.html"></iframe>';
-    parts.splice(2,0,frame);
-  }
-  return parts.join('\n')+'\n<div class="references">'+join(entry.links || [], link => {
-    assert(/^(https:\/\/|\/(?!\/))/.test(link.href));
-    return '<a href="'+esc(link.href)+'">'+esc(link.label)+'</a>';
-  })+'</div>';
 }
 const init = home.match(/<script>[\s\S]*?<\/script>/)[0];
 const toggle = home.match(/<button type="button" id="theme-toggle"[\s\S]*?<\/button>/)[0];
@@ -96,7 +95,7 @@ function page(path, title, description, body, type='website') {
   <meta property="og:url" content="${origin+path}">
   ${init}
   <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/reading.css?v=1">
+  <link rel="stylesheet" href="/reading.css?v=2">
 </head>
 <body class="reading">
   <div id="progress-bar" aria-hidden="true"></div>
@@ -114,12 +113,12 @@ function neighbor(entry, rel, label) {
   return entry ? `<a rel="${rel}" href="${url(entry)}"><small>${label}</small>${esc(entry.title)}</a>` : '';
 }
 for (const [i,entry] of entries.entries()) {
-  const slug = entry.id || entry.file;
+  const slug = entry.file;
   assert(slug && /^[a-z0-9_-]+$/i.test(slug) && !paths.has(url(entry)), 'Invalid or duplicate slug: '+slug);
   paths.add(url(entry));
-  const content = entry.file ? longText(entry) : shortText(entry);
+  const content = longText(entry);
   const article = `<article id="content">
-    <div class="byline"><a href="/#notes/${encodeURIComponent(entry.series || '随笔')}">${esc(entry.series || '随笔')}</a> · ${date(entry)}${entry.author ? ' · '+esc(entry.author) : ''}</div>
+    <div class="byline"><a href="/#notes/${encodeURIComponent(entry.series || '随笔')}">${esc(entry.series || '随笔')}</a> · ${date(entry)}${entry.updated ? ' · 更新于 '+date({date:entry.updated}) : ''}${entry.author ? ' · '+esc(entry.author) : ''}</div>
     <h1>${esc(entry.title)}</h1>
     ${content}
   </article>

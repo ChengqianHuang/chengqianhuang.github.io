@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | AI 日报 | `/#ai-news` | `ai-news.json` |
 | 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
-| 笔记 | `/#notes` | `notes.json` 和 `posts.json` |
+| 笔记 | `/#notes` | `posts.json` |
 | 项目 | `/#projects` | `projects.json` |
 | 小游戏 | `/#arcade` | `games.json` |
 | 关于 | `/#about` | `index.html`、`about.html` |
@@ -25,21 +25,13 @@
 
 ## 笔记专题
 
-短笔记和长文在同一份列表中按日期倒序展示。同一天的内容先列短笔记，同类条目按各自索引的顺序排列。首页列出最近五篇，完整目录见 [按月存档](writing/index.html)。
+每篇笔记围绕一个能复现的技术问题展开。先写现象和复现条件，再对照源码讲清取舍，给出实验、数据或可运行的例子，最后说明结论在哪些情况下会失效。已有文章覆盖的零碎观察补进对应章节。测量值附采集脚本和环境，明确区分测量与推算。
 
-在 `notes.json` 或 `posts.json` 里填写专题名 `series`（例如「Agent 开发」）和具体主题 `topic`（例如「飞书接入」）。相同专题会自动归到一起，没填专题的条目归入「随笔」。点击专题即可复制地址栏里的专属链接，无需另设导航。
+所有笔记在 [posts.json](posts.json) 登记。用 `series` 归类，`topic` 标明具体项目。按日期倒序，同日保留索引顺序。首页列最近五篇，[存档](writing/index.html) 收录所有正文。旧链接 `/#note-<id>` 直接打开长文，`wrong-reply` 指向飞书的对照实验。空的 `notes.json` 只供缓存旧版的读者使用。
 
-搜索可以组合多个关键词，用空格分隔。匹配范围包括标题、专题、主题、摘要、作者和短笔记正文。专题旁的数字会随关键词变化，搜索框右侧显示当前专题的匹配篇数。复制地址栏即可分享结果，如 `/#notes?q=飞书`。在搜索框按 Esc 可先清空关键词。
+搜索按空格组合多个关键词，匹配标题、专题、主题、摘要、作者和可选的 `keywords`。复制地址栏即可分享结果，如 `/#notes?q=飞书`。按 Esc 清空关键词。
 
-### 写短笔记
-
-从做过的事里挑一个读者能试出来的现象。写清怎么复现、原因或取舍，有现成的关卡、实验记录或长文就附上链接。
-
-在 [notes.json](notes.json) 开头加一条记录，填写唯一的短名 `id`、日期 `date`、作者 `author`、主题 `topic`、标题 `title` 和段落数组 `paragraphs`。可选的 `summary` 显示在标题下方，`links` 里每条填 `label` 和 `href`。有交互示例时，`demo` 对应 `post-assets/<demo>/index.html`。
-
-在列表中点击短笔记就地展开，展开带演示的笔记时才加载示例。分享地址是 `/writing/<id>/`，旧链接 `/#note-<id>` 仍在栏目内展开，发布后保留原来的 `id`。
-
-### 写长文
+### 写技术笔记
 
 1. 在 `posts/` 下新建 `your-post.md`，开头写 front matter：
 
@@ -59,7 +51,7 @@
    { "title": "文章标题", "date": "YYYY-MM-DD", "author": "作者名", "series": "建站手记", "topic": "GitHub Pages", "summary": "介绍本站的搭建过程。", "file": "your-post" }
    ```
 
-   `author` 可省略；填写后会显示在首页列表和文章页。
+   `outline: true` 会从二级标题生成折叠目录。修订旧文可填写 `updated` 显示更新日期，保留初次发布日期。
 
 3. 按下面的步骤生成静态页面，与源文件一起提交。
 
@@ -75,7 +67,7 @@ npm run build --prefix scripts/publish
 npm run check --prefix scripts/publish
 ```
 
-编辑 `notes.json`、`posts.json`、`posts/*.md`、`ai-news.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。短笔记 id 和长文 file 共用网址空间，发布后保留。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
+编辑 `posts.json`、`posts/*.md`、`ai-news.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。发布后保留 file 以维持旧链接。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
 
 ## 项目与 AI 日报
 

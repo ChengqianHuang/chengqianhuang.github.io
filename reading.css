@@ -62,3 +62,10 @@
   .archive-item small { display:none; }
   .neighbors { font-size:14px; }
 }
+.reading .note-demo[data-demo="eight-bullets"] { height:394px; }
+.outline { margin:1.6em 0; border-block:1px solid var(--border); font-size:15px; }
+.outline summary { padding:10px 0; cursor:pointer; color:var(--accent); font-weight:600; }
+.outline ol { margin:0 0 14px; }
+.outline a { display:inline-block; padding:2px 0; }
+.outline + h2 { margin-top:1.35em; }
+.reading h2[id] { scroll-margin-top:24px; }
