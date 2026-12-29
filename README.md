@@ -4,20 +4,19 @@
 
 ## 首页导航
 
-首页展示深圳湾、六个栏目、近期笔记、AI 日报和鹈鹕画廊入口。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
+首页展示深圳湾、五个栏目、近期笔记、AI 日报和鹈鹕画廊入口。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
 
 | 栏目 | 链接 | 内容来源 |
 | --- | --- | --- |
 | AI 日报 | `/#ai-news` | `daily/` |
 | 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
 | 笔记 | `/#notes` | `posts.json` |
-| 项目 | `/#projects` | `projects.json` |
 | 小游戏 | `/#arcade` | `games.json` |
 | 关于 | `/#about` | `index.html`、`about.html` |
 
 「小游戏」和「鹈鹕测试」共用 `gallery.css`，打开栏目后展示完整清单，封面和动画按需加载。点游戏卡片可直接开玩，点鹈鹕卡片可查看大图和提示词。
 
-原来的 `/#post-list` 仍可进入笔记。导航在 `main.js`，骑行动画在 `harbor.js`。首页的鹈鹕是装饰，不计入测试结果。
+原来的 `/#post-list` 仍可进入笔记，`/#projects` 会打开「Agent 开发」专题。导航在 `main.js`，骑行动画在 `harbor.js`。首页的鹈鹕是装饰，不计入测试结果。
 
 `shenzhen.js` 用 Canvas 绘制深圳像素长卷。为了在同一幅画里看见宝安、南山、福田和罗湖的地标，画面压缩了实际间距。首页和栏目页各画一幅，切换主题或改变尺寸时重绘。楼体轮廓参考了 KPF 的[华润总部大厦](https://www.kpf.com/news/kpf-completes-landmark-office-tower-in-shenzhen)和[平安金融中心](https://www.kpf.com/project/ping-an-finance-centre)，桥形参考了香港路政署的[深圳湾公路大桥介绍](https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf)。
 
@@ -67,13 +66,12 @@ npm run build --prefix scripts/publish
 npm run check --prefix scripts/publish
 ```
 
-编辑 `posts.json`、`posts/*.md`、`daily/*.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。发布后保留 file 以维持旧链接。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
+编辑 `posts.json`、`posts/*.md`、`daily/*.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。发布后保留 file 以维持旧链接。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏或鹈鹕索引无需重新生成笔记。
 
-## 项目与 AI 日报
+## AI 日报
 
 首页列出最近三期的标题和条数，正文按文件顺序自动编号。访客不需要访问 GitHub API。
 
-- 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
 - `/#ai-news` 打开最新一期，`/#ai-news/2026-12-18` 打开指定日期。按日期翻阅整期，点击任一条可查看原文。
 - 每天洛杉矶时间 00:05 采集刚结束的自然日。标题「每日AI要闻-YYYYMMDD」使用新闻所属的美西日期。夏令时按洛杉矶当地日历计算。看[采集与发布规则](daily/README.md)。
 - `daily/archive.json` 保存迁移前的历史记录。`ai-news.json` 和首页由构建脚本生成，不直接编辑。

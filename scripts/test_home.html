@@ -48,7 +48,7 @@
     find('#theme-toggle').click();
     assert(changed.every((pixel, i) => Math.abs(pixel[0] - original[i][0]) > 80), '全景或窄幅没有跟随主题更新');
     const tabs = all('.sections a');
-    assert(tabs.map(tab => tab.hash).join() === '#ai-news,#pelican-preview,#notes,#projects,#arcade,#about', '导航顺序错误');
+    assert(tabs.map(tab => tab.hash).join() === '#ai-news,#pelican-preview,#notes,#arcade,#about', '导航顺序错误');
     const tab = id => tabs.find(link => link.hash === '#' + id);
     function checkWidths(section) {
       for (const width of [320, 390, 844, 1280]) {
@@ -58,7 +58,7 @@
       }
       frame.width = 390;
     }
-    assert(!find('main iframe, .pelican-card, #arcade .game-card, .project, .story'), '首屏提前加载了栏目内容');
+    assert(!find('main iframe, .pelican-card, #arcade .game-card, .story'), '首屏提前加载了栏目内容');
     for (const width of [320, 390, 844, 1280]) {
       frame.width = width;
       const root = frame.contentDocument.documentElement;
@@ -119,12 +119,6 @@
     await until(() => rows.every(row => !row.hidden), '未能返回全部笔记');
     find('.home-back').click();
     checkSection();
-    tab('projects').click();
-    checkSection('projects');
-    await until(() => find('.project .repo') && all('.project img').every(img => img.naturalWidth > 0), '项目或图标没有加载');
-    checkWidths('项目');
-    assert(all('.project-post').every(link => rows.some(row => row.href === link.href)), '项目指到了不存在的笔记');
-    assert(find('.repo').href.startsWith('https://github.com/ChengqianHuang/'), '项目仓库地址错误');
     const news = await (await fetch('/ai-news.json', {cache:'no-cache'})).json();
     const days = [...new Set(news.map(item => item.date))].sort().reverse();
     const issueName = date => '每日AI要闻-' + date.replaceAll('-', '');
@@ -230,6 +224,11 @@
     await until(() => find('.note-series [aria-current]'), '分享的搜索结果没有加载');
     checkSection('notes');
     assert(find('.note-series [aria-current]').dataset.series === series && all('.note-row:not([hidden])').length === 1, '没有恢复专题和搜索');
+    await load('/?legacy-test#projects');
+    await until(() => find('.note-series [aria-current]'), '旧项目链接没有加载笔记');
+    checkSection('notes');
+    assert(frame.contentWindow.location.hash === filter.hash && !find('#note-dsh-lark').hidden &&
+      !find('#note-dsh-personal-assistant').hidden && find('#note-ghost-lap').hidden, '旧项目链接没有打开对应专题');
     await load('/?issue-test' + sharedIssue);
     await until(() => find('.story'), '分享的日报没有加载');
     assert(currentDay() === sharedDay && currentLinks() === expected(sharedDay), '分享链接没有恢复具体日报');
@@ -276,7 +275,7 @@
     await until(() => find('#ownership-experiment') && frame.contentDocument.readyState === 'complete', '旧长文链接无法跳转');
     assert(frame.contentWindow.location.hash === '#ownership-experiment', '旧长文锚点丢失');
     checkWidths('飞书长文');
-    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与窄幅、首屏布局、键盘导航、六个栏目、项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
+    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与窄幅、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

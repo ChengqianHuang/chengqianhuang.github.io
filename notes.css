@@ -93,7 +93,7 @@
 .note-topic { color: var(--accent); font-weight: 550; }
 .note-topic { margin-right: auto; }
 .note-title { font-size: clamp(17px, 1.7vw, 20px); font-weight: 600; }
-.excerpt, .project p {
+.excerpt {
   display: block;
   margin: 4px 0 0;
   font-size: 14px;
@@ -107,32 +107,6 @@
   text-align: center;
   color: var(--fg-muted);
 }
-/* Project icons share the skyline's pixel grid. */
-.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5%; }
-.project {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(14px, 1.6vw, 24px);
-  padding: clamp(22px, 2.2vw, 32px) 0;
-  border-top: 1px solid var(--border);
-  position: relative;
-}
-.project img { width: clamp(44px, 5vw, 64px); height: auto; image-rendering: pixelated; }
-.project h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; line-height: 1.35; }
-.repo { color: var(--fg); display: flex; align-items: center; gap: 9px; }
-.repo::after { content: "↗"; color: var(--fg-muted); font: 400 17px/1 system-ui; }
-.repo:hover { color: var(--accent); }
-.repo::before { content: ""; position: absolute; inset: 0; }
-.project-post {
-  position: relative;
-  display: inline-block;
-  font-size: 13px;
-  color: var(--accent);
-  padding-block: 9px;
-  margin-bottom: -9px;
-}
-.project-post:hover { text-decoration: underline; text-underline-offset: 4px; }
-
 /* One issue per publication day. The dropdown replaces the date list on phones. */
 .issue-controls { position:sticky; top:20px; align-self:start; }
 .issue-controls select {
@@ -181,9 +155,7 @@
   .note-search input::placeholder { font-size: 14px; }
   #notes .entry { padding: 17px 0; gap: 5px 10px; grid-template-columns: minmax(0,1fr) 18px; }
   .note-byline { font-size: 12px; gap: 10px; }
-  .project-list { grid-template-columns: 1fr; }
-  .project h2 { font-size: 18px; }
-  .project p, .excerpt { font-size: 13px; }
+  .excerpt { font-size: 13px; }
 }
 @media (max-width: 375px) {
   .topics { gap: 1px; }
