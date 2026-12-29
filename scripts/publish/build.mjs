@@ -71,6 +71,8 @@ function page(path, title, description, body, type='website') {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)} · Chengqian Huang</title>
+  <link rel="icon" href="/pelican-icon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${origin+path}">
   <link rel="alternate" type="application/rss+xml" title="Chengqian Huang · 笔记" href="/feed.xml">
