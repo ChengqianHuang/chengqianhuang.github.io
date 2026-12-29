@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import assert from 'node:assert/strict';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
+import { dailyIssues, issuePath } from '../../ai-daily.mjs';
 
 process.chdir(fileURLToPath(new URL('../../', import.meta.url)));
 const origin = 'https://chengqianhuang.github.io';
@@ -14,7 +15,13 @@ const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;')
 const join = (rows, fn) => rows.map(fn).join('\n');
 const newest = (a,b) => b.date.localeCompare(a.date);
 const entries = [...data('notes.json'), ...data('posts.json')].sort(newest);
-const news = data('ai-news.json').sort(newest);
+const news = data('ai-news.json');
+for (const story of news) {
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(story.date) &&
+    new Date(story.date).toISOString().slice(0,10) === story.date, 'Invalid news date');
+  assert(story.title && story.summary && story.source && new URL(story.url).protocol === 'https:');
+}
+const issues = dailyIssues(news);
 const home = read('index.html');
 const paths = new Set();
 const url = entry => '/writing/' + (entry.file || entry.id) + '/';
@@ -153,11 +160,11 @@ ${join(entries.slice(0,5), e=>`        <a class="dispatch" href="${url(e)}">
         <a class="browse" href="#notes">全部笔记与专题 →</a>
       </div>
       <aside>
-        <div class="column-head"><h2>AI 动态</h2><a href="#ai-news">按来源浏览 →</a></div>
-${join(news.slice(0,3), n=>{
-    assert(new URL(n.url).protocol==='https:');
-    return `        <a class="brief" href="${esc(n.url)}" target="_blank" rel="noopener"><div>${date(n)}<span>${esc(n.source)}</span></div>${esc(n.title)} ↗</a>`;
-  })}
+        <div class="column-head"><h2>AI 日报</h2><a href="#ai-news">全部日报 →</a></div>
+${join(issues.slice(0,3), (issue, index) => `        <a class="brief" href="${issuePath(issue.date)}">
+          <div>${date(issue)}<span>${issue.items.length} 条</span></div>
+          ${esc(issue.items[0].title)}${index === 0 ? '<p>'+esc(issue.items[0].summary)+'</p>' : ''}
+        </a>`)}
         <a class="sketches" href="#pelican-preview"><div class="column-head"><h2>鹈鹕测试</h2><span>打开画廊 →</span></div>
           <div class="triptych">${join(illustrations,id=>{
             const e=data('pelican-results/'+id+'.json');

@@ -1,4 +1,6 @@
-// Shared directory links for note topics and AI news sources.
+import { dailyIssues, issuePath, selectIssue } from './ai-daily.mjs';
+
+// Shared helpers for the homepage directories.
 export function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -80,31 +82,107 @@ export async function loadProjects() {
   list.setAttribute('aria-busy', 'false');
 }
 
-const sources = document.querySelector('.news-sources');
+const controls = document.querySelector('.issue-controls');
+const sourcePicker = controls.querySelector('.news-source');
+const dayPicker = controls.querySelector('.issue-picker');
+const dates = controls.querySelector('.issue-dates');
 const news = document.querySelector('.news-list');
+const dayFormat = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+});
+const weekday = new Intl.DateTimeFormat('zh-CN', {weekday:'long', timeZone:'UTC'});
+let stories = [];
+
+function storyLink(story) {
+  const link = externalLink(story.url, 'story');
+  link.dataset.source = story.source;
+  const intro = element('span');
+  intro.append(element('strong', '', story.title), element('span', 'excerpt', story.summary));
+  link.append(element('span', 'story-meta', story.source), intro);
+  return link;
+}
+
+function buildDates(issues, source) {
+  dates.replaceChildren();
+  dayPicker.replaceChildren();
+  for (const {date, items} of issues) {
+    const link = element('a');
+    link.href = issuePath(date, source);
+    const time = element('time', '', date.replaceAll('-', '.'));
+    time.dateTime = date;
+    link.append(time, element('small', '', items.length + ' 条'));
+    dates.append(link);
+    dayPicker.add(new Option(date.replaceAll('-', '.') + ' · ' + items.length + ' 条', date));
+  }
+}
 
 export function showNews(hash) {
-  const source = selectTopic(sources, hash);
-  for (const row of news.children) row.hidden = Boolean(source && row.dataset.source !== source);
+  if (!stories.length) return;
+  const {source, issues, index} = selectIssue(stories, hash);
+  const {date, items} = issues[index];
+  // Keep focus on the date links when paging within the same source.
+  if (dates.dataset.source !== source) {
+    buildDates(issues, source);
+    dates.dataset.source = source;
+  }
+  sourcePicker.value = source;
+  dayPicker.value = date;
+  dates.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  const active = dates.children[index];
+  active.setAttribute('aria-current', 'date');
+  if (dates.clientHeight && (active.offsetTop < dates.scrollTop ||
+      active.offsetTop + active.offsetHeight > dates.scrollTop + dates.clientHeight)) {
+    dates.scrollTop = active.offsetTop;
+  }
+
+  const heading = element('h2', 'issue-heading');
+  const permalink = element('a');
+  permalink.href = issuePath(date, source);
+  const day = new Date(date);
+  const time = element('time', '', dayFormat.format(day));
+  time.dateTime = date;
+  permalink.append(time);
+  heading.append(permalink, element('span', '', weekday.format(day)));
+  const pager = element('nav', 'issue-pager');
+  pager.setAttribute('aria-label', '翻阅日报');
+  for (const [issue, rel, label] of [
+    [issues[index+1], 'prev', '← 上一期'],
+    [issues[index-1], 'next', '下一期 →']
+  ]) {
+    if (!issue) continue;
+    const link = element('a', '', label);
+    link.href = issuePath(issue.date, source);
+    link.rel = rel;
+    link.title = issue.date;
+    pager.append(link);
+  }
+  news.replaceChildren(heading, ...items.map(storyLink), pager);
+  document.title = 'AI 日报 · ' + date + (source ? ' · ' + source : '') + ' - Chengqian Huang';
+  if (news.getBoundingClientRect().top < 0) {
+    news.closest('.directory').scrollIntoView({block:'start', behavior:'instant'});
+  }
 }
 
 export async function loadNews() {
-  const stories = await readIndex('ai-news.json');
-  stories.sort((a, b) => b.date.localeCompare(a.date));
-  const rows = stories.map(story => {
-    const link = externalLink(story.url, 'story');
-    link.dataset.source = story.source;
-    const meta = element('span', 'story-meta');
-    const date = element('time', '', story.date.replaceAll('-', '.'));
-    date.dateTime = story.date;
-    meta.append(date, element('span', '', story.source));
-    const intro = element('span');
-    intro.append(element('strong', '', story.title), element('span', 'excerpt', story.summary));
-    link.append(meta, intro);
-    return link;
-  });
-  news.replaceChildren(...rows);
-  buildTopics(sources, stories.map(story => story.source));
-  showNews(location.hash);
+  stories = await readIndex('ai-news.json');
+  if (stories.length) {
+    const names = [...new Set(stories.map(item => item.source))];
+    sourcePicker.add(new Option('全部来源', ''));
+    for (const name of names) sourcePicker.add(new Option(name, name));
+    sourcePicker.hidden = names.length < 2;
+    sourcePicker.addEventListener('change', () => {
+      const source = sourcePicker.value;
+      const issues = dailyIssues(stories, source);
+      const current = issues.find(issue => issue.date === dayPicker.value);
+      location.hash = issuePath((current || issues[0]).date, source);
+    });
+    dayPicker.addEventListener('change', () => {
+      location.hash = issuePath(dayPicker.value, sourcePicker.value);
+    });
+    controls.hidden = false;
+    if (!news.closest('section').hidden) showNews(location.hash);
+  } else {
+    news.textContent = '暂无日报。';
+  }
   news.setAttribute('aria-busy', 'false');
 }
