@@ -1,4 +1,8 @@
-// The date comes from the publisher. Keep the original order within each day.
+export function issueTitle(date) {
+  return '每日AI要闻-' + date.replaceAll('-', '');
+}
+
+// Group by the issue date, keeping editorial order regardless of source dates.
 export function dailyIssues(stories, source = '') {
   const days = new Map();
   for (const story of stories) {

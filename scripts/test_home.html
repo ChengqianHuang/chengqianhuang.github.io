@@ -126,9 +126,11 @@
     assert(find('.repo').href.startsWith('https://github.com/ChengqianHuang/'), '项目仓库地址错误');
     const news = await (await fetch('/ai-news.json', {cache:'no-cache'})).json();
     const days = [...new Set(news.map(item => item.date))].sort().reverse();
+    const issueName = date => '每日AI要闻-' + date.replaceAll('-', '');
     const previews = all('.brief');
     assert(previews.length === Math.min(3, days.length) && previews.every((a,i) =>
-      a.hash === '#ai-news/' + days[i] && a.querySelector('time').dateTime === days[i]), '首页没有按期展示');
+      a.hash === '#ai-news/' + days[i] && a.querySelector('time').dateTime === days[i] &&
+      a.querySelector('time').textContent === issueName(days[i])), '首页没有按期展示');
     tab('ai-news').click();
     checkSection('ai-news');
     await until(() => find('.story'), '日报没有加载');
@@ -141,6 +143,13 @@
     for (const [i, day] of days.entries()) {
       if (i) find('.issue-pager [rel=prev]').click();
       await until(() => currentDay() === day, '上一期链接错误');
+      assert(find('.issue-heading').textContent === issueName(day), '日报标题格式错误');
+      const stories = news.filter(item => item.date === day);
+      const links = all('ol.issue-stories > li > a.story');
+      assert(frame.contentWindow.getComputedStyle(find('.issue-stories')).listStyleType === 'decimal' &&
+        links.length === stories.length && links.every((link, j) =>
+          link.querySelector('strong').textContent === stories[j].title &&
+          link.querySelector('time').dateTime === stories[j].published), '日报编号或原文日期错误');
       assert(currentLinks() === expected(day) && find('.issue-picker').value === day &&
         find('.issue-dates [aria-current] time').dateTime === day, '日期和新闻不匹配');
     }

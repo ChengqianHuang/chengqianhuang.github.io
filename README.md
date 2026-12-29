@@ -82,7 +82,8 @@ npm run check --prefix scripts/publish
 首页展示最近三期日报，每期列出首条新闻的标题和当期总条数，最新一期附首条摘要。两个完整列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
 
 - 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
-- 在 [ai-news.json](ai-news.json) 里填写原文发布日期 `date`（YYYY-MM-DD）、发布方 `source`、中文标题 `title`、一句话摘要 `summary` 和官方原文的 HTTPS 链接 `url`。同一天的新闻自动合成一期，按文件中的顺序展示，首条用作当期预览。日期之间没有新闻时直接跳过。
+- 首页和正文统一使用「每日AI要闻-YYYYMMDD」。在 [ai-news.json](ai-news.json) 每条填写北京时间出刊日 `date`、原文日期 `published`（均为 YYYY-MM-DD）、来源 `source`、中文标题 `title`、简短摘要 `summary` 和原文 HTTPS 链接 `url`。例如 12 月 29 日收录前一天的新闻时，填 `date: 2026-12-29` 和 `published: 2026-12-28`。
+- 一天一期，正文按文件顺序自动编号。标题直接写谁做了什么，不加序号。优先引用官方原文，收录报道时写明媒体名称。同一事件只收一次，没有可靠消息就跳过。首页显示最近三期的标题和条数。
 - `/#ai-news` 打开最新一期，`/#ai-news/2026-12-18` 打开指定日期。按来源筛选后，翻页只经过有该来源的日期。`/#ai-news/Google` 和 `/#ai-news/Google/2026-12-18` 分别指向该来源的最新一期和指定日期。
 
 ## 架构

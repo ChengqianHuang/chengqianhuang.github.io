@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 import assert from 'node:assert/strict';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
-import { dailyIssues, issuePath } from '../../ai-daily.mjs';
+import { dailyIssues, issuePath, issueTitle } from '../../ai-daily.mjs';
 
 process.chdir(fileURLToPath(new URL('../../', import.meta.url)));
 const origin = 'https://chengqianhuang.github.io';
@@ -16,10 +16,17 @@ const join = (rows, fn) => rows.map(fn).join('\n');
 const newest = (a,b) => b.date.localeCompare(a.date);
 const entries = [...data('notes.json'), ...data('posts.json')].sort(newest);
 const news = data('ai-news.json');
+const sources = new Set();
 for (const story of news) {
-  assert(/^\d{4}-\d{2}-\d{2}$/.test(story.date) &&
-    new Date(story.date).toISOString().slice(0,10) === story.date, 'Invalid news date');
-  assert(story.title && story.summary && story.source && new URL(story.url).protocol === 'https:');
+  for (const value of [story.date, story.published]) {
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      new Date(value).toISOString().slice(0,10) === value, 'Invalid news date: ' + value);
+  }
+  assert(story.published <= story.date, 'Source postdates issue: ' + story.title);
+  assert([story.title, story.summary, story.source].every(s => typeof s === 'string' && s.trim()));
+  const link = new URL(story.url);
+  assert(link.protocol === 'https:' && !sources.has(link.href), 'Invalid or repeated URL: ' + story.url);
+  sources.add(link.href);
 }
 const issues = dailyIssues(news);
 const home = read('index.html');
@@ -161,9 +168,8 @@ ${join(entries.slice(0,5), e=>`        <a class="dispatch" href="${url(e)}">
       </div>
       <aside>
         <div class="column-head"><h2>AI 日报</h2><a href="#ai-news">全部日报 →</a></div>
-${join(issues.slice(0,3), (issue, index) => `        <a class="brief" href="${issuePath(issue.date)}">
-          <div>${date(issue)}<span>${issue.items.length} 条</span></div>
-          ${esc(issue.items[0].title)}${index === 0 ? '<p>'+esc(issue.items[0].summary)+'</p>' : ''}
+${join(issues.slice(0,3), issue => `        <a class="brief" href="${issuePath(issue.date)}">
+          <time datetime="${issue.date}">${issueTitle(issue.date)}</time><span>${issue.items.length} 条</span>
         </a>`)}
         <a class="sketches" href="#pelican-preview"><div class="column-head"><h2>鹈鹕测试</h2><span>打开画廊 →</span></div>
           <div class="triptych">${join(illustrations,id=>{
