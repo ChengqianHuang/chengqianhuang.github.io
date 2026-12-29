@@ -84,7 +84,7 @@ npm run check --prefix scripts/publish
 - 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
 - 首页和正文统一使用「每日AI要闻-YYYYMMDD」。在 [ai-news.json](ai-news.json) 每条填写北京时间出刊日 `date`、原文日期 `published`（均为 YYYY-MM-DD）、来源 `source`、中文标题 `title`、简短摘要 `summary` 和原文 HTTPS 链接 `url`。例如 12 月 29 日收录前一天的新闻时，填 `date: 2026-12-29` 和 `published: 2026-12-28`。
 - 一天一期，正文按文件顺序自动编号。标题直接写谁做了什么，不加序号。优先引用官方原文，收录报道时写明媒体名称。同一事件只收一次，没有可靠消息就跳过。首页显示最近三期的标题和条数。
-- `/#ai-news` 打开最新一期，`/#ai-news/2026-12-18` 打开指定日期。按来源筛选后，翻页只经过有该来源的日期。`/#ai-news/Google` 和 `/#ai-news/Google/2026-12-18` 分别指向该来源的最新一期和指定日期。
+- `/#ai-news` 打开最新一期，`/#ai-news/2026-12-18` 打开指定日期。按日期翻阅整期，点击任一条可查看原文。
 
 ## 架构
 
