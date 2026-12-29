@@ -1,4 +1,4 @@
-/* The notebook and the news index use the same list of filters. */
+/* Shared layout for notebook topics and daily issue dates. */
 .directory {
   display: grid;
   grid-template-columns: clamp(170px, 18vw, 235px) minmax(0, 1fr);
@@ -167,7 +167,7 @@
   border:1px solid var(--border); border-radius:8px; cursor:pointer;
 }
 .issue-controls select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.issue-dates { position:relative; top:auto; max-height:calc(100svh - 110px); overflow:auto; margin-top:12px; }
+.issue-dates { position:relative; top:auto; max-height:calc(100svh - 40px); overflow:auto; }
 .issue-dates time { font-variant-numeric:tabular-nums; }
 .issue-dates a { padding-inline:10px; }
 .issue-picker { display:none; }
@@ -192,11 +192,9 @@
 .issue-pager a[rel=next] { margin-left:auto; }
 .issue-pager a:hover, .issue-heading a:hover { text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:760px) {
-  .issue-controls { position:static; display:flex; gap:10px; margin:6px 0 18px; }
+  .issue-controls { position:static; margin:6px 0 18px; }
   .issue-dates { display:none; }
-  .issue-picker { display:block; order:-1; }
-  .issue-controls .news-source { width:42%; flex:none; }
-  .issue-controls select { padding-inline:5px; font-size:13px; }
+  .issue-picker { display:block; }
 }
 
 @media (max-width: 1040px) {

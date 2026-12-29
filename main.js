@@ -1,6 +1,6 @@
 import { initHarbor } from './harbor.js?v=2';
-import { loadProjects, loadNews, showNews } from './collections.js?v=4';
-import { loadNotes, showNotes } from './notes.js?v=7';
+import { loadProjects, loadNews, showNews } from './collections.js?v=5';
+import { loadNotes, showNotes } from './notes.js?v=8';
 
 const nav = document.querySelector('.sections');
 const tabs = [...nav.querySelectorAll('a')];

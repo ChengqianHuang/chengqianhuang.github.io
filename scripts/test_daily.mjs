@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {dailyIssues, issuePath, issueTitle, selectIssue} from '../ai-daily.mjs';
+import {dailyIssues, issueIndex, issuePath, issueTitle} from '../ai-daily.mjs';
 
 assert.equal(issueTitle('2026-12-29'), '每日AI要闻-20261229');
 assert.equal(issueTitle('2027-01-01'), '每日AI要闻-20270101');
@@ -10,14 +10,11 @@ const d = {date:'2026-12-05', source:'A'};
 const stories = [a,b,c,d];
 const days = dailyIssues(stories);
 assert.deepEqual(days.map(day=>day.items), [[b],[d],[a,c]]);
-assert.deepEqual(dailyIssues(stories, 'A').map(day=>day.items), [[d],[a]]);
-assert.equal(selectIssue(stories, '#ai-news').index, 0);
-assert.equal(selectIssue(stories, '#ai-news/2026-12-05').index, 1);
-assert.equal(selectIssue(stories, '#ai-news/invalid').index, 0);
-assert.deepEqual(selectIssue(stories, '#ai-news/A').issues[0].items, [d]);
-const selected = selectIssue(stories, issuePath(c.date, c.source));
-assert.equal(selected.source, c.source);
-assert.equal(selected.index, 1);
-assert.deepEqual(selected.issues[1].items,[c]);
+assert.equal(issuePath(c.date), '#ai-news/2026-12-01');
+assert.equal(issueIndex(days, '#ai-news'), 0);
+assert.equal(issueIndex(days, '#ai-news/2026-12-05'), 1);
+assert.equal(issueIndex(days, '#ai-news/invalid'), 0);
+assert.equal(issueIndex(days, '#ai-news/A'), 0);
+assert.deepEqual(days[issueIndex(days, '#ai-news/B%20%2F%20C/2026-12-01')].items, [a,c]);
 assert.deepEqual(dailyIssues([]), []);
-console.log('Daily archive: grouping, order, year boundary, source filters and issue URLs passed.');
+console.log('Daily archive: grouping, order, year boundary and legacy URLs passed.');

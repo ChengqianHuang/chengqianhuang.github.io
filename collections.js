@@ -1,4 +1,4 @@
-import { dailyIssues, issuePath, issueTitle, selectIssue } from './ai-daily.mjs?v=2';
+import { dailyIssues, issueIndex, issuePath, issueTitle } from './ai-daily.mjs?v=3';
 
 // Shared helpers for the homepage directories.
 export function element(tag, className, text) {
@@ -83,15 +83,13 @@ export async function loadProjects() {
 }
 
 const controls = document.querySelector('.issue-controls');
-const sourcePicker = controls.querySelector('.news-source');
 const dayPicker = controls.querySelector('.issue-picker');
 const dates = controls.querySelector('.issue-dates');
 const news = document.querySelector('.news-list');
-let stories = [];
+let issues = [];
 
 function storyLink(story) {
   const link = externalLink(story.url, 'story');
-  link.dataset.source = story.source;
   const meta = element('span', 'story-meta');
   const published = story.published || story.date;
   const time = element('time', '', published.replaceAll('-', '.'));
@@ -103,12 +101,12 @@ function storyLink(story) {
   return item;
 }
 
-function buildDates(issues, source) {
+function buildDates() {
   dates.replaceChildren();
   dayPicker.replaceChildren();
   for (const {date, items} of issues) {
     const link = element('a');
-    link.href = issuePath(date, source);
+    link.href = issuePath(date);
     const time = element('time', '', date.replaceAll('-', '.'));
     time.dateTime = date;
     link.append(time, element('small', '', items.length + ' 条'));
@@ -118,15 +116,9 @@ function buildDates(issues, source) {
 }
 
 export function showNews(hash) {
-  if (!stories.length) return;
-  const {source, issues, index} = selectIssue(stories, hash);
+  if (!issues.length) return;
+  const index = issueIndex(issues, hash);
   const {date, items} = issues[index];
-  // Keep focus on the date links when paging within the same source.
-  if (dates.dataset.source !== source) {
-    buildDates(issues, source);
-    dates.dataset.source = source;
-  }
-  sourcePicker.value = source;
   dayPicker.value = date;
   dates.querySelector('[aria-current]')?.removeAttribute('aria-current');
   const active = dates.children[index];
@@ -138,7 +130,7 @@ export function showNews(hash) {
 
   const heading = element('h2', 'issue-heading');
   const permalink = element('a');
-  permalink.href = issuePath(date, source);
+  permalink.href = issuePath(date);
   const time = element('time', '', issueTitle(date));
   time.dateTime = date;
   permalink.append(time);
@@ -153,33 +145,24 @@ export function showNews(hash) {
   ]) {
     if (!issue) continue;
     const link = element('a', '', label);
-    link.href = issuePath(issue.date, source);
+    link.href = issuePath(issue.date);
     link.rel = rel;
     link.title = issue.date;
     pager.append(link);
   }
   news.replaceChildren(heading, list, pager);
-  document.title = issueTitle(date) + (source ? ' · ' + source : '') + ' - Chengqian Huang';
+  document.title = issueTitle(date) + ' - Chengqian Huang';
   if (news.getBoundingClientRect().top < 0) {
     news.closest('.directory').scrollIntoView({block:'start', behavior:'instant'});
   }
 }
 
 export async function loadNews() {
-  stories = await readIndex('ai-news.json');
-  if (stories.length) {
-    const names = [...new Set(stories.map(item => item.source))];
-    sourcePicker.add(new Option('全部来源', ''));
-    for (const name of names) sourcePicker.add(new Option(name, name));
-    sourcePicker.hidden = names.length < 2;
-    sourcePicker.addEventListener('change', () => {
-      const source = sourcePicker.value;
-      const issues = dailyIssues(stories, source);
-      const current = issues.find(issue => issue.date === dayPicker.value);
-      location.hash = issuePath((current || issues[0]).date, source);
-    });
+  issues = dailyIssues(await readIndex('ai-news.json'));
+  if (issues.length) {
+    buildDates();
     dayPicker.addEventListener('change', () => {
-      location.hash = issuePath(dayPicker.value, sourcePicker.value);
+      location.hash = issuePath(dayPicker.value);
     });
     controls.hidden = false;
     if (!news.closest('section').hidden) showNews(location.hash);

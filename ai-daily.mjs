@@ -3,10 +3,9 @@ export function issueTitle(date) {
 }
 
 // Group by the issue date, keeping editorial order regardless of source dates.
-export function dailyIssues(stories, source = '') {
+export function dailyIssues(stories) {
   const days = new Map();
   for (const story of stories) {
-    if (source && story.source !== source) continue;
     if (!days.has(story.date)) days.set(story.date, []);
     days.get(story.date).push(story);
   }
@@ -14,16 +13,12 @@ export function dailyIssues(stories, source = '') {
     .map(([date, items]) => ({ date, items }));
 }
 
-export function issuePath(date, source = '') {
-  return '#ai-news/' + (source ? encodeURIComponent(source) + '/' : '') + date;
+export function issuePath(date) {
+  return '#ai-news/' + date;
 }
 
-export function selectIssue(stories, hash) {
-  // Keep #ai-news/OpenAI working, and let an issue link include a source.
-  const [, first, second] = hash.split('/');
-  const source = stories.find(s => encodeURIComponent(s.source) === first)?.source || '';
-  const requested = source ? second : first;
-  const issues = dailyIssues(stories, source);
-  const index = Math.max(0, issues.findIndex(issue => issue.date === requested));
-  return { source, issues, index };
+export function issueIndex(issues, hash) {
+  // Older links may have a source before the date.
+  const date = hash.split('/').at(-1);
+  return Math.max(0, issues.findIndex(issue => issue.date === date));
 }
