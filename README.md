@@ -4,11 +4,11 @@
 
 ## 首页导航
 
-首页展示深圳湾、六个栏目、近期笔记、AI 动态和鹈鹕画廊入口。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
+首页展示深圳湾、六个栏目、近期笔记、AI 日报和鹈鹕画廊入口。点击栏目后，导航缩到页顶。再次点击当前栏目、点击站名或按 Esc 返回首页。键盘左右键可以在栏目之间移动焦点，回车或空格展开。浏览器前进和后退也可以切换栏目。
 
 | 栏目 | 链接 | 内容来源 |
 | --- | --- | --- |
-| AI 动态 | `/#ai-news` | `ai-news.json` |
+| AI 日报 | `/#ai-news` | `ai-news.json` |
 | 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
 | 笔记 | `/#notes` | `notes.json` 和 `posts.json` |
 | 项目 | `/#projects` | `projects.json` |
@@ -77,12 +77,13 @@ npm run check --prefix scripts/publish
 
 编辑 `notes.json`、`posts.json`、`posts/*.md`、`ai-news.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。短笔记 id 和长文 file 共用网址空间，发布后保留。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
 
-## 项目与 AI 动态
+## 项目与 AI 日报
 
-首页预排最近三条动态。两个完整列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
+首页展示最近三期日报，每期列出首条新闻的标题和当期总条数，最新一期附首条摘要。两个完整列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
 
 - 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
-- 在 [ai-news.json](ai-news.json) 里填写原文发布日期 `date`（YYYY-MM-DD）、发布方 `source`、中文标题 `title`、一句话摘要 `summary` 和官方原文的 HTTPS 链接 `url`。页面自动按日期倒序排列并生成来源筛选，可分享 `/#ai-news/Google` 这样的链接。
+- 在 [ai-news.json](ai-news.json) 里填写原文发布日期 `date`（YYYY-MM-DD）、发布方 `source`、中文标题 `title`、一句话摘要 `summary` 和官方原文的 HTTPS 链接 `url`。同一天的新闻自动合成一期，按文件中的顺序展示，首条用作当期预览。日期之间没有新闻时直接跳过。
+- `/#ai-news` 打开最新一期，`/#ai-news/2026-12-18` 打开指定日期。按来源筛选后，翻页只经过有该来源的日期。`/#ai-news/Google` 和 `/#ai-news/Google/2026-12-18` 分别指向该来源的最新一期和指定日期。
 
 ## 架构
 

@@ -69,9 +69,9 @@
     frame.width = 390;
     tab('ai-news').focus();
     tab('ai-news').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    assert(frame.contentDocument.activeElement === tab('pelican-preview'), 'AI 动态右侧应为鹈鹕测试');
+    assert(frame.contentDocument.activeElement === tab('pelican-preview'), 'AI 日报右侧应为鹈鹕测试');
     tab('pelican-preview').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
-    assert(frame.contentDocument.activeElement === tab('ai-news'), '鹈鹕测试左侧应为 AI 动态');
+    assert(frame.contentDocument.activeElement === tab('ai-news'), '鹈鹕测试左侧应为 AI 日报');
     const latest = find('.dispatch');
     assert(latest && find('.subscribe[href="/feed.xml"]') && find('.sketches[href="#pelican-preview"]'), '首页缺少笔记、RSS 或画廊');
     assert(!find('.note-row'), '首页提前加载了笔记目录');
@@ -124,15 +124,48 @@
     checkWidths('项目');
     assert(all('.project-post').every(link => rows.some(row => row.href === link.href)), '项目指到了不存在的笔记');
     assert(find('.repo').href.startsWith('https://github.com/ChengqianHuang/'), '项目仓库地址错误');
+    const news = await (await fetch('/ai-news.json', {cache:'no-cache'})).json();
+    const days = [...new Set(news.map(item => item.date))].sort().reverse();
+    const previews = all('.brief');
+    assert(previews.length === Math.min(3, days.length) && previews.every((a,i) =>
+      a.hash === '#ai-news/' + days[i] && a.querySelector('time').dateTime === days[i]), '首页没有按期展示');
     tab('ai-news').click();
     checkSection('ai-news');
-    await until(() => find('.story'), '动态没有加载');
-    checkWidths('AI 动态');
-    const source = find('.news-sources a[data-series="Google"]');
-    source.click();
-    await until(() => source.hasAttribute('aria-current'), '动态来源没有选中');
-    const stories = all('.story:not([hidden])');
-    assert(stories.length && stories.every(row => row.dataset.source === 'Google' && row.href.startsWith('https://blog.google/')), '来源筛选错误');
+    await until(() => find('.story'), '日报没有加载');
+    checkWidths('AI 日报');
+    const currentDay = () => find('.issue-heading time').dateTime;
+    const currentLinks = () => all('.story').map(link => link.href).join();
+    const expected = (day, source) => news.filter(s => s.date === day && (!source || s.source === source)).map(s => s.url).join();
+    assert(currentDay() === days[0] && !find('.issue-pager [rel=next]'), '首次打开没有显示最新一期');
+    assert(all('.issue-dates a').length === days.length, '日期目录有遗漏或重复');
+    for (const [i, day] of days.entries()) {
+      if (i) find('.issue-pager [rel=prev]').click();
+      await until(() => currentDay() === day, '上一期链接错误');
+      assert(currentLinks() === expected(day) && find('.issue-picker').value === day &&
+        find('.issue-dates [aria-current] time').dateTime === day, '日期和新闻不匹配');
+    }
+    assert(!find('.issue-pager [rel=prev]'), '最早一期仍有上一期链接');
+    find('.issue-pager [rel=next]').click();
+    await until(() => currentDay() === days.at(-2), '下一期链接错误');
+    function choose(selector, value) {
+      const picker = find(selector);
+      picker.value = value;
+      picker.dispatchEvent(new Event('change'));
+    }
+    const sharedDay = days.find(day => news.some(s => s.date === day && s.source === 'Google') &&
+      news.some(s => s.date === day && s.source !== 'Google'));
+    choose('.issue-picker', sharedDay);
+    await until(() => currentDay() === sharedDay, '移动端选择日期错误');
+    choose('.news-source', 'Google');
+    await until(() => currentLinks() === expected(sharedDay, 'Google'), '来源筛选错误');
+    const sharedIssue = frame.contentWindow.location.hash;
+    assert(sharedIssue === '#ai-news/Google/' + sharedDay, '分享链接缺少日期或来源');
+    choose('.news-source', '');
+    await until(() => currentLinks() === expected(sharedDay), '取消来源筛选后没有恢复同一天的新闻');
+    tab('ai-news').click();
+    previews[0].click();
+    checkSection('ai-news');
+    assert(currentDay() === days[0], '首页日报入口没有进入对应日期');
     const [games, manifest] = await Promise.all(['/games.json', '/pelican.json'].map(async path =>
       (await fetch(path, {cache:'no-cache'})).json()));
     function checkGallery(cards, label, ratio) {
@@ -187,10 +220,13 @@
     await until(() => find('.note-series [aria-current]'), '分享的搜索结果没有加载');
     checkSection('notes');
     assert(find('.note-series [aria-current]').dataset.series === series && all('.note-row:not([hidden])').length === 1, '没有恢复专题和搜索');
+    await load('/?issue-test' + sharedIssue);
+    await until(() => find('.story'), '分享的日报没有加载');
+    assert(currentDay() === sharedDay && currentLinks() === expected(sharedDay, 'Google'), '分享链接没有恢复具体日报');
     await load('/#ai-news/OpenAI');
-    await until(() => find('.news-sources [aria-current]'), '动态分享没有加载');
+    await until(() => find('.issue-dates [aria-current]'), '日报分享没有加载');
     checkSection('ai-news');
-    assert(find('.news-sources [aria-current]').dataset.series === 'OpenAI' && find('.story:not([hidden])').dataset.source === 'OpenAI', '动态链接没有恢复来源');
+    assert(find('.news-source').value === 'OpenAI' && find('.story:not([hidden])').dataset.source === 'OpenAI', '旧链接没有恢复来源');
     await load('/index.html#post-list');
     await until(() => find('.note-list .entry'), '旧文章列表地址失效');
     checkSection('notes');
@@ -209,7 +245,7 @@
     await until(() => find('#ownership-experiment'), '旧长文链接无法跳转');
     assert(frame.contentWindow.location.hash === '#ownership-experiment', '旧长文锚点丢失');
     checkWidths('飞书长文');
-    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与窄幅、首屏布局、键盘导航、六个栏目、项目链接、动态来源、专题混排、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
+    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与窄幅、首屏布局、键盘导航、六个栏目、项目链接、日报分期与翻页、来源筛选、专题混排、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

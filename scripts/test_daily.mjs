@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {dailyIssues, issuePath, selectIssue} from '../ai-daily.mjs';
+
+const a = {date:'2026-12-01', source:'A'};
+const b = {date:'2027-01-01', source:'B / C'};
+const c = {date:'2026-12-01', source:'B / C'};
+const d = {date:'2026-12-05', source:'A'};
+const stories = [a,b,c,d];
+const days = dailyIssues(stories);
+assert.deepEqual(days.map(day=>day.items), [[b],[d],[a,c]]);
+assert.deepEqual(dailyIssues(stories, 'A').map(day=>day.items), [[d],[a]]);
+assert.equal(selectIssue(stories, '#ai-news').index, 0);
+assert.equal(selectIssue(stories, '#ai-news/2026-12-05').index, 1);
+assert.equal(selectIssue(stories, '#ai-news/invalid').index, 0);
+assert.deepEqual(selectIssue(stories, '#ai-news/A').issues[0].items, [d]);
+const selected = selectIssue(stories, issuePath(c.date, c.source));
+assert.equal(selected.source, c.source);
+assert.equal(selected.index, 1);
+assert.deepEqual(selected.issues[1].items,[c]);
+assert.deepEqual(dailyIssues([]), []);
+console.log('Daily archive: grouping, order, year boundary, source filters and issue URLs passed.');
