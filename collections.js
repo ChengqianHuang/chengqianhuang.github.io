@@ -1,4 +1,4 @@
-import { dailyIssues, issuePath, selectIssue } from './ai-daily.mjs';
+import { dailyIssues, issuePath, issueTitle, selectIssue } from './ai-daily.mjs?v=2';
 
 // Shared helpers for the homepage directories.
 export function element(tag, className, text) {
@@ -87,19 +87,20 @@ const sourcePicker = controls.querySelector('.news-source');
 const dayPicker = controls.querySelector('.issue-picker');
 const dates = controls.querySelector('.issue-dates');
 const news = document.querySelector('.news-list');
-const dayFormat = new Intl.DateTimeFormat('zh-CN', {
-  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
-});
-const weekday = new Intl.DateTimeFormat('zh-CN', {weekday:'long', timeZone:'UTC'});
 let stories = [];
 
 function storyLink(story) {
   const link = externalLink(story.url, 'story');
   link.dataset.source = story.source;
-  const intro = element('span');
-  intro.append(element('strong', '', story.title), element('span', 'excerpt', story.summary));
-  link.append(element('span', 'story-meta', story.source), intro);
-  return link;
+  const meta = element('span', 'story-meta');
+  const published = story.published || story.date;
+  const time = element('time', '', published.replaceAll('-', '.'));
+  time.dateTime = published;
+  meta.append(element('span', '', story.source + ' ↗'), time);
+  link.append(element('strong', '', story.title), element('span', 'story-summary', story.summary), meta);
+  const item = element('li');
+  item.append(link);
+  return item;
 }
 
 function buildDates(issues, source) {
@@ -138,11 +139,12 @@ export function showNews(hash) {
   const heading = element('h2', 'issue-heading');
   const permalink = element('a');
   permalink.href = issuePath(date, source);
-  const day = new Date(date);
-  const time = element('time', '', dayFormat.format(day));
+  const time = element('time', '', issueTitle(date));
   time.dateTime = date;
   permalink.append(time);
-  heading.append(permalink, element('span', '', weekday.format(day)));
+  heading.append(permalink);
+  const list = element('ol', 'issue-stories');
+  list.append(...items.map(storyLink));
   const pager = element('nav', 'issue-pager');
   pager.setAttribute('aria-label', '翻阅日报');
   for (const [issue, rel, label] of [
@@ -156,8 +158,8 @@ export function showNews(hash) {
     link.title = issue.date;
     pager.append(link);
   }
-  news.replaceChildren(heading, ...items.map(storyLink), pager);
-  document.title = 'AI 日报 · ' + date + (source ? ' · ' + source : '') + ' - Chengqian Huang';
+  news.replaceChildren(heading, list, pager);
+  document.title = issueTitle(date) + (source ? ' · ' + source : '') + ' - Chengqian Huang';
   if (news.getBoundingClientRect().top < 0) {
     news.closest('.directory').scrollIntoView({block:'start', behavior:'instant'});
   }

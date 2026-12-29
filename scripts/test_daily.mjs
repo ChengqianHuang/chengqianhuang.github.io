@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import {dailyIssues, issuePath, selectIssue} from '../ai-daily.mjs';
+import {dailyIssues, issuePath, issueTitle, selectIssue} from '../ai-daily.mjs';
 
-const a = {date:'2026-12-01', source:'A'};
+assert.equal(issueTitle('2026-12-29'), '每日AI要闻-20261229');
+assert.equal(issueTitle('2027-01-01'), '每日AI要闻-20270101');
+const a = {date:'2026-12-01', published:'2026-11-30', source:'A'};
 const b = {date:'2027-01-01', source:'B / C'};
 const c = {date:'2026-12-01', source:'B / C'};
 const d = {date:'2026-12-05', source:'A'};

@@ -1,34 +1,63 @@
 [
   {
+    "date": "2026-12-29",
+    "published": "2026-12-28",
+    "source": "IT之家",
+    "title": "月之暗面开放 Kimi K3.2 Flash API",
+    "summary": "开发者可以在五档推理强度之间切换。官方建议日常任务选 medium 或 high，复杂任务再试 xhigh 或 max。",
+    "url": "https://m.ithome.com/mip/html/1048778.htm"
+  },
+  {
+    "date": "2026-12-29",
+    "published": "2026-12-27",
+    "source": "腾讯混元",
+    "title": "腾讯混元公布机器人操作研究 Hypa",
+    "summary": "研究团队让编程智能体通过五个接口控制机械臂。模拟器不告诉模型物体的准确位置，也不提示任务是否完成，模型得自己看画面判断。",
+    "url": "https://hy.tencent.com/research/hypa?langVersion=zh"
+  },
+  {
+    "date": "2026-12-29",
+    "published": "2026-12-27",
+    "source": "Tom’s Hardware",
+    "title": "黄仁勋谈英伟达的前沿模型计划",
+    "summary": "黄仁勋在 No Priors 访谈中说，英伟达计划开发前沿 AI 模型，方向涵盖语言、机器人、生物学和交通。",
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+  },
+  {
     "date": "2026-12-23",
+    "published": "2026-12-23",
     "source": "OpenAI",
-    "title": "用 GPT-Ada 制作可编辑的三维动画",
+    "title": "OpenAI 展示如何用 GPT-Ada 制作可编辑的三维动画",
     "summary": "这组动画习作保留了三维场景。角色、环境和摄影机运动可以分开修改，文中展示了几种布光和运镜方式。",
     "url": "https://openai.com/index/animating-worlds/"
   },
   {
     "date": "2026-12-21",
+    "published": "2026-12-21",
     "source": "Anthropic",
-    "title": "Claude Opus 5.6 和 Sonnet 5.6 发布",
+    "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
     "summary": "这次更新加强了空间理解。用 Claude 3D Builds 做模型时，可以直接用文字说明哪里要改。",
     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
   },
   {
     "date": "2026-12-21",
+    "published": "2026-12-21",
     "source": "Anthropic",
-    "title": "Claude 对齐训练与评估报告",
-    "summary": "一份介绍怎么训练 Claude 遵循预期的行为准则，另一份讲怎么检验训练结果。",
+    "title": "Anthropic 公开 Claude 的对齐训练与评估方法",
+    "summary": "研究团队分别介绍了如何让模型遵循行为准则，以及如何检验训练结果。",
     "url": "https://www.anthropic.com/research/aligning-claude"
   },
   {
     "date": "2026-12-18",
+    "published": "2026-12-18",
     "source": "OpenAI",
-    "title": "GPT-Live-1.2 支持实时双向视频对话",
+    "title": "OpenAI 推出支持实时双向视频对话的 GPT-Live-1.2",
     "summary": "在 ChatGPT 和 API 里，模型可以一边看你分享的画面，一边听你说话、实时回应。",
     "url": "https://openai.com/index/introducing-gpt-live-1-2/"
   },
   {
     "date": "2026-12-18",
+    "published": "2026-12-18",
     "source": "Google",
     "title": "Google 推出面向高频任务的 Gemini Helium",
     "summary": "Helium 能在多步编程任务中并行调用工具。Google 用一款网页游戏展示了生成耗时和输入量的变化。",
@@ -36,15 +65,17 @@
   },
   {
     "date": "2026-12-11",
+    "published": "2026-12-11",
     "source": "OpenAI",
-    "title": "GPT-6.3 Astra 与 Codex 的持久模式",
+    "title": "OpenAI 发布 GPT-6.3 Astra，为 Codex 加入持久模式",
     "summary": "Codex 和 Responses API 可以给单个任务留出数小时，让模型根据每轮尝试的结果继续调整方案。",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
   },
   {
     "date": "2026-12-03",
+    "published": "2026-12-03",
     "source": "Google",
-    "title": "Gemini API 支持在会话中途更换工具",
+    "title": "Google 允许开发者在 Gemini API 会话中途更换工具",
     "summary": "Interactions API 开放预览。开发者能按需追加工具、修改系统指令，同时保留已有的提示词缓存。",
     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
   }
