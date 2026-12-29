@@ -33,11 +33,9 @@ class Page(HTMLParser):
 
 class PublicationTests(unittest.TestCase):
     def test_coverage(self):
-        entries = []
-        for file in ['notes.json', 'posts.json']:
-            entries.extend(json.loads((ROOT / file).read_text(encoding='utf-8')))
+        entries = json.loads((ROOT / 'posts.json').read_text(encoding='utf-8'))
         entries.sort(key=lambda item: item['date'], reverse=True)
-        paths = ['writing/' + (e.get('id') or e['file']) + '/' for e in entries]
+        paths = ['writing/' + e['file'] + '/' for e in entries]
         items = ElementTree.parse(ROOT / 'feed.xml').findall('channel/item')
         self.assertEqual([x.findtext('link') for x in items], [HOME+p for p in paths])
         self.assertEqual([x.findtext('title') for x in items], [e['title'] for e in entries])

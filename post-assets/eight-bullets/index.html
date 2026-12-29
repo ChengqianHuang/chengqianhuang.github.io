@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时滞行动 · 逐步回放</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; background:#10252c; color:#eef5ef; font:14px/1.5 system-ui; font-variant-numeric:tabular-nums}
+svg {display:block;width:100%;height:205px}
+header,footer,section {display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px}
+header {color:#b6d8d4; font-size:13px}
+strong {display:block;color:white;font:600 17px/1.6 ui-monospace,monospace}
+section {background:#19353d; flex-wrap:wrap}
+button {background:none; color:#fff; font:inherit; border:1px solid #608084; padding:7px 11px;cursor:pointer;border-radius:8px}
+button[aria-pressed=true]{background:#adeddb;color:#10252c;border-color:transparent}
+input {min-width:0; flex:1;accent-color:#ffb466;cursor:pointer;height:30px}
+output {color:#ffce91}
+@media(max-width:460px){header,footer,section{padding:9px;gap:4px}button{font-size:13px;padding:7px 6px}strong{font-size:14px}header{font-size:12px}}
+</style>
+<header>
+<span>关卡时间<strong id="real"></strong></span>
+<span>世界时间<strong id="sim"></strong></span>
+<span>流速<strong id="speed"></strong></span>
+<span>余弹<strong id="left"></strong></span>
+</header>
+<svg viewBox="-104 -96 208 192" role="img" aria-label="俯视图，白色虚线标记初始弹圈，绿色是玩家，橙色是子弹">
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="20" height="20"><path d="M0 20V0H20" fill="none" stroke="#34515a" stroke-width=".8"/></pattern></defs>
+<rect x="-104" y="-96" width="208" height="192" fill="url(#grid)"/>
+<circle r="20" fill="none" stroke="#e9f8f8" stroke-dasharray="2 3"/>
+<circle r="14" fill="#70dfc2" id="player"/>
+<g fill="#ffb466" stroke="#fff1ba" id="points"></g>
+</svg>
+<section><button data-step="480">打空弹匣</button><button data-step="492">向右走 0.1 秒</button><button data-step="540">看惯性</button></section>
+<footer><label for="step">步数</label><input id="step" type="range" min="1" max="600" value="480"><output for="step"></output></footer>
+<script type="module">
+import {record} from './run.mjs';
+const frames = record();
+const get = id => document.getElementById(id);
+const slider = get('step');
+const buttons = document.querySelectorAll('button');
+function display() {
+  const i = slider.valueAsNumber;
+  const f = frames[i-1];
+  get('real').textContent = f.time.toFixed(3)+' s';
+  get('sim').textContent = f.world.toFixed(4)+' s';
+  get('speed').textContent = f.speed.toFixed(3)+'×';
+  get('left').textContent = f.ammo;
+  get('player').setAttribute('cx',f.x-240);
+  get('points').replaceChildren(...f.points.map(([x,y])=>{
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('r',4);
+    dot.setAttribute('cx',x-240);
+    dot.setAttribute('cy',y-360);
+    return dot;
+  }));
+  document.querySelector('output').value = i+' / 600';
+  buttons.forEach(b=>b.setAttribute('aria-pressed', b.dataset.step===slider.value));
+}
+buttons.forEach(b=>b.onclick=()=>{slider.value=b.dataset.step;display()});
+slider.oninput=display;
+display();
+</script>
+</html>
