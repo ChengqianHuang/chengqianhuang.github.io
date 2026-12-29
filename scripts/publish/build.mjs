@@ -1,9 +1,10 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import assert from 'node:assert/strict';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
+import { assembleNews } from './pacific.mjs';
 import { dailyIssues, issuePath, issueTitle } from '../../ai-daily.mjs';
 
 process.chdir(fileURLToPath(new URL('../../', import.meta.url)));
@@ -15,19 +16,9 @@ const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;')
 const join = (rows, fn) => rows.map(fn).join('\n');
 const newest = (a,b) => b.date.localeCompare(a.date);
 const entries = data('posts.json').sort(newest);
-const news = data('ai-news.json');
-const sources = new Set();
-for (const story of news) {
-  for (const value of [story.date, story.published]) {
-    assert(/^\d{4}-\d{2}-\d{2}$/.test(value) &&
-      new Date(value).toISOString().slice(0,10) === value, 'Invalid news date: ' + value);
-  }
-  assert(story.published <= story.date, 'Source postdates issue: ' + story.title);
-  assert([story.title, story.summary, story.source].every(s => typeof s === 'string' && s.trim()));
-  const link = new URL(story.url);
-  assert(link.protocol === 'https:' && !sources.has(link.href), 'Invalid or repeated URL: ' + story.url);
-  sources.add(link.href);
-}
+const news = assembleNews(data('daily/archive.json'), data('daily/sources.json'),
+  readdirSync('daily').filter(name => /^\d.*\.json$/.test(name)).sort().reverse()
+    .map(name => [name.slice(0,-5), data('daily/'+name)]));
 const issues = dailyIssues(news);
 const home = read('index.html');
 const paths = new Set();
@@ -42,6 +33,8 @@ function emit(file, content) {
   mkdirSync(dirname(file), {recursive:true});
   writeFileSync(file, content);
 }
+
+emit('ai-news.json', JSON.stringify(news, null, 2)+'\n');
 
 // Code blocks are highlighted once at publication. Markdown is reviewed repository content.
 const md = new Marked({renderer: {

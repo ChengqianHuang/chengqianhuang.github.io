@@ -8,7 +8,7 @@
 
 | 栏目 | 链接 | 内容来源 |
 | --- | --- | --- |
-| AI 日报 | `/#ai-news` | `ai-news.json` |
+| AI 日报 | `/#ai-news` | `daily/` |
 | 鹈鹕测试 | `/#pelican-preview` | [提交说明](PELICAN.md) |
 | 笔记 | `/#notes` | `posts.json` |
 | 项目 | `/#projects` | `projects.json` |
@@ -67,16 +67,16 @@ npm run build --prefix scripts/publish
 npm run check --prefix scripts/publish
 ```
 
-编辑 `posts.json`、`posts/*.md`、`ai-news.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。发布后保留 file 以维持旧链接。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
+编辑 `posts.json`、`posts/*.md`、`daily/*.json` 后，一起提交更新的 `index.html`、`writing/`、`feed.xml` 和 `sitemap.xml`。首页仅替换 journal 注释之间的内容。发布后保留 file 以维持旧链接。Markdown 可包含原始 HTML，只合并经过审核的稿件。更新游戏、项目或鹈鹕索引无需重新生成笔记。
 
 ## 项目与 AI 日报
 
-首页展示最近三期日报，每期列出首条新闻的标题和当期总条数，最新一期附首条摘要。两个完整列表只在首次打开对应栏目时读取，内容由仓库维护。访客无需访问 GitHub API 或新闻网站就能浏览列表。
+首页列出最近三期的标题和条数，正文按文件顺序自动编号。访客不需要访问 GitHub API。
 
 - 在 [projects.json](projects.json) 按展示顺序填写公开仓库名 `repo` 和简短介绍 `summary`。图标放在 `project-icons/<repo>.svg`。可选的 `post` 对应 [posts.json](posts.json) 中的 `file`。
-- 首页和正文统一使用「每日AI要闻-YYYYMMDD」。在 [ai-news.json](ai-news.json) 每条填写北京时间出刊日 `date`、原文日期 `published`（均为 YYYY-MM-DD）、来源 `source`、中文标题 `title`、简短摘要 `summary` 和原文 HTTPS 链接 `url`。例如 12 月 29 日收录前一天的新闻时，填 `date: 2026-12-29` 和 `published: 2026-12-28`。
-- 一天一期，正文按文件顺序自动编号。标题直接写谁做了什么，不加序号。优先引用官方原文，收录报道时写明媒体名称。同一事件只收一次，没有可靠消息就跳过。首页显示最近三期的标题和条数。
 - `/#ai-news` 打开最新一期，`/#ai-news/2026-12-18` 打开指定日期。按日期翻阅整期，点击任一条可查看原文。
+- 每天洛杉矶时间 00:05 采集刚结束的自然日。标题「每日AI要闻-YYYYMMDD」使用新闻所属的美西日期。夏令时按洛杉矶当地日历计算。看[采集与发布规则](daily/README.md)。
+- `daily/archive.json` 保存迁移前的历史记录。`ai-news.json` 和首页由构建脚本生成，不直接编辑。
 
 ## 架构
 

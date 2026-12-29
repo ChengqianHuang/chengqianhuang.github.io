@@ -1,0 +1,47 @@
+name: Prepare AI daily
+on:
+  push:
+    branches: ['ai-daily/*']
+    paths: ['daily/20??-??-??.json']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.actor == github.repository_owner && github.event.created == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Accept only a new issue based on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          day=${GITHUB_REF_NAME#ai-daily/}
+          [[ "$day" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
+          git fetch --depth=1 origin main
+          test "$(git rev-parse HEAD^)" = "$(git rev-parse FETCH_HEAD)"
+          file="daily/$day.json"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$file"
+          test "$(git diff --name-only --diff-filter=A HEAD^ HEAD)" = "$file"
+          test -f "$file" && test ! -L "$file"
+          test "$(wc -c < "$file")" -le 20000
+          test "$day" = "$(node --input-type=module -e "import {lastClosedDay} from './scripts/publish/pacific.mjs'; console.log(lastClosedDay())")"
+      - run: npm ci --prefix scripts/publish --ignore-scripts
+      - run: node scripts/test_daily.mjs
+      - run: npm run build --prefix scripts/publish
+      - run: npm run check --prefix scripts/publish
+      - name: Commit only the two generated files to the issue branch
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- . ':!ai-news.json' ':!index.html'
+          git add -- ai-news.json index.html
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Build ${GITHUB_REF_NAME#ai-daily/} AI digest"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

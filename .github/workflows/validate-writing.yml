@@ -1,7 +1,7 @@
 name: Check published notes
 on:
   pull_request:
-    paths: ['index.html', 'notes.json', 'posts.json', 'posts/**', 'ai-news.json', 'ai-daily.mjs', 'scripts/test_daily.mjs', 'writing/**', 'scripts/publish/**', 'feed.xml', 'sitemap.xml', '.github/workflows/validate-writing.yml']
+    paths: ['index.html', 'daily/**', 'posts.json', 'posts/**', 'ai-news.json', 'ai-daily.mjs', 'scripts/test_daily.mjs', 'writing/**', 'scripts/publish/**', 'feed.xml', 'sitemap.xml', '.github/workflows/validate-writing.yml']
 permissions:
   contents: read
 jobs:
