@@ -55,33 +55,6 @@ function externalLink(href, className, text) {
   return link;
 }
 
-export async function loadProjects() {
-  const list = document.querySelector('.project-list');
-  const projects = await readIndex('projects.json');
-  const rows = projects.map(project => {
-    const item = element('article', 'project');
-    const icon = element('img');
-    icon.src = 'project-icons/' + encodeURIComponent(project.repo) + '.svg';
-    icon.alt = '';
-    icon.width = icon.height = 56;
-    const intro = element('div');
-    const heading = element('h2');
-    const repo = externalLink('https://github.com/ChengqianHuang/' + encodeURIComponent(project.repo), 'repo', project.repo);
-    heading.append(repo);
-    intro.append(heading, element('p', '', project.summary));
-    if (project.post) {
-      const post = element('a', 'project-post', '开发笔记 →');
-      post.href = '/writing/' + encodeURIComponent(project.post) + '/';
-      post.setAttribute('aria-label', project.repo + ' 开发笔记');
-      intro.append(post);
-    }
-    item.append(icon, intro);
-    return item;
-  });
-  list.replaceChildren(...rows);
-  list.setAttribute('aria-busy', 'false');
-}
-
 const controls = document.querySelector('.issue-controls');
 const dayPicker = controls.querySelector('.issue-picker');
 const dates = controls.querySelector('.issue-dates');

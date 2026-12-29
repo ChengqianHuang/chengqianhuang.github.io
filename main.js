@@ -1,6 +1,6 @@
 import { initHarbor } from './harbor.js?v=2';
-import { loadProjects, loadNews, showNews } from './collections.js?v=5';
-import { loadNotes, showNotes } from './notes.js?v=9';
+import { loadNews, showNews } from './collections.js?v=6';
+import { loadNotes, showNotes } from './notes.js?v=10';
 
 const nav = document.querySelector('.sections');
 const tabs = [...nav.querySelectorAll('a')];
@@ -13,7 +13,6 @@ let hoverTimer;
 // Start the catalog and gallery only when their section is actually visited.
 const loaders = new Map([
   ['#notes', loadNotes],
-  ['#projects', loadProjects],
   ['#ai-news', loadNews],
   ['#arcade', () => import('./games.js?v=4')],
   ['#pelican-preview', () => import('./pelican.js?v=1.1.6')],
@@ -31,6 +30,9 @@ function hover(tab) {
 }
 
 function showSection() {
+  if (location.hash === '#projects') {
+    history.replaceState(history.state, '', '#notes/' + encodeURIComponent('Agent 开发'));
+  }
   const hash = location.hash;
   let section = hash.split('?')[0];
   if (hash === '#post-list' || hash.startsWith('#note-') || hash.startsWith('#notes/')) {
