@@ -2,7 +2,7 @@ name: Prepare AI daily
 on:
   push:
     branches: ['ai-daily/*']
-    paths: ['daily/20??-??-??.json']
+    paths: ['daily/*.json']
 permissions:
   contents: write
 jobs:
