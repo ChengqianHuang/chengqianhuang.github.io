@@ -1,0 +1,23 @@
+[
+  {
+    "published": "2026-12-29",
+    "source": "字节跳动 Seed",
+    "title": "字节跳动向受邀企业开放 SeedWorld 1.0 预览版",
+    "summary": "开发者可以用程序控制场景布局、物体运动、镜头视角和事件逻辑，模型还能同步生成声音。目前仅受邀企业合作伙伴可用，其他用户可申请加入候补名单。",
+    "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch"
+  },
+  {
+    "published": "2026-12-29",
+    "source": "AWS",
+    "title": "AWS 演示如何让无人值守的编程智能体访问 Bedrock",
+    "summary": "示例中的 Claude Code 用独立的机器身份换取短期令牌，无需人工登录。只有 AgentCore 网关持有模型调用权限，停用对应的 OAuth 客户端后，已签发的令牌仍需等到过期。",
+    "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+  },
+  {
+    "published": "2026-12-29",
+    "source": "AWS",
+    "title": "AWS 公开供工程师和智能体检索的 AI 组件目录设计",
+    "summary": "团队可以按任务意图查找已有的提示词和处理流程，并在复用前查看安全审查状态和测试覆盖率。目录根据实际使用情况和结果调整排序。",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+  }
+]
