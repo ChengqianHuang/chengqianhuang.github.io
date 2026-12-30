@@ -1,14 +1,19 @@
-import { initHarbor } from './harbor.js?v=2';
+import { initHarbor } from './harbor.js?v=3';
+import { initHero } from './hero.js?v=1';
 import { loadNews, showNews } from './collections.js?v=6';
 import { loadNotes, showNotes } from './notes.js?v=10';
 
 const nav = document.querySelector('.sections');
 const tabs = [...nav.querySelectorAll('a')];
-const landing = document.querySelector('.landing');
+const hero = document.querySelector('.hero');
 const brand = document.querySelector('.brand');
 const ride = initHarbor(nav);
+initHero(hero);
+// 首页不滚动，向下的手势直接进入第一个内容栏目。
+const SCROLL_TARGET = '#notes';
 let active = null;
 let hoverTimer;
+let lock = 0;
 
 // Start the catalog and gallery only when their section is actually visited.
 const loaders = new Map([
@@ -45,7 +50,7 @@ function showSection() {
     clearHover();
     active = next;
     document.body.classList.toggle('entered', Boolean(active));
-    landing.hidden = Boolean(active);
+    hero.hidden = Boolean(active);
     tabs.forEach(tab => {
       tab.setAttribute('aria-expanded', String(tab === active));
       document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== active;
@@ -69,11 +74,13 @@ function showSection() {
 }
 
 function navigate(hash) {
+  // Momentum from the gesture that opened a page must not close or reopen it.
+  lock = performance.now() + 700;
   if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
   showSection();
 }
 
-for (const link of [...tabs, ...landing.querySelectorAll('a[href^="#"]'), brand, document.querySelector('.home-back')]) {
+for (const link of [...tabs, ...hero.querySelectorAll('a[href^="#"]'), brand, document.querySelector('.home-back')]) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -114,6 +121,39 @@ document.addEventListener('keydown', event => {
     navigate('');
     brand.focus({ preventScroll: true });
   }
+});
+
+// 首页是一屏的封面：向下的滚轮、上滑或翻页键进入栏目页。
+function canEnter() {
+  return !active && performance.now() > lock && !document.querySelector('dialog[open]');
+}
+let wheelTotal = 0, wheelTimer;
+addEventListener('wheel', event => {
+  if (!canEnter() || event.ctrlKey) return;
+  if (event.deltaY <= 0) { wheelTotal = 0; return; }
+  wheelTotal += event.deltaY;
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelTotal = 0; }, 250);
+  if (wheelTotal > 90) navigate(SCROLL_TARGET);
+}, { passive: true });
+
+let touchStart = null;
+addEventListener('touchstart', event => {
+  touchStart = canEnter() ? event.touches[0].clientY : null;
+}, { passive: true });
+addEventListener('touchend', event => {
+  if (touchStart === null) return;
+  const travel = touchStart - event.changedTouches[0].clientY;
+  touchStart = null;
+  if (travel > 70) navigate(SCROLL_TARGET);
+}, { passive: true });
+
+document.addEventListener('keydown', event => {
+  if (!canEnter() || !['PageDown', 'ArrowDown', 'End', ' '].includes(event.key)) return;
+  const focused = document.activeElement;
+  if (focused && focused !== document.body && focused.closest('a, button, input, select, textarea')) return;
+  event.preventDefault();
+  navigate(SCROLL_TARGET);
 });
 
 const clock = document.querySelector('.clock time');

@@ -8,7 +8,7 @@
   --lane: #576e76;
   --ease: cubic-bezier(.2, .74, .22, 1);
   --scene: clamp(175px, 20vw, 302px);
-  --compact: clamp(74px, 9.6vw, 103px);
+  --stage: clamp(240px, 30vw, 420px);
   --content: min(86%, 1220px);
   --outer: var(--content);
   scroll-behavior: auto;
@@ -56,13 +56,14 @@ body:not(.entered) .home-back { display: none; }
 .sun { color: #ffac74; }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
-/* Fade to a separately composed panorama without stretching the landmarks. */
+/* The section page reveals a taller panorama in place. Both bitmaps keep their own
+   composition, so nothing is stretched and the reveal never repaints. */
 .panorama { position: relative; height: var(--scene); transition: height .58s var(--ease); }
-.sky { position: absolute; inset: 0; overflow: hidden; transition: opacity .4s; }
+.sky { position: absolute; inset: 0; overflow: hidden; }
 .panorama canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-.sky canvas { position: absolute; bottom: 0; height: var(--scene); }
-.sky .sky-compact { height: var(--compact); opacity: 0; transition: opacity .15s; }
-.entered .sky-compact { opacity: 1; transition: opacity .28s .24s; }
+.sky canvas { position: absolute; bottom: 0; left: 0; }
+.sky .sky-home { height: var(--scene); transition: opacity .3s; }
+.sky .sky-stage { height: var(--stage); opacity: 0; transition: opacity .3s; }
 .sky::after {
   content: "";
   position: absolute;
@@ -125,8 +126,9 @@ body:not(.entered) .home-back { display: none; }
 .sections a:is([aria-expanded="true"], .target, :focus-visible) { color: var(--accent); }
 .sections a:is([aria-expanded="true"], .target, :focus-visible)::after { opacity: 1; transform: scaleX(1); }
 .sections:has(.target) a[aria-expanded="true"]:not(.target)::after { opacity: 0; }
-.entered .panorama { height: var(--compact); }
-.entered .sky { opacity: .58; }
+.entered .panorama { height: var(--stage); }
+.entered .sky-home { opacity: 0; }
+.entered .sky-stage { opacity: 1; }
 .entered .rider { width: clamp(54px, 7.6vw, 77px); }
 .entered .sections { padding-block: 10px 25px; }
 .entered .sections a { font-size: clamp(16px, 2.65vw, 27px); font-weight: 600; color: var(--fg-muted); }
@@ -138,44 +140,30 @@ body:not(.entered) .home-back { display: none; }
 .clock svg { width: 15px; height: 15px; }
 footer { color:var(--fg-muted); border-top:1px solid var(--border); gap:20px; font-size:13px; padding:24px 0 32px; margin-top:42px; }
 footer .hint { margin-left:auto; letter-spacing:.1em; }
-.landing {
-  width:var(--content);
-  margin-inline:auto;
-  display:grid;
-  grid-template-columns:minmax(0, 1.9fr) minmax(275px, 1fr);
-  gap:clamp(44px, 6vw, 94px);
+/* The home page is a single screen: panorama, section links and the hero animation. */
+body:not(.entered) { display: flex; flex-direction: column; height: 100svh; overflow: hidden; }
+body:not(.entered) main { flex: 1; min-height: 0; display: flex; }
+body:not(.entered) footer { display: none; }
+main > .hero { position: relative; flex: 1; min-height: 0; width: 100%; margin: 0; overflow: hidden; animation: none; }
+.hero canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.hero-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 2.6svh, 28px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg-muted);
+  font-size: 13px;
+  white-space: nowrap;
 }
-.column-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-top: 2px solid var(--fg);
-  border-bottom: 1px solid var(--border);
-  min-height:54px;
-  margin-bottom:2px;
-}
-.column-head h2 { margin:0; font-size:17px; font-weight:650; color:var(--fg); }
-.column-head :is(a,span), .browse { display:flex; align-items:center; min-height:44px; color:var(--accent); font-size:13px; }
-.column-head a:hover, .browse:hover, .sketches:hover span { text-decoration:underline; text-underline-offset:4px; }
-.dispatch, .brief { display:block; padding:20px 0; border-bottom:1px solid var(--border); }
-.dispatch div { display:flex; align-items:center; gap:14px; font-size:13px; color:var(--accent); font-weight:500; }
-.dispatch time { font: 12px/1.6 ui-monospace, Menlo, monospace; color:var(--fg-muted); }
-.dispatch h3 { margin:5px 0 4px; font-size:clamp(19px,1.65vw,23px); line-height:1.5; letter-spacing:-.02em; }
-.dispatch p { font-size:15px; line-height:1.8; margin:0; color:var(--fg-muted); }
-.browse { margin-top:8px; width:fit-content; }
-.brief { display:flex; align-items:center; gap:8px; padding:17px 0; }
-.brief time { font-size:clamp(15px, 1.5vw, 17px); font-weight:600; font-variant-numeric:tabular-nums; }
-.brief span { margin-left:auto; font-size:13px; color:var(--fg-muted); white-space:nowrap; }
-.brief::after { content:"→"; color:var(--accent); }
-.brief:hover time { text-decoration:underline; text-underline-offset:4px; }
-.sketches { display:block; margin-top:36px; }
-.triptych { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:6px; margin-top:16px; }
-.triptych img { width:100%; aspect-ratio:4 / 3; object-fit:contain; background:#f6f5f1; border-radius:5px; }
-@media (max-width: 800px) {
-  .landing { grid-template-columns:minmax(0,1fr); gap:24px; }
-  .dispatch, .brief { padding:15px 0; }
-  .dispatch p { font-size:14px; }
-}
+.hero-hint:hover { color: var(--accent); }
+
 @media (max-width: 600px) {
   .clock { display:none; }
   .subscribe { margin-left:auto; }
@@ -228,7 +216,7 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
 #arcade .game-cover img[src*=".svg"] { object-position: 50% 22%; }
 
 @media (max-width: 700px) {
-  :root { --content: 90%; --outer: 90%; --scene: clamp(162px, 42vw, 220px); }
+  :root { --content: 90%; --outer: 90%; --scene: clamp(162px, 42vw, 220px); --stage: clamp(220px, 58vw, 320px); }
   .mast { height: 60px; gap: 12px; }
   .github, .home-back { font-size: 12px; }
   #theme-toggle { margin-left: -9px; }
@@ -248,7 +236,7 @@ main > section { scroll-margin-top: 290px; width: var(--content); margin: 0 auto
   .rider { width: 62px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  :root { --scene: 39svh; }
+  :root { --scene: 39svh; --stage: 56svh; }
   .mast { height: 48px; }
   .sections { padding-block: 8px 16px; }
   .rider { width: min(20svh, 88px); }

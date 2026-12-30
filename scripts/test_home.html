@@ -24,9 +24,9 @@
     }
   }
   function checkSection(id) {
-    const panels = all('main > section:not([hidden])');
+    const panels = all('main > section[id]:not([hidden])');
     const active = all('.sections [aria-expanded="true"]');
-    assert(find('.landing').hidden === Boolean(id), '首页状态错误');
+    assert(find('.hero').hidden === Boolean(id), '首页状态错误');
     assert(panels.length === (id ? 1 : 0) && active.length === panels.length, '栏目数量错误');
     if (id) assert(panels[0].id === id && active[0].hash === '#' + id, '选中状态与内容不一致');
   }
@@ -35,7 +35,7 @@
     await until(() => find('.sections [aria-expanded]'), '导航未就绪');
     checkSection();
     const panoramas = all('.sky canvas');
-    assert(panoramas.length === 2 && panoramas[0].height > panoramas[1].height, '全景与窄幅画布尺寸不符');
+    assert(panoramas.length === 2 && panoramas[1].height > panoramas[0].height, '首页全景与栏目全景尺寸不符');
     function skyColor(canvas) {
       // Sample clear sky, away from the city and water.
       const context = canvas.getContext('2d');
@@ -72,16 +72,19 @@
     assert(frame.contentDocument.activeElement === tab('pelican-preview'), 'AI 日报右侧应为鹈鹕测试');
     tab('pelican-preview').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     assert(frame.contentDocument.activeElement === tab('ai-news'), '鹈鹕测试左侧应为 AI 日报');
-    const latest = find('.dispatch');
-    assert(latest && find('.subscribe[href="/feed.xml"]') && find('.sketches[href="#pelican-preview"]'), '首页缺少笔记、RSS 或画廊');
+    const hint = find('.hero-hint');
+    const stage = find('.hero canvas');
+    assert(hint && find('.subscribe[href="/feed.xml"]') && stage.width > 0 && stage.height > 0, '首页缺少动画、RSS 或下滑入口');
+    const homeRoot = frame.contentDocument.documentElement;
+    assert(homeRoot.scrollHeight <= homeRoot.clientHeight + 1, '首页不应该出现滚动');
     assert(!find('.note-row'), '首页提前加载了笔记目录');
-    find('.browse').click();
+    frame.contentWindow.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
     checkSection('notes');
+    await until(() => find('.note-list .entry'), '笔记目录未就绪');
     await until(() => find('.note-list .entry'), '笔记目录未就绪');
     const rows = all('.note-list .note-row');
     const dates = rows.map(row => row.querySelector('time').dateTime);
     assert(dates.every((date, i) => !i || dates[i-1] >= date), '笔记没有按日期排序');
-    assert(latest.querySelector('h3').textContent === rows[0].querySelector('.note-title').textContent, '首页最新笔记与目录不一致');
     assert(rows.every(row => row.matches('a[href^="/writing/"]')), '笔记应直接打开正文');
     const series = find('#note-dsh-lark').dataset.series;
     const filter = all('.note-series a').find(link => link.dataset.series === series);
@@ -122,10 +125,6 @@
     const news = await (await fetch('/ai-news.json', {cache:'no-cache'})).json();
     const days = [...new Set(news.map(item => item.date))].sort().reverse();
     const issueName = date => '每日AI要闻-' + date.replaceAll('-', '');
-    const previews = all('.brief');
-    assert(previews.length === Math.min(3, days.length) && previews.every((a,i) =>
-      a.hash === '#ai-news/' + days[i] && a.querySelector('time').dateTime === days[i] &&
-      a.querySelector('time').textContent === issueName(days[i])), '首页没有按期展示');
     tab('ai-news').click();
     checkSection('ai-news');
     await until(() => find('.story'), '日报没有加载');
@@ -159,10 +158,6 @@
     await until(() => currentDay() === sharedDay, '移动端选择日期错误');
     const sharedIssue = frame.contentWindow.location.hash;
     assert(sharedIssue === '#ai-news/' + sharedDay, '分享链接应只包含日期');
-    tab('ai-news').click();
-    previews[0].click();
-    checkSection('ai-news');
-    assert(currentDay() === days[0], '首页日报入口没有进入对应日期');
     const [games, manifest] = await Promise.all(['/games.json', '/pelican.json'].map(async path =>
       (await fetch(path, {cache:'no-cache'})).json()));
     function checkGallery(cards, label, ratio) {
@@ -266,7 +261,7 @@
     checkWidths('鹈鹕画廊笔记');
     await load('/writing/');
     const pages = all('.archive-item');
-    assert(pages.length === rows.length && pages[0].href === latest.href, '存档与首页条目不一致');
+    assert(pages.length === rows.length && pages[0].href === rows[0].href, '存档与笔记目录不一致');
     checkWidths('存档');
     await load('/writing/shenzhen/');
     assert(find('article h1') && find('iframe[data-demo="shenzhen"]'), '深圳湾演示缺失');

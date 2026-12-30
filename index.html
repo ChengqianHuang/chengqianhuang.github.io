@@ -43,8 +43,8 @@
 
   <div class="panorama" aria-hidden="true">
     <div class="sky">
-      <canvas></canvas>
-      <canvas class="sky-compact"></canvas>
+      <canvas class="sky-home"></canvas>
+      <canvas class="sky-stage"></canvas>
     </div>
     <div class="promenade"></div>
     <div class="rider"><canvas width="66" height="54"></canvas></div>
@@ -58,51 +58,10 @@
   </nav>
 
   <main>
-    <div class="landing">
-      <!-- journal:start -->
-      <div class="journal">
-        <div class="column-head"><h2>最近的笔记</h2><a href="/writing/">按月存档 ↗</a></div>
-        <a class="dispatch" href="/writing/shenzhen/">
-          <div><time datetime="2026-12-28">2026.12.28</time><span>建站手记</span></div>
-          <h3>把深圳湾画进 76 像素高的导航栏</h3><p>同一条天际线，压扁后摩天轮会变形，重画时又得减掉十二根桥索。调整画幅高度，看看楼、桥和水里的倒影各自怎么算。</p>
-        </a>
-        <a class="dispatch" href="/writing/ghost-lap/">
-          <div><time datetime="2026-12-24">2026.12.24</time><span>游戏开发</span></div>
-          <h3>一圈只存 343 个位置，幽灵车能跟多准？</h3><p>拿 2,049 个物理步逐一对照回放。存档大小不变，最大位置误差从 2.40 米降到 1.70 厘米。再把采样频率减半，结果会怎样？</p>
-        </a>
-        <a class="dispatch" href="/writing/eight-bullets/">
-          <div><time datetime="2026-12-24">2026.12.24</time><span>游戏开发</span></div>
-          <h3>子弹停在枪口，手枪为什么还能连开八次？</h3><p>用第一关的引擎逐步回放八次扣扳机。向右走 0.1 秒再松手，子弹有将近一半的路程是在松手以后走完的。</p>
-        </a>
-        <a class="dispatch" href="/writing/same-pelican/">
-          <div><time datetime="2026-12-24">2026.12.24</time><span>建站手记</span></div>
-          <h3>鹈鹕一放大就换了只脚，问题出在第二个 img</h3><p>核对 SVG 地址只能排除拿错文件。沿着一次点击查到弹窗，再用浏览器检查节点复用、图片归位和多余的属性写入。</p>
-        </a>
-        <a class="dispatch" href="/writing/dsh-lark/">
-          <div><time datetime="2026-10-18">2026.10.18</time><span>Agent 开发</span></div>
-          <h3>dsh-lark 的消息、审批和文件投递</h3><p>飞书和网页同时使用一个助手，为什么会拿到另一轮的回答？用两次对照实验追踪消息归属，再看审批、取消和文件投递。</p>
-        </a>
-        <a class="browse" href="#notes">全部笔记与专题 →</a>
-      </div>
-      <aside>
-        <div class="column-head"><h2>AI 日报</h2><a href="#ai-news">全部日报 →</a></div>
-        <a class="brief" href="#ai-news/2026-12-30">
-          <time datetime="2026-12-30">每日AI要闻-20261230</time><span>6 条</span>
-        </a>
-        <a class="brief" href="#ai-news/2026-12-29">
-          <time datetime="2026-12-29">每日AI要闻-20261229</time><span>3 条</span>
-        </a>
-        <a class="brief" href="#ai-news/2026-12-28">
-          <time datetime="2026-12-28">每日AI要闻-20261228</time><span>3 条</span>
-        </a>
-        <a class="sketches" href="#pelican-preview"><div class="column-head"><h2>鹈鹕测试</h2><span>打开画廊 →</span></div>
-          <div class="triptych"><img loading="lazy" src="/pelican-assets/gemini-hydrogen-medium-antigravity-2026-12-24-animated-01-poster.svg" alt="Gemini Hydrogen (Medium) / Antigravity">
-<img loading="lazy" src="/pelican-assets/qwen4-max-workbuddy-2026-12-24-animated-01-poster.svg" alt="Qwen4-Max / WorkBuddy">
-<img loading="lazy" src="/pelican-assets/gemini-helium-medium-antigravity-2026-12-24-animated-01-poster.svg" alt="Gemini Helium (Medium) / Antigravity"></div>
-        </a>
-      </aside>
-      <!-- journal:end -->
-    </div>
+    <section class="hero" aria-label="首页动画">
+      <canvas aria-hidden="true"></canvas>
+      <a class="hero-hint" href="#notes">下滑查看笔记</a>
+    </section>
 
     <section id="ai-news" aria-label="AI 日报" hidden>
       <div class="directory">
@@ -145,7 +104,7 @@
       <a href="/writing/">笔记存档</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/ChengqianHuang/chengqianhuang.github.io/issues">报个错 ↗</a>
     </section>
     <noscript>
-      <style>.sections, .panorama, .clock, #theme-toggle { display: none; }</style>
+      <style>.sections, .panorama, .clock, #theme-toggle, .hero { display: none; }</style>
       <p><a href="/writing/">笔记存档</a> · <a href="/feed.xml">RSS</a> · <a href="/games.html">小游戏</a> · <a href="/about.html">关于</a></p>
     </noscript>
   </main>
@@ -167,7 +126,7 @@
   <button id="back-to-top" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
 
   <script src="theme.js?v=2"></script>
-  <script type="module" src="main.js?v=15"></script>
+  <script type="module" src="main.js?v=16"></script>
   <script src="easter-egg.js"></script>
   <script src="scroll.js?v=3"></script>
 </body>
