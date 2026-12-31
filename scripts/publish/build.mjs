@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
 import { assembleNews } from './pacific.mjs';
-import { dailyIssues, issuePath, issueTitle } from '../../ai-daily.mjs';
 
 process.chdir(fileURLToPath(new URL('../../', import.meta.url)));
 const origin = 'https://chengqianhuang.github.io';
@@ -19,7 +18,6 @@ const entries = data('posts.json').sort(newest);
 const news = assembleNews(data('daily/archive.json'), data('daily/sources.json'),
   readdirSync('daily').filter(name => /^\d.*\.json$/.test(name)).sort().reverse()
     .map(name => [name.slice(0,-5), data('daily/'+name)]));
-const issues = dailyIssues(news);
 const home = read('index.html');
 const paths = new Set();
 const url = entry => '/writing/' + entry.file + '/';
@@ -143,37 +141,5 @@ ${join(['/','/writing/',...paths,'/games.html','/pelican.html','/about.html'],pa
 </urlset>
 `);
 
-// Keep the illustrated gallery link independent of the order of new submissions.
-const illustrations = [
-  'gemini-hydrogen-medium-antigravity-2026-12-24-animated-01',
-  'qwen4-max-workbuddy-2026-12-24-animated-01',
-  'gemini-helium-medium-antigravity-2026-12-24-animated-01'
-];
-const journal = `<!-- journal:start -->
-      <div class="journal">
-        <div class="column-head"><h2>最近的笔记</h2><a href="/writing/">按月存档 ↗</a></div>
-${join(entries.slice(0,5), e=>`        <a class="dispatch" href="${url(e)}">
-          <div>${date(e)}<span>${esc(e.series || '随笔')}</span></div>
-          <h3>${esc(e.title)}</h3><p>${esc(e.summary || '')}</p>
-        </a>`)}
-        <a class="browse" href="#notes">全部笔记与专题 →</a>
-      </div>
-      <aside>
-        <div class="column-head"><h2>AI 日报</h2><a href="#ai-news">全部日报 →</a></div>
-${join(issues.slice(0,3), issue => `        <a class="brief" href="${issuePath(issue.date)}">
-          <time datetime="${issue.date}">${issueTitle(issue.date)}</time><span>${issue.items.length} 条</span>
-        </a>`)}
-        <a class="sketches" href="#pelican-preview"><div class="column-head"><h2>鹈鹕测试</h2><span>打开画廊 →</span></div>
-          <div class="triptych">${join(illustrations,id=>{
-            const e=data('pelican-results/'+id+'.json');
-            assert(existsSync(e.poster.path));
-            return '<img loading="lazy" src="/'+esc(e.poster.path)+'" alt="'+esc(e.model.name)+' / '+esc(e.harness.name)+'">';
-          })}</div>
-        </a>
-      </aside>
-      <!-- journal:end -->`;
-const markers=/<!-- journal:start -->[\s\S]*?<!-- journal:end -->/;
-assert(markers.test(home));
-emit('index.html', home.replace(markers,()=>journal));
 if (changes.length && process.argv.includes('--check')) throw Error('Run npm run build --prefix scripts/publish: '+changes.join(', '));
 console.log(entries.length+' notes, '+changes.length+' files updated.');
