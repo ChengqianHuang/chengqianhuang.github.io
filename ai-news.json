@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-30",
+    "published": "2026-12-30",
+    "source": "Meta、AMD",
+    "title": "Meta 与 AMD 公布用 TLX 加速 Muse Spark Open 解码的实测结果",
+    "summary": "在 8 张 AMD MI350X 上运行 MXFP4 版 Muse Spark Open 时，团队按批量切换算子融合策略。批量为 1 至 8 时，第 1 至 60 层每层在每张卡上只启动一次解码内核。批量更大时，改为分别融合注意力输入、专家计算等环节。两家团队以原版 SGLang 1.0.0 为基线，采用 TP8、EP8，输入约 8K、输出约 1K token，取三次运行的中位数。批量为 1 时，每个输出 token 耗时从 9.34 降至 3.59 毫秒，批量为 64 时从 25.38 降至 20.47 毫秒。小批量收益更大，长文本生成仍可能因浮点累加顺序改变而出现差异。",
+    "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/"
+  },
+  {
+    "date": "2026-12-30",
+    "published": "2026-12-30",
+    "source": "Qwen Code",
+    "title": "Qwen Code 0.35.1 调整 SDK 默认审批模式和本地读取权限",
+    "summary": "TypeScript 和 Python SDK 通过 stream-JSON 启动会话时，在支持该功能的 CLI 上默认采用 Ask Permissions。需要批准的调用交给宿主处理，宿主没注册权限回调就会拒绝。接入无人值守任务的开发者升级前应检查回调，嵌入式 MCP 工具也遵循这套规则。显式指定的 SDK 模式、命令行参数或 tools.approvalMode 设置优先。继续使用 Auto 时，常规本地读取、搜索、列目录和可识别的只读命令可跳过弹窗和模型分类，范围包括工作区外。读取权限不授予写入权限，受保护的外部目标仍需人工确认。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1"
+  },
+  {
+    "date": "2026-12-30",
+    "published": "2026-12-30",
+    "source": "Google",
+    "title": "Gemini CLI 夜版修复无人值守任务退出计划模式时权限放宽的问题",
+    "summary": "在受信任的工作区里，旧版非交互会话退出计划模式时可能自动切换到 YOLO，导致原本需要拦截的命令执行或文件写入无需确认。新版在创建会话时记录启动审批模式，退出计划时按该模式和当前信任策略恢复权限。如果启动时就指定了只读计划模式，提交计划后仍保持只读，执行阶段需要另行授权。显式启用 YOLO 的任务仍按配置运行。这次修复进入 0.76.0 夜版，固定使用稳定版的 CI 环境应单独核对所装版本。",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb"
+  },
+  {
+    "date": "2026-12-30",
+    "published": "2026-12-30",
+    "source": "llama.cpp",
+    "title": "llama.cpp 预览版为混元 HY4 Flash 接入 DFly2 推测解码",
+    "summary": "b13841 可直接搭配 AngelSlim 的 DFly2 草稿文件，复用主模型的词嵌入、输出层和部分注意力数据。每个并发请求独立保存候选块，验证时可以各自丢弃未通过的后缀，临时块不占用主模型 KV 缓存。默认每轮提出 5 个候选，当前测试文件最多支持 7 个。贡献者用 RTX PRO 6000 Blackwell 跑四路并发，每路生成 64 个 token，预热后三次取中位数，合计吞吐从仅用主模型的 201.26 升至 282.27 token/s。测试早于最后一次数据复制调整，12 份输出中仅 9 份与基线逐 token 一致。当前限文本输入、贪心提议和未量化的主模型 KV。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841"
+  },
+  {
+    "date": "2026-12-30",
+    "published": "2026-12-30",
+    "source": "llama.cpp",
+    "title": "llama.cpp 缩减 DFlash 草稿模型预留的计算缓冲区",
+    "summary": "b13813 预览版修正了 DFlash 被当作编码器处理的问题，并在预留计算图时只为所需输出行分配空间。贡献者在 Jetson Orin Nano 上用 CUDA 12.6、Qwen3-4B 和 DFlash 测试，单路草稿计算缓冲区从 599.08 降至 83.01 MiB。降幅仅针对这块缓冲区，其他草稿架构尚未用权重实测。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13813"
+  },
+  {
+    "date": "2026-12-30",
+    "published": "2026-12-30",
+    "source": "llama.cpp",
+    "title": "llama.cpp 修复 Anthropic 兼容接口流式返回时工具调用丢失的问题",
+    "summary": "使用 /v1/messages 连续返回推理文本和多个工具调用时，旧实现可能让客户端漏掉首个调用、重复报告末个调用。b13843 预览版让增量输出和收尾逻辑共享状态，先关闭当前内容块再开启下一块，按递增顺序分配索引。接入方可用同一响应包含两次工具调用的场景验证事件顺序。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13843"
+  },
+  {
     "date": "2026-12-29",
     "published": "2026-12-29",
     "source": "字节跳动 Seed",
