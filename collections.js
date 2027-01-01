@@ -90,7 +90,8 @@ function buildDates() {
 
 export function showNews(hash) {
   if (!issues.length) return;
-  const index = issueIndex(issues, hash);
+  const [path, query] = hash.split('?');
+  const index = issueIndex(issues, path);
   const {date, items} = issues[index];
   dayPicker.value = date;
   dates.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -125,7 +126,12 @@ export function showNews(hash) {
   }
   news.replaceChildren(heading, list, pager);
   document.title = issueTitle(date) + ' - Chengqian Huang';
-  if (news.getBoundingClientRect().top < 0) {
+  const item = Number(new URLSearchParams(query).get('item'));
+  const story = list.children[item - 1];
+  if (story) {
+    story.scrollIntoView({block:'start', behavior:'instant'});
+    story.firstElementChild.focus({preventScroll:true});
+  } else if (news.getBoundingClientRect().top < 0) {
     news.closest('.directory').scrollIntoView({block:'start', behavior:'instant'});
   }
 }

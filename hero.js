@@ -1,205 +1,245 @@
 import { drawPelican } from './pelican-sprite.js';
 
-// Home hero: the pelican rides the waterfront road while the sky drifts by.
-// One canvas, integer pixel scale, one static frame when motion is reduced.
-export function initHero(root) {
-  const canvas = root.querySelector('canvas');
+// The sky, waterfront and park share a pixel grid. Only the bicycle is animated.
+function paintBay(canvas, rider, dark) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const h = canvas.height = 168;
+  const w = canvas.width = Math.round(h * canvas.clientWidth / canvas.clientHeight);
+  if (!w) return;
+  const night = (a,b) => dark ? b : a;
+  const round = Math.round;
+  let seed = 7041;
+  const random = () => (seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 4294967296;
+  const pick = a => a[Math.floor(random()*a.length)];
+  const small = matchMedia('(max-width: 700px)').matches;
+  const bikeX = small ? .546 : .5;
+  rider.style.left = bikeX * 100 + '%';
+  const pos = u => round((small ? (u - .37) / .63 : u) * w);
+  function box(x,y,a,b,c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(round(x),round(y),round(a),round(b));
+  }
+  function line(x,y,x2,y2,c,n=1) {
+    const steps = Math.ceil(Math.max(Math.abs(x2-x),Math.abs(y2-y),1));
+    for(let i=0;i<=steps;i++) box(x+(x2-x)*i/steps,y+(y2-y)*i/steps,n,n,c);
+  }
+  function oval(x,y,a,b,c) {
+    for(let i=-b;i<=b;i++) {
+      const r = round(a*Math.sqrt(1-i*i/(b*b)));
+      box(x-r,y+i,r*2+1,1,c);
+    }
+  }
+  function gradient(y,end,...colors) {
+    const paint = ctx.createLinearGradient(0,y,0,end);
+    colors.forEach((c,i)=>paint.addColorStop(i/(colors.length-1),c));
+    box(0,y,w,end-y,paint);
+  }
+  gradient(0,95,...night(['#78c6ff','#ace4ff','#e3f8ff'],['#102052','#33488b','#e69386']));
+  if (dark) {
+    for(let i=0;i<w/3;i++) box(random()*w,random()*76,1,1,pick(['#fff7b1','#cde5ff','#95c4ff']));
+    oval(pos(.66),29,11,11,'#fff5bd');
+    oval(pos(.66)-4,26,10,10,'#1f3272');
+  }
+  function cloud(u,y,size) {
+    const x = pos(u);
+    const c = night(['#c0e8ff','#e1f5ff','#fffef7'],['#454d87','#5a5d9b','#8d81ac']);
+    const pattern = [[-34,5,13,5],[-20,10,12,10],[-9,13,11,10],[1,17,14,17],[16,11,11,9],[24,7,10,6],[35,3,14,3]];
+    for(let layer=2;layer>=0;layer--) {
+      for (const [dx,dy,rx,ry] of pattern) {
+        const cx=x+dx*size, cy=y-(dy+ry)*size*.62+(2-layer)*4;
+        oval(cx,cy,round(rx*size),Math.max(1,round(ry*size*.72)),c[layer]);
+      }
+      for(let i=0;i<22;i++) {
+        const xx=x+(random()-.5)*78*size;
+        const yy=y-random()*10*size+(2-layer)*3;
+        box(xx,yy,random()*12*size+2,1+random()*2,c[layer]);
+      }
+    }
+    for(let i=0;i<7;i++) box(x+(random()-.5)*120*size,y+random()*7,random()*17+2,1,c[1]);
+  }
+  if (!small) {
+    cloud(.062,48,1.32);
+    cloud(.195,34,.58);
+    cloud(.31,59,.78);
+    if (!dark) oval(pos(.37),30,11,11,'#fff4aa');
+  }
+  cloud(.56,55,.82);
+  cloud(.772,65,.62);
+  cloud(.95,48,1.54);
+  cloud(.442,65,1.17);
+  cloud(.8,14,.38);
+  for (const [u,y] of [[.57,25],[.6,20],[.62,29],[.742,44],[.72,39]]) {
+    const x=pos(u), ink=night('#37699c','#fce6c5');
+    line(x-4,y-1,x,y+1,ink);
+    line(x,y+1,x+3,y-2,ink);
+  }
+  // Hazy mountain ridges behind the bay.
+  for(let i=0;i<2;i++) {
+    for(let x=0;x<w;x++) {
+      const y=round(75+i*7+4*Math.sin(x*.075+i)+3*Math.cos(x*.18)+random()*1.7);
+      box(x,y,1,95-y,night(i?'#78bde3':'#9bd4ee',i?'#36457d':'#676198'));
+    }
+  }
+  const glass=night(['#5298cd','#619fd9','#7cbfe8','#4285c4','#8dc9ed'],['#233570','#294179','#272e5b','#2c4873']);
+  const shine=night('#e8fcff','#7fb5fb');
+  const trim=night('#3576ae','#161f4c');
+  function block(x,height,width,far) {
+    const y=94-height, a=pick(glass);
+    box(x,y,width,height,far?night('#95c7e8','#464779'):a);
+    box(x,y,width*.34,height,far?night('#b6e1f0','#635c87'):night('#a1ddf5','#365587'));
+    if (far) return;
+    box(x+width-1,y,1,height,trim);
+    box(x,y,width,1,shine);
+    if(random()>.45) box(x+2,y-3,width/2,3,a);
+    const striped=random()>.62;
+    for(let j=y+3;j<93;j+=3) {
+      if(striped) box(x+1,j,width-2,1,night('#c1edff','#51669a'));
+      for(let k=x+2;k<x+width-1;k+=3) {
+        if(random()>.56) box(k,j,1,1,pick(dark?['#fdb36f','#fff69a','#72cdff']:[shine,'#4785bc']));
+      }
+    }
+  }
+  for(let x=0;x<w;x+=6) block(x,round(random()*18)+3,round(random()*8)+6,true);
+  for(let x=pos(.68);x<w;x+=9) block(x,round(random()*23)+9,round(random()*7)+7,false);
+  // Ping An and the curved China Resources Tower.
+  function tower(u,height,r,pointed) {
+    const x=pos(u);
+    for(let j=0;j<height;j++) {
+      const t=j/height;
+      const a=Math.max(1,round(r*(pointed? Math.min(t*3.7,.63+t*.37):Math.pow(Math.sin(t*2),.56))));
+      const y=94-height+j;
+      box(x-a,y,2*a,1,night('#3e7cbb','#182d61'));
+      box(x-a,y,a,1,night('#71b9e6','#405694'));
+      if(j%3===0) box(x-a,y,2*a,1,night('#a3e1fa','#768dc6'));
+      for(const k of [-1,-.61,.07,.7]) box(x+a*k,y,1,1,k<0?shine:night('#346eae','#70aff0'));
+      if(dark && random()>.48) box(x+(random()-.5)*a*1.65,y,1,1,'#ffcd80');
+    }
+    box(x,92-height,1,3,shine);
+  }
+  if (!small) {
+    for(let x=0;x<pos(.32);x+=9) block(x,round(random()*22)+7,10,false);
+    tower(.226,57,8,false);
+    for(const [u,b] of [[.044,32],[.176,41],[.198,29],[.264,34],[.298,23]]) block(pos(u),b,11,false);
+    // Bay Glory wheel on the western shore.
+    const cx=pos(.11), cy=66, radius=Math.min(23,round(w*.049));
+    for (let i=0;i<24;i++) {
+      const a=i*Math.PI/12;
+      line(cx,cy,cx+radius*Math.cos(a),cy+radius*Math.sin(a),shine);
+    }
+    for(let i=0;i<240;i++) {
+      const a=i*Math.PI/120;
+      box(cx+radius*Math.cos(a),cy+radius*Math.sin(a),1,1,night('#fffdf4','#ffd18d'));
+    }
+    for(let i=0;i<24;i++) {
+      const a=i*Math.PI/12;
+      box(cx+radius*Math.cos(a)-1,cy+radius*Math.sin(a)-1,3,2,i%2 ? trim : '#ff9567');
+    }
+    for(const side of [-1,1]) line(cx,cy,cx+side*12,93,night('#fffdf4','#ffd18d'),2);
+    oval(cx,cy,3,3,trim);
+  }
+  tower(.837,76,8,true);
+  tower(.924,57,7,false);
+  for(const [u,b,a] of [[.779,43,10],[.81,26,12],[.868,38,11],[.885,24,10],[.973,42,13],[.75,22,10]]) block(pos(u),b,a,false);
+  for(let x=pos(.655);x<w;x+=7) block(x,round(random()*16)+4,8,false);
+  for(let x=0;x<w;x+=3) {
+    oval(x,94,4,round(1+random()*3),night('#368c95','#1f3858'));
+    box(x,91+random()*3,3,1,night('#7ecaa7','#59759b'));
+  }
+  gradient(95,145,...night(['#64b9e8','#46b8ea','#128acd'],['#3c5687','#24447c','#102c59']));
+  for(let i=0;i<w*1.4;i++) {
+    const y=96+random()*40;
+    box(random()*w,y,random()*9+1,1,pick(dark?['#528bcb','#7492ca','#8e81ad']:['#a7eeff','#8addfd','#d6fbff','#338fd2']));
+  }
+  for(const u of [.56,.67,.84,.92]) for(let j=0;j<35;j++)
+    box(pos(u)+(random()-.5)*(7+j*.5),96+j*.8,1+random()*4,1,night('#f4ffff','#ffc77e'));
+  const bridge=night('#fffdf4','#dca4a1');
+  for(const u of (small ? [.514,.628] : [.415,.585])) {
+    const x=pos(u);
+    for(let i=1;i<=7;i++) for(const d of [-1,1]) line(x,62+i*2,x+i*4*d,97,bridge);
+    box(x-1,61,3,43,trim);
+    box(x-1,60,2,42,bridge);
+    box(x-2,100,5,3,trim);
+  }
+  for(let x=pos(.32);x<pos(.7);x+=14) box(x,97,2,6,trim);
+  box(pos(.3),97,pos(.7)-pos(.3),2,trim);
+  box(pos(.3),96,pos(.7)-pos(.3),1,bridge);
+  for(const [u,y,r] of [[.31,117,12],[.562,112,8],[.878,110,9]]) {
+    const x=pos(u);
+    for(let j=0;j<r;j++) box(x-j*.55,y-r+j,1+j*.55,1,night('#fffdf1','#9dc6ff'));
+    box(x-8,y+1,13,2,night('#31598d','#ffb455'));
+    box(x-5,y+3,9,1,shine);
+  }
+  // Cycle path and rail.
+  const rail=night('#34688b','#102647'), cap=night('#fff7df','#8caadc');
+  box(0,143,w,25,night('#f0d09e','#4b5075'));
+  box(0,143,w,3,rail);
+  box(0,146,w,2,cap);
+  for(let x=0;x<w;x+=32) {
+    box(x,125,3,19,rail);
+    box(x,125,1,18,cap);
+    line(x,149,x-13,156,night('#c29f87','#333853'),1);
+  }
+  for(let y of [126,135]) {
+    box(0,y,w,2,rail);
+    box(0,y-1,w,1,cap);
+  }
+  for(let i=0;i<w*.55;i++) box(random()*w,149+random()*19,random()*6,1,night(pick(['#dbb48d','#fff1c5']),'#67668a'));
+  box(0,163,w,2,cap);
+  // Clusters of leaves are shaded from the upper left.
+  function bush(x,y,r) {
+    const leaves=night(['#10576b','#177c77','#28a775','#66c767','#a7dd56','#d5ef73'],['#102844','#134057','#195869','#22767e','#489595','#91bda1']);
+    oval(x,y,r,r,leaves[0]);
+    for(let i=0;i<r*3;i++) {
+      const a=random()*Math.PI*2, len=random()*r;
+      const dx=Math.sin(a)*len, dy=Math.cos(a)*len;
+      const shade=Math.min(4,Math.max(0,round(1.8-(dx+dy)*1.55/r+random()-.5)));
+      oval(x+dx,y+dy,2+round(random()*r*.26),2+round(random()*r*.2),leaves[shade]);
+      for(let k=0;k<5;k++) box(x+dx+random()*6-4,y+dy+random()*6-4,2,1,leaves[shade+1]);
+    }
+  }
+  for(let j=0;j<8;j++) bush(w-7+random()*12,104+j*7,16);
+  if(!small) for(let j=0;j<8;j++) bush(random()*9,103+j*7,17);
+  for(let x=0;x<w;x+=9) {
+    const distance=Math.abs(x-round(w * bikeX));
+    const r=Math.min(22,round(4+random()*7+Math.max(0,distance-w*.19)*.13));
+    if(distance < 48) continue;
+    bush(x,168,r);
+    for(let j=0;j<4;j++) {
+      const dx=x+random()*10-5, y=168-r*random();
+      box(dx,y,3,2,pick(['#fff6ad','#ffae31','#fffbf0','#ff875b']));
+      box(dx+1,y-1,1,2,'#fffbe7');
+    }
+  }
+  oval(round(w * bikeX),156,36,2,night('#82655580','#0e2246aa'));
+}
+
+export function initHero(root) {
+  const sky = root.querySelector('.coast');
+  const rider = root.querySelector('.rider');
+  const ctx = rider.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const sprite = document.createElement('canvas');
-  sprite.width = 66;
-  sprite.height = 54;
-  const pelican = sprite.getContext('2d');
-
-  const SPEED = 26; // road pixels per second
-  let dark = false, width = 0, height = 0;
-  let raf = 0, prev = 0, clock = 0, spin = 0, offset = 0;
-  let onScreen = true;
-
-  let seed = 4217;
-  const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const clouds = Array.from({ length: 5 }, () => ({
-    x: rand(), y: .06 + rand() * .28, size: .55 + rand() * .75, speed: .008 + rand() * .01
-  }));
-  const stars = Array.from({ length: 46 }, () => ({ x: rand(), y: rand() * .52, phase: rand() * 6.28 }));
-  const glints = Array.from({ length: 40 }, () => ({ x: rand(), y: .6 + rand() * .16, phase: rand() * 6.28 }));
-  const flies = Array.from({ length: 8 }, () => ({ x: rand(), y: .62 + rand() * .3, phase: rand() * 6.28 }));
-  const gulls = Array.from({ length: 3 }, () => ({
-    x: rand(), y: .12 + rand() * .2, phase: rand() * 6.28, speed: .02 + rand() * .015
-  }));
-
-  const tint = (day, night) => dark ? night : day;
-
-  function box(x, y, w, h, color) {
-    ctx.fillStyle = color;
-    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  let dark, frame, visible = false;
+  function animate(now) {
+    drawPelican(ctx, {dark, spin: now / 380, moving: true});
+    frame = requestAnimationFrame(animate);
   }
-  function disc(x, y, r, color) {
-    for (let j = -r; j <= r; j++) {
-      const dx = Math.floor(Math.sqrt(r * r - j * j));
-      box(x - dx, y + j, dx * 2 + 1, 1, color);
-    }
-  }
-  function measure() {
-    const bounds = canvas.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return false;
-    const scale = Math.max(2, Math.round(Math.min(bounds.width / 230, bounds.height / 105)));
-    const w = Math.round(bounds.width / scale);
-    const h = Math.round(bounds.height / scale);
-    if (w === width && h === height) return false;
-    width = canvas.width = w;
-    height = canvas.height = h;
-    ctx.imageSmoothingEnabled = false;
-    return true;
-  }
-
-  function skyLayer() {
-    const gradient = ctx.createLinearGradient(0, 0, 0, height);
-    const stops = dark
-      ? ['#0c1119', '#102136', '#163753', '#2d566d']
-      : ['#e5f3f7', '#bbdfeb', '#f9e6c8', '#ffd49e'];
-    stops.forEach((color, i) => gradient.addColorStop(i / (stops.length - 1), color));
-    box(0, 0, width, height, gradient);
-    const sunX = Math.round(width * .76), sunY = Math.round(height * .22);
-    const radius = Math.max(4, Math.round(height * .075));
-    if (dark) {
-      for (const star of stars) {
-        const twinkle = Math.sin(clock * 1.7 + star.phase);
-        if (twinkle < -.2) continue;
-        box(star.x * width, star.y * height, 1, 1, twinkle > .6 ? '#fff8d5' : '#8fa9bd');
-      }
-      disc(sunX, sunY, radius, '#ffe8ad');
-      disc(sunX + Math.round(radius * .45), sunY - Math.round(radius * .3), Math.round(radius * .82), '#163753');
-    } else {
-      const halo = ctx.createRadialGradient(sunX, sunY, radius, sunX, sunY, radius * 4.2);
-      halo.addColorStop(0, '#ffefa8a6');
-      halo.addColorStop(1, '#ffefb600');
-      box(0, 0, width, height, halo);
-      disc(sunX, sunY, radius, '#ffd49e');
-      disc(sunX, sunY, Math.max(2, radius - 2), '#ffe9b8');
-    }
-  }
-
-  function cloudLayer() {
-    const color = tint('#ffffff', '#1c3a52');
-    for (const cloud of clouds) {
-      const x = ((cloud.x + clock * cloud.speed) % 1.25) * width - width * .12;
-      const y = cloud.y * height;
-      const w = 30 * cloud.size, h = Math.max(3, 5 * cloud.size);
-      box(x, y, w, h, color);
-      box(x + w * .18, y - h, w * .52, h, color);
-      box(x + w * .36, y - h * 1.9, w * .26, h, color);
-    }
-    if (dark) return;
-    for (const gull of gulls) {
-      const x = (1 - ((gull.x + clock * gull.speed) % 1.2)) * width - width * .1;
-      const y = gull.y * height + Math.sin(clock * 1.3 + gull.phase) * 2;
-      const flap = Math.sin(clock * 5 + gull.phase) > 0 ? 1 : 0;
-      box(x, y, 1, 1, '#365e76');
-      box(x - 1, y - flap, 1, 1, '#365e76');
-      box(x + 1, y - flap, 1, 1, '#365e76');
-      box(x - 2, y - 1 - flap, 1, 1, '#365e76');
-      box(x + 2, y - 1 - flap, 1, 1, '#365e76');
-    }
-  }
-
-  function waterLayer(horizon, road) {
-    box(0, horizon, width, road - horizon, tint('#8dc2d0', '#163753'));
-    box(0, horizon, width, 1, tint('#cfe6e7', '#2d566d'));
-    for (const glint of glints) {
-      const shimmer = Math.sin(clock * 2.3 + glint.phase);
-      if (shimmer < .1) continue;
-      const x = (((glint.x - clock * .02) % 1) + 1) % 1 * width;
-      box(x, glint.y * height, shimmer > .7 ? 2 : 1, 1, tint('#ffffff', '#ffe8ad'));
-    }
-  }
-
-  function roadLayer(road) {
-    const post = tint('#576e76', '#3a5568');
-    box(0, road, width, height - road, tint('#d9e2e0', '#111d2a'));
-    box(0, road, width, 1, post);
-    const dash = 14, gap = 12;
-    const lane = road + Math.max(3, Math.round((height - road) * .45));
-    for (let x = -(offset % (dash + gap)); x < width; x += dash + gap) {
-      box(x, lane, dash, 1, tint('#f7f8f5', '#2d4a5c'));
-    }
-    for (let x = -(offset % 92); x < width + 92; x += 92) {
-      const top = road - 26;
-      box(x, top, 1, 26, post);
-      box(x - 2, top - 1, 5, 2, post);
-      if (dark) {
-        box(x - 5, top - 2, 11, 9, '#ffc16b28');
-        box(x - 3, top, 7, 5, '#ffc16b');
-      } else {
-        box(x - 1, top, 3, 2, '#fff1c3');
-      }
-    }
-  }
-
-  function riderLayer(road) {
-    drawPelican(pelican, { spin, face: 1, moving: true, dark });
-    ctx.drawImage(sprite, Math.round(width * .42 - 33), road - 51);
-    if (!dark) return;
-    for (const fly of flies) {
-      const glow = Math.sin(clock * 1.9 + fly.phase);
-      if (glow < 0) continue;
-      const x = ((fly.x + Math.sin(clock * .7 + fly.phase) * .02) % 1) * width;
-      const y = fly.y * height + Math.cos(clock * .9 + fly.phase) * 2;
-      box(x, y, 1, 1, glow > .7 ? '#fff8d5' : '#ffc16b');
-    }
-  }
-
-  function draw(dt) {
-    clock += dt / 1000;
-    offset += SPEED * dt / 1000;
-    spin += (SPEED * dt / 1000) / 9.3;
-    const horizon = Math.round(height * .58);
-    const road = Math.round(height * .8);
-    skyLayer();
-    cloudLayer();
-    waterLayer(horizon, road);
-    roadLayer(road);
-    riderLayer(road);
-  }
-
-  function frame(now) {
-    const dt = Math.min(50, prev ? now - prev : 16);
-    prev = now;
-    draw(dt);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() {
-    if (raf || reduce.matches) return;
-    prev = 0;
-    raf = requestAnimationFrame(frame);
-  }
-  function stop() {
-    cancelAnimationFrame(raf);
-    raf = 0;
-  }
-  function sync() {
-    if (onScreen && !document.hidden) start();
-    else stop();
+  function refresh() {
+    cancelAnimationFrame(frame);
+    drawPelican(ctx, {dark});
+    if (visible && !reduce.matches) frame = requestAnimationFrame(animate);
   }
   function paint() {
+    if (!sky.clientHeight) return;
     dark = document.documentElement.dataset.theme === 'dark';
-    measure();
-    draw(0);
+    paintBay(sky, rider, dark);
+    refresh();
   }
-
-  paint();
+  new ResizeObserver(paint).observe(sky);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    refresh();
+  }).observe(sky);
+  reduce.addEventListener('change', refresh);
   document.addEventListener('themechange', paint);
-  document.addEventListener('visibilitychange', sync);
-  reduce.addEventListener('change', sync);
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => { if (measure()) draw(0); }).observe(root);
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      onScreen = entries[entries.length - 1].isIntersecting;
-      sync();
-    }).observe(root);
-  }
-  sync();
+  paint();
 }

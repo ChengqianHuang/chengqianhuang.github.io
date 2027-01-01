@@ -4,3 +4,6 @@ demolition/dist/** linguist-generated=true
 demolition/dist/demolition.js -whitespace
 
 periapsis/dist/* linguist-generated=true -whitespace
+
+# Preserve the submitted poster bytes for its recorded checksum.
+pelican-assets/iceman-free-opencode-2027-01-01-animated-01-poster.svg -text

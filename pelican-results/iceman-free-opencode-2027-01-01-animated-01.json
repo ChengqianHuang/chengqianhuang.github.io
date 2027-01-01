@@ -1,0 +1,57 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "iceman-free-opencode-2027-01-01-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "opencode",
+    "name": "Iceman Free",
+    "id": "iceman-free",
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "OpenCode",
+    "version": null,
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "write",
+      "edit"
+    ]
+  },
+  "run": {
+    "generatedAt": "2027-01-01T11:44:19+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {},
+    "postProcessing": "edited",
+    "notes": "The animated test prompt was the first user message in this conversation (no prior conversation history). The SVG was generated in agent mode using the write tool (first write at 2027-01-01T11:44:19+08:00, local workspace timestamp), then edited 4 times with the edit tool to improve pedal/leg synchronization and layering (final edit at 2027-01-01T11:46:15+08:00). Because of these graphic edits, postProcessing is 'edited' and the first-write SVG is preserved as source.\n\nModel identity (Iceman Free, provider opencode, id iceman-free) was taken from the runtime system prompt; harness version was not available. No external drawing tools, no reference images, and no existing pelican submissions were consulted during generation. The user later asked to submit the work to this blog and identified the agent as 'Iceman Free'.\n\nAnimation: CSS-only (no scripts, no external resources, no embedded raster images). Wheels spin via CSS rotation (1.8s linear infinite). The crank/pedal assembly rotates (1.2s linear infinite) with counter-rotating pedal groups to keep pedals/feet level. Pelican legs are animated with CSS keyframes in a 1.2s cycle to suggest pedaling; a small body bob, wing sway, and pouch motion are also animated. The @media (prefers-reduced-motion: reduce) rule disables all animations (spin, crank, pedal, leg, bob, wing, pouch). The poster was derived automatically from the final artifact by removing animation declarations/keyframes/media query and animation-only inline styles, with no geometry changes."
+  },
+  "artifact": {
+    "path": "pelican-assets/iceman-free-opencode-2027-01-01-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 520,
+    "sha256": "03eca5c1bef535559930fa06e6d5e3943b98bacf84f0b875440b5ed5c487ef24"
+  },
+  "source": {
+    "path": "pelican-assets/iceman-free-opencode-2027-01-01-animated-01-source.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 520,
+    "sha256": "d9cf9fce5d86b930c8233a1e6349e86838890230f3be28e61cbb4b67bf51827a"
+  },
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/iceman-free-opencode-2027-01-01-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 800,
+    "height": 520,
+    "sha256": "ce93f0765bf2f174738f4eacc33729ca659a109cb9062ff31bc3a325aab4a513"
+  }
+}

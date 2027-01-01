@@ -26,7 +26,7 @@
   function checkSection(id) {
     const panels = all('main > section[id]:not([hidden])');
     const active = all('.sections [aria-expanded="true"]');
-    assert(find('.hero').hidden === Boolean(id), '首页状态错误');
+    assert(find('.landing').hidden === Boolean(id), '首页状态错误');
     assert(panels.length === (id ? 1 : 0) && active.length === panels.length, '栏目数量错误');
     if (id) assert(panels[0].id === id && active[0].hash === '#' + id, '选中状态与内容不一致');
   }
@@ -34,21 +34,19 @@
     await load('/');
     await until(() => find('.sections [aria-expanded]'), '导航未就绪');
     checkSection();
-    const panoramas = all('.sky canvas');
-    assert(panoramas.length === 2 && panoramas[1].height > panoramas[0].height, '首页全景与栏目全景尺寸不符');
-    function skyColor(canvas) {
-      // Sample clear sky, away from the city and water.
-      const context = canvas.getContext('2d');
-      return context.getImageData(1, Math.floor(canvas.height * .24), 1, 1).data;
+    assert(!find('.bay').textContent.trim() && !find('.bay a'), '横幅应只显示风景');
+    const coast = find('.coast');
+    assert(coast.width && coast.height && find('.rider').width === 66, '海湾或鹈鹕未绘制');
+    function skyColor() {
+      return coast.getContext('2d').getImageData(1, 1, 1, 1).data;
     }
-    const original = panoramas.map(skyColor);
-    assert(original.every(pixel => pixel[3] === 255), '城市画布没有绘制');
+    const original = skyColor();
+    assert(original[3] === 255, '城市画布没有绘制');
     find('#theme-toggle').click();
-    const changed = panoramas.map(skyColor);
+    assert(Math.abs(skyColor()[0] - original[0]) > 80, '全景没有跟随主题更新');
     find('#theme-toggle').click();
-    assert(changed.every((pixel, i) => Math.abs(pixel[0] - original[i][0]) > 80), '全景或窄幅没有跟随主题更新');
     const tabs = all('.sections a');
-    assert(tabs.map(tab => tab.hash).join() === '#ai-news,#pelican-preview,#notes,#arcade,#about', '导航顺序错误');
+    assert(tabs.map(tab => tab.hash).join() === ',#notes,#ai-news,#arcade,#pelican-preview,#about', '导航顺序错误');
     const tab = id => tabs.find(link => link.hash === '#' + id);
     function checkWidths(section) {
       for (const width of [320, 390, 844, 1280]) {
@@ -69,19 +67,20 @@
     frame.width = 390;
     tab('ai-news').focus();
     tab('ai-news').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    assert(frame.contentDocument.activeElement === tab('pelican-preview'), 'AI 日报右侧应为鹈鹕测试');
-    tab('pelican-preview').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
-    assert(frame.contentDocument.activeElement === tab('ai-news'), '鹈鹕测试左侧应为 AI 日报');
-    const hint = find('.hero-hint');
-    const stage = find('.hero canvas');
-    assert(hint && find('.subscribe[href="/feed.xml"]') && stage.width > 0 && stage.height > 0, '首页缺少动画、RSS 或下滑入口');
-    const homeRoot = frame.contentDocument.documentElement;
-    assert(homeRoot.scrollHeight <= homeRoot.clientHeight + 1, '首页不应该出现滚动');
+    assert(frame.contentDocument.activeElement === tab('arcade'), 'AI 日报右侧应为小游戏');
+    tab('arcade').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    assert(frame.contentDocument.activeElement === tab('ai-news'), '小游戏左侧应为 AI 日报');
+    await until(() => find('.preview') && find('.bulletin li a'), '首页摘要缺失');
+    assert(find('.subscribe[href="/feed.xml"]') && find('.latest a[href="#notes"]'), '缺少订阅或阅读入口');
+    assert(all('.preview').length === 5 && all('.preview').every(a=>a.href.includes('/writing/')), '最新笔记卡片错误');
+    checkWidths('首页摘要');
     assert(!find('.note-row'), '首页提前加载了笔记目录');
     frame.contentWindow.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
+    checkSection();
+    find('.find-note').click();
     checkSection('notes');
     await until(() => find('.note-list .entry'), '笔记目录未就绪');
-    await until(() => find('.note-list .entry'), '笔记目录未就绪');
+    assert(frame.contentDocument.activeElement === find('.note-search input'), '搜索入口没有聚焦');
     const rows = all('.note-list .note-row');
     const dates = rows.map(row => row.querySelector('time').dateTime);
     assert(dates.every((date, i) => !i || dates[i-1] >= date), '笔记没有按日期排序');
@@ -125,6 +124,10 @@
     const news = await (await fetch('/ai-news.json', {cache:'no-cache'})).json();
     const days = [...new Set(news.map(item => item.date))].sort().reverse();
     const issueName = date => '每日AI要闻-' + date.replaceAll('-', '');
+    all('.bulletin li a')[1].click();
+    await until(() => find('.story'), '日报摘要链接失效');
+    assert(frame.contentDocument.activeElement === all('.story')[1], '摘要未定位到对应新闻');
+    find('.home-back').click();
     tab('ai-news').click();
     checkSection('ai-news');
     await until(() => find('.story'), '日报没有加载');
@@ -270,7 +273,7 @@
     await until(() => find('#ownership-experiment') && frame.contentDocument.readyState === 'complete', '旧长文链接无法跳转');
     assert(frame.contentWindow.location.hash === '#ownership-experiment', '旧长文锚点丢失');
     checkWidths('飞书长文');
-    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与窄幅、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
+    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与首页摘要、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

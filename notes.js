@@ -1,4 +1,4 @@
-import { element, readIndex, buildTopics, selectTopic } from './collections.js?v=6';
+import { element, readIndex, buildTopics, selectTopic } from './collections.js?v=7';
 
 const notebook = document.getElementById('notes');
 const filters = notebook.querySelector('.note-series');

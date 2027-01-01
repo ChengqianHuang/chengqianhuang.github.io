@@ -1,77 +1,74 @@
+import { element, readIndex } from './collections.js?v=7';
+import { dailyIssues, issuePath } from './ai-daily.mjs?v=3';
 import { drawShenzhen } from './shenzhen.js';
 import { drawPelican } from './pelican-sprite.js';
 
-// The skyline is a static bitmap. Only the small rider canvas needs animation.
-export function initHarbor(nav) {
-  const sky = document.querySelector('.sky');
-  const home = sky.querySelector('.sky-home');
-  const stage = sky.querySelector('.sky-stage');
-  const rider = document.querySelector('.rider');
-  const sprite = rider.querySelector('canvas');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!home.getContext('2d') || !stage.getContext('2d') || !sprite.getContext('2d')) return () => {};
-  let dark, current = .5, target = .5, face = 1, spin = 0;
-  let animation, prev = 0;
-
-  // Both bitmaps keep their own size, so the reveal between them never repaints.
-  const size = canvas => canvas.clientWidth + 'x' + canvas.clientHeight;
-  let paintedHome = '', paintedStage = '';
-  function harbor() {
-    drawShenzhen(home, dark);
-    drawShenzhen(stage, dark);
-    paintedHome = size(home);
-    paintedStage = size(stage);
+function cover(post) {
+  const frame = element('span', 'cover');
+  frame.setAttribute('aria-hidden', 'true');
+  if (post.file === 'shenzhen' || post.file === 'same-pelican') {
+    const canvas = element('canvas', post.file);
+    frame.append(canvas);
+    if (post.file === 'shenzhen') {
+      const observer = new ResizeObserver(() => {
+        if (canvas.clientWidth) drawShenzhen(canvas, true, true);
+      });
+      observer.observe(canvas);
+    } else {
+      canvas.width = 66;
+      canvas.height = 54;
+      drawPelican(canvas.getContext('2d'));
+    }
+  } else if (['ghost-lap', 'eight-bullets'].includes(post.file)) {
+    const image = new Image();
+    image.alt = '';
+    image.src = '/game-assets/' + (post.file === 'ghost-lap' ? 'harbor-rush.jpg' : 'chronostasis.svg');
+    frame.append(image);
+  } else {
+    frame.classList.add('code-cover');
+    frame.textContent = '</>';
   }
-  function drawRider(moving) {
-    drawPelican(sprite.getContext('2d'), { spin, face, moving, dark });
-  }
+  return frame;
+}
 
-  function frame(now) {
-    const dt = Math.min(38, prev ? now - prev : 16);
-    const diff = target - current;
-    const stop = Math.abs(diff) < .0009 || reduce.matches;
-    const step = stop ? diff : diff * (1 - Math.exp(-dt / 87));
-    current += step;
-    if (Math.abs(diff) > .01) face = Math.sign(diff);
-    spin += Math.abs(step) * sky.clientWidth / (sprite.clientWidth * 9.3 / 66);
-    if (stop && (target < .15 || target > .85)) face = target > .85 ? -1 : 1;
-    rider.style.left = (current * 100) + '%';
-    drawRider(!stop);
-    prev = stop ? 0 : now;
-    animation = stop ? null : requestAnimationFrame(frame);
-  }
+function preview(post) {
+  const link = element('a', 'preview');
+  link.href = '/writing/' + encodeURIComponent(post.file) + '/';
+  const copy = element('div');
+  const meta = element('div', 'meta');
+  const time = element('time', '', post.date.replaceAll('-', '.'));
+  time.dateTime = post.date;
+  meta.append(element('span', 'series', post.series), time);
+  copy.append(meta, element('h3', '', post.title));
+  link.append(cover(post), copy);
+  return link;
+}
 
-  // Track the label centre as the navigation shrinks or the viewport changes.
-  let destination;
-  function ride(tab) {
-    destination = tab;
-    const label = tab?.getBoundingClientRect();
-    const bounds = sky.getBoundingClientRect();
-    target = label ? (label.left + label.width / 2 - bounds.left) / bounds.width : .5;
-    if (!animation) animation = requestAnimationFrame(frame);
-  }
+export function loadDigest() {
+  const list = document.querySelector('.latest-list');
+  readIndex('posts.json').then(posts => {
+    posts.sort((a,b) => b.date.localeCompare(a.date));
+    if (posts.length) list.replaceChildren(...posts.slice(0,5).map(preview));
+  }).catch(console.warn).finally(() => list.setAttribute('aria-busy','false'));
 
-  function paint() {
-    dark = document.documentElement.dataset.theme === 'dark';
-    harbor();
-    drawRider(false);
-  }
-
-  paint();
-  document.addEventListener('themechange', paint);
-  const align = () => ride(destination);
-  nav.addEventListener('transitionend', event => {
-    if (event.propertyName === 'font-size') align();
+  const panel = document.querySelector('.bulletin');
+  const news = panel.querySelector('ol');
+  readIndex('ai-news.json').then(stories => {
+    const issue = dailyIssues(stories)[0];
+    if (!issue) return;
+    const date = panel.querySelector('time');
+    date.dateTime = issue.date;
+    date.textContent = issue.date.replaceAll('-', '.');
+    panel.querySelector('.issue-link').href = issuePath(issue.date);
+    for (const [i, story] of issue.items.slice(0,4).entries()) {
+      const item = element('li');
+      const a = element('a', '', story.title);
+      a.href = issuePath(issue.date) + '?item=' + (i+1);
+      item.append(a);
+      news.append(item);
+    }
+  }).catch(console.warn).finally(() => {
+    if (!news.children.length) news.textContent = '暂时没有可显示的新闻。';
+    news.setAttribute('aria-busy','false');
   });
-  // The panorama animates its own height, so watch the viewport instead of the frame.
-  let pending;
-  function resize() {
-    cancelAnimationFrame(pending);
-    pending = requestAnimationFrame(() => {
-      if (size(home) !== paintedHome || size(stage) !== paintedStage) harbor();
-      align();
-    });
-  }
-  window.addEventListener('resize', resize);
-  return ride;
 }
