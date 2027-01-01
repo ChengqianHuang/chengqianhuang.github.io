@@ -67,71 +67,6 @@ a:hover { color: var(--accent); }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 .sun { color: #ffcc74; }
 
-/* Postcard */
-.bay {
-  position: relative;
-  overflow: hidden;
-  height: clamp(238px, 25vw, 322px);
-  background: var(--mist);
-  border-radius: 20px;
-}
-.landscape, .coast { position: absolute; inset: 0; width: 100%; height: 100%; }
-.landscape canvas { display: block; image-rendering: pixelated; }
-.rider { position: absolute; bottom: 7%; height: 39%; width: auto; transform: translateX(-50%); }
-
-/* Reading list */
-.digest { display: grid; grid-template-columns: minmax(0, 2.08fr) minmax(300px,1fr); gap: clamp(30px,4.1vw,62px); margin: 39px 0 20px; }
-.section-heading, .section-heading h2, .section-heading a, .issue-link, .meta { display: flex; align-items: center; }
-.section-heading { justify-content: space-between; gap: 10px; margin: 0; }
-.section-heading h2 { margin: 0; gap: 10px; font-size: 23px; letter-spacing: -.035em; line-height: 1.45; }
-.section-heading h2 svg { width: 23px; height: 23px; color: var(--accent); }
-.section-heading a, .issue-link { gap: 6px; font-size: 14px; color: var(--fg-muted); }
-.section-heading a:hover, .issue-link { color: var(--accent); }
-.section-heading a svg, .issue-link svg, .side-link svg { width: 17px; height: 17px; transition: transform .2s; }
-:is(.section-heading a,.issue-link,.side-link):hover svg { transform: translateX(4px); }
-.latest-list { margin-top: 3px; }
-.preview {
-  display: grid;
-  grid-template-columns: 23% minmax(0,1fr);
-  gap: clamp(18px,1.85vw,28px);
-  padding-block: 19px;
-  align-items: center;
-}
-.preview + .preview { border-top: 1px solid var(--border); }
-.cover {
-  display: grid;
-  place-items: center;
-  position: relative;
-  aspect-ratio: 1.64;
-  border-radius: 13px;
-  overflow: hidden;
-  background: linear-gradient(#95d8ff,#f6fcff);
-}
-.cover > * { position: absolute; height: 100%; width: 100%; object-fit: cover; transition: transform .3s; }
-.cover .shenzhen { width: 145%; left: -39%; }
-.cover .same-pelican { width: 54%; height: auto; image-rendering: pixelated; }
-.code-cover { font: 700 36px monospace; color: #c2f4fe; background: linear-gradient(135deg,#355281,#161b46); }
-.preview:hover .cover > * { transform: scale(1.045); }
-.meta { gap: 13px; font-size: 13px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
-.series { font-size: 12px; background: var(--wash); color: var(--accent); padding: 2px 8px; border-radius: 5px; font-weight: 550; }
-.preview:has(.cover img) .series { color: #117462; background: #e3f8f1; }
-[data-theme="dark"] .preview:has(.cover img) .series { background: #103e3d; color: #88e3cc; }
-.preview h3 { font-size: clamp(17px,1.55vw,21px); line-height: 1.45; margin: 9px 0 6px; letter-spacing: -.018em; }
-.bulletin { border: 1px solid var(--border); border-radius: 17px; background: linear-gradient(150deg,var(--panel),var(--bg) 90%); padding: 23px 25px 18px; }
-.bulletin h2 { font-size: 21px; }
-.bulletin h2 svg { fill: var(--accent); }
-.bulletin time { font-size: 13px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
-.bulletin ol { counter-reset: story; padding: 0; margin: 17px 0 16px; list-style: none; }
-.bulletin li { display: flex; gap: 13px; align-items: baseline; font-size: 14px; line-height: 1.63; font-weight: 500; }
-.bulletin li + li { margin-top: 15px; }
-.bulletin li::before { counter-increment: story; content: counter(story, decimal-leading-zero); color: var(--accent); font-size: 14px; font-weight: 700; }
-.issue-link { border-top: 1px solid var(--border); padding-top: 15px; font-weight: 550; justify-content: center; }
-.side-link { display: flex; gap: 10px; align-items: center; margin-top: 20px; position: relative; padding: 22px 23px; border-radius: 16px; font-size: 14px; overflow: hidden; color: var(--fg-muted); }
-.side-link span { display: block; color: var(--fg); font-weight: 700; font-size: 20px; }
-.side-link svg { vertical-align: middle; }
-.arcade-link { background: linear-gradient(90deg, #14224a 20%,transparent),url("game-assets/windisle.jpg") center 45%/cover; color: white; }
-.arcade-link:hover, .arcade-link span { color: #fff; }
-.bird-link { background: var(--mist) url("bay/pelican.svg") right 26px center / 60px no-repeat; }
 footer { border-top: 1px solid var(--border); color: var(--fg-muted); gap: 20px; font-size: 13px; padding: 24px 0 32px; margin-top: 38px; }
 footer .hint { margin-left: auto; letter-spacing: .1em; }
 .issue-stories li { scroll-margin-top: 18px; }
@@ -186,29 +121,14 @@ main > section { padding-top: 35px; min-height: 70vh; }
   .brand { font-size: 18px; gap: 6px; }
   .brand img { width: 35px; height: 35px; }
   .sections { gap: 18px; font-size: 14px; }
-  .digest { grid-template-columns: minmax(0,1fr) 285px; gap: 26px; }
-  .bulletin { padding: 18px; }
-  .preview { grid-template-columns: 30% 1fr; }
 }
 @media (max-width: 840px) {
   :root { --content: 91%; }
   .mast { flex-wrap: wrap; height: auto; padding: 10px 0 16px; row-gap: 3px; }
   .sections { order: 3; width: 100%; gap: 0; justify-content: space-between; }
   .sections a { font-size: 15px; }
-  .digest { grid-template-columns: minmax(0,1fr); margin-top: 30px; }
-  .bulletin { padding: 23px; }
-  .preview h3 { font-size: 19px; }
 }
 @media (max-width: 700px) {
-  .bay { height: clamp(185px, 52vw, 236px); border-radius: 15px; }
-  .section-heading h2 { font-size: 20px; gap: 8px; }
-  .section-heading h2 svg { width: 21px; height: 21px; }
-  .section-heading a { font-size: 13px; }
-  .preview { padding-block: 19px; gap: 14px; }
-  .preview h3 { font-size: 16px; margin: 7px 0 0; }
-  .meta { gap: 9px; font-size: 12px; }
-  .cover { aspect-ratio: 1.25; border-radius: 10px; }
-  .series { font-size: 11px; padding: 1px 6px; }
   .sections a { font-size: clamp(12px,3.55vw,15px); }
   .page-title { font-size: 25px; margin-bottom: 15px; }
   main > section { padding-top: 12px; }
@@ -218,8 +138,6 @@ main > section { padding-top: 35px; min-height: 70vh; }
   .brand { font-size: 16px; gap: 4px; }
   .brand img { width: 30px; }
   .tools > :is(button,a), #theme-toggle { width: 36px; }
-  .preview { gap: 11px; }
-  .preview h3 { font-size: 15px; }
 }
 @media (max-width: 355px) {
   .brand { font-size: 14px; }

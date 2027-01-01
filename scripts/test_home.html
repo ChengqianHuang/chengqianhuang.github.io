@@ -34,19 +34,29 @@
     await load('/');
     await until(() => find('.sections [aria-expanded]'), '导航未就绪');
     checkSection();
-    assert(!find('.bay').textContent.trim() && !find('.bay a'), '横幅应只显示风景');
     const coast = find('.coast');
-    assert(coast.width && coast.height && find('.rider').width === 66, '海湾或鹈鹕未绘制');
-    function skyColor() {
-      return coast.getContext('2d').getImageData(1, 1, 1, 1).data;
+    assert(coast.height && coast.width && !find('.bay h1, .bay p'), '首屏风景缺失');
+    assert(coast.getBoundingClientRect().height >= frame.clientHeight-2, '首屏没有铺满');
+    const mode = name => find('[data-sky="'+name+'"]');
+    for (const period of ['dawn','day','dusk','night','auto']) {
+      mode(period).click();
+      assert(mode(period).getAttribute('aria-pressed') === 'true', '时段切换失败');
+      if (period !== 'auto') assert(coast.dataset.period === period,'时段与场景不一致');
     }
-    const original = skyColor();
-    assert(original[3] === 255, '城市画布没有绘制');
     find('#theme-toggle').click();
-    assert(Math.abs(skyColor()[0] - original[0]) > 80, '全景没有跟随主题更新');
+    const period = coast.dataset.period;
     find('#theme-toggle').click();
+    assert(coast.dataset.period !== period, '主题切换未重绘');
+    mode('auto').click();
+    const button = find('.motion');
+    if(button.dataset.paused==='false') button.click();
+    const frozen = coast.toDataURL();
+    await new Promise(resolve=>setTimeout(resolve,100));
+    assert(coast.toDataURL()===frozen,'未暂停');
+    button.click();
+    await until(()=>coast.toDataURL()!==frozen,'未重新播放');
     const tabs = all('.sections a');
-    assert(tabs.map(tab => tab.hash).join() === ',#notes,#ai-news,#arcade,#pelican-preview,#about', '导航顺序错误');
+    assert(tabs.map(tab => tab.hash).join() === ',#pelican-preview,#ai-news,#arcade,#notes,#about', '导航顺序错误');
     const tab = id => tabs.find(link => link.hash === '#' + id);
     function checkWidths(section) {
       for (const width of [320, 390, 844, 1280]) {
@@ -70,9 +80,24 @@
     assert(frame.contentDocument.activeElement === tab('arcade'), 'AI 日报右侧应为小游戏');
     tab('arcade').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     assert(frame.contentDocument.activeElement === tab('ai-news'), '小游戏左侧应为 AI 日报');
-    await until(() => find('.preview') && find('.bulletin li a'), '首页摘要缺失');
-    assert(find('.subscribe[href="/feed.xml"]') && find('.latest a[href="#notes"]'), '缺少订阅或阅读入口');
-    assert(all('.preview').length === 5 && all('.preview').every(a=>a.href.includes('/writing/')), '最新笔记卡片错误');
+    await until(() => all('.side img').length===2 && find('.bulletin li a') && all('.play-list a').length===3, '第二屏未加载');
+    const choices=all('.side select');
+    const pairPaths=()=>all('.side a').map(a=>a.hash);
+    const initial=pairPaths();
+    assert(initial[0]!==initial[1] && initial.every(id=>id.startsWith('#result=')), '模型对比错误');
+    assert(choices[1].options[choices[0].selectedIndex].disabled,'允许选择相同作品');
+    find('.shuffle').click();
+    assert(pairPaths().every(id=>!initial.includes(id)), '换组失败');
+    const option = [...choices[0].options].find(o=>!o.selected&&!o.disabled);
+    choices[0].value=option.value;
+    choices[0].dispatchEvent(new Event('change'));
+    assert(choices[0].selectedIndex===option.index,'选择作品失败');
+    if (find('.pair-motion').textContent==='暂停') find('.pair-motion').click();
+    assert(all('.side img').every(img=>img.src.includes('-poster.svg')), '对比图未同步暂停');
+    find('.pair-motion').click();
+    assert(all('.side img').every(img=>!img.src.includes('-poster.svg')), '对比图未同步播放');
+    assert(find('.subscribe[href="/feed.xml"]') && find('.sections a[href="#notes"]'), '缺少订阅或笔记入口');
+    assert(!find('.preview') && all('.play-list a').every(a=>a.pathname.startsWith('/games/')), '首页内容错误');
     checkWidths('首页摘要');
     assert(!find('.note-row'), '首页提前加载了笔记目录');
     frame.contentWindow.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
@@ -273,7 +298,7 @@
     await until(() => find('#ownership-experiment') && frame.contentDocument.readyState === 'complete', '旧长文链接无法跳转');
     assert(frame.contentWindow.location.hash === '#ownership-experiment', '旧长文锚点丢失');
     checkWidths('飞书长文');
-    result.textContent = '通过 · 存档与独立正文、 深圳日夜全景与首页摘要、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
+    result.textContent = '通过 · 存档与独立正文、 深圳湾四时段、鹈鹕对比、游戏精选与日报摘要、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

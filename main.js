@@ -1,5 +1,5 @@
-import { initHero } from './hero.js?v=3';
-import { loadDigest } from './harbor.js?v=5';
+import { initHero } from './hero.js?v=4';
+import { loadDigest } from './harbor.js?v=6';
 import { loadNews, showNews } from './collections.js?v=7';
 import { loadNotes, showNotes } from './notes.js?v=11';
 
@@ -11,12 +11,22 @@ const brand = document.querySelector('.brand');
 let active = null;
 let notesReady;
 let initialized = false;
+let fromComparison = false;
+let returnTarget;
+// Keep a reader's place when opening a result or a news item from below the fold.
+landing.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  returnTarget = link;
+  history.replaceState({...history.state, landingY:scrollY}, '');
+  fromComparison = link.hash.startsWith('#result=');
+}, true);
 // Start the catalog and gallery only when their section is actually visited.
 const loaders = new Map([
   ['#notes', loadNotes],
   ['#ai-news', loadNews],
   ['#arcade', () => import('./games.js?v=4')],
-  ['#pelican-preview', () => import('./pelican.js?v=1.1.6')],
+  ['#pelican-preview', () => import('./pelican.js?v=1.1.7')],
 ]);
 
 function showSection() {
@@ -24,6 +34,10 @@ function showSection() {
     history.replaceState(history.state, '', '#notes/' + encodeURIComponent('Agent 开发'));
   }
   const hash = location.hash;
+  if (fromComparison && hash.startsWith('#result=')) {
+    history.replaceState({...history.state, pelicanDetail:true}, '');
+  }
+  fromComparison = false;
   let section = hash.split('?')[0];
   if (hash === '#post-list' || hash.startsWith('#note-') || hash.startsWith('#notes/')) {
     section = '#notes';
@@ -49,7 +63,9 @@ function showSection() {
       document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== active;
     });
     document.title = (active ? active.textContent + ' - ' : '') + 'Chengqian Huang';
-    window.scrollTo(0, 0);
+    const restoreY = !active && history.state?.landingY;
+    window.scrollTo(0, restoreY || 0);
+    if (restoreY) returnTarget?.focus({preventScroll:true});
 
     if (loaders.has(section)) {
       const load = loaders.get(section);
@@ -76,6 +92,7 @@ for (const link of [...tabs, ...landing.querySelectorAll('a[href^="#"]'), brand,
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    if ((link === brand || link === home) && !active) window.scrollTo(0,0);
     navigate(link === active ? '' : link.hash);
     if (link.classList.contains('home-back')) brand.focus({ preventScroll: true });
   });

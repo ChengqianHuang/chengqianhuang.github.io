@@ -1,55 +1,94 @@
 import { element, readIndex } from './collections.js?v=7';
 import { dailyIssues, issuePath } from './ai-daily.mjs?v=3';
-import { drawShenzhen } from './shenzhen.js';
-import { drawPelican } from './pelican-sprite.js';
+import { homeGames } from './game-catalog.mjs';
+import { galleryEntries } from './bay/entries.js';
 
-function cover(post) {
-  const frame = element('span', 'cover');
-  frame.setAttribute('aria-hidden', 'true');
-  if (post.file === 'shenzhen' || post.file === 'same-pelican') {
-    const canvas = element('canvas', post.file);
-    frame.append(canvas);
-    if (post.file === 'shenzhen') {
-      const observer = new ResizeObserver(() => {
-        if (canvas.clientWidth) drawShenzhen(canvas, true, true);
-      });
-      observer.observe(canvas);
-    } else {
-      canvas.width = 66;
-      canvas.height = 54;
-      drawPelican(canvas.getContext('2d'));
-    }
-  } else if (['ghost-lap', 'eight-bullets'].includes(post.file)) {
+async function compare(panel) {
+  const records = await galleryEntries();
+  const prompt = records.find(item => item.animated)?.prompt;
+  const entries = records.filter(item => item.animated && item.prompt === prompt);
+  if (entries.length < 2) throw new Error('缺少可比较的作品');
+  const pair = panel.querySelector('.pair');
+  const motion = panel.querySelector('.pair-motion');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduce.matches;
+  const sides = ['左','右'].map(label => {
+    const side = element('div', 'side');
+    const link = element('a');
     const image = new Image();
-    image.alt = '';
-    image.src = '/game-assets/' + (post.file === 'ghost-lap' ? 'harbor-rush.jpg' : 'chronostasis.svg');
-    frame.append(image);
-  } else {
-    frame.classList.add('code-cover');
-    frame.textContent = '</>';
+    image.loading = 'lazy';
+    link.append(image);
+    const picker = element('select');
+    picker.setAttribute('aria-label', label + '侧模型');
+    entries.forEach((e,i) => picker.add(new Option(e.model+' · '+e.harness,i)));
+    const harness = element('span','harness');
+    side.append(link,picker,harness);
+    pair.append(side);
+    return {link, image, picker, harness};
+  });
+  const choice = ['GPT-6.3 Astra max','Qwen4-Max'].map((model,i) => {
+    const found = entries.findIndex(item => item.model === model);
+    return found < 0 ? i : found;
+  });
+  if (choice[0] === choice[1]) choice[1] = (choice[0]+1) % entries.length;
+  function show() {
+    sides.forEach(({image, link, picker, harness},i) => {
+      const e = entries[choice[i]];
+      const src = paused && e.poster ? e.poster : e.svg;
+      if (image.getAttribute('src') !== src) image.src = src;
+      image.alt = e.model + ' · ' + e.harness;
+      link.href = '#result=' + encodeURIComponent(e.id);
+      picker.selectedIndex = choice[i];
+      harness.textContent = e.harness;
+      for (const opt of picker.options) {
+        opt.text = opt.selected ? e.model : entries[opt.index].model+' · '+entries[opt.index].harness;
+        opt.disabled = opt.index === choice[1-i];
+      }
+    });
+    motion.textContent = paused ? '播放' : '暂停';
   }
-  return frame;
+  sides.forEach(({picker},i) => picker.addEventListener('change',() => {
+    choice[i] = picker.selectedIndex;
+    show();
+  }));
+  panel.querySelector('.shuffle').addEventListener('click', () => {
+    const pool = entries.map((_,i)=>i).filter(i => !choice.includes(i));
+    if (pool.length < 2) choice.reverse();
+    else for (let i=0;i<2;i++) choice[i] = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    show();
+  });
+  motion.addEventListener('click', () => { paused = !paused; show(); });
+  reduce.addEventListener('change', () => { paused = reduce.matches; show(); });
+  show();
 }
 
-function preview(post) {
-  const link = element('a', 'preview');
-  link.href = '/writing/' + encodeURIComponent(post.file) + '/';
-  const copy = element('div');
-  const meta = element('div', 'meta');
-  const time = element('time', '', post.date.replaceAll('-', '.'));
-  time.dateTime = post.date;
-  meta.append(element('span', 'series', post.series), time);
-  copy.append(meta, element('h3', '', post.title));
-  link.append(cover(post), copy);
-  return link;
+async function picks(list) {
+  const games = homeGames(await readIndex('games.json'));
+  const selection = games.slice(0,2);
+  const third = games.slice(2).find(g => g.id === 'periapsis') || games[2];
+  if (third) selection.push(third);
+  for (const game of selection) {
+    const link = element('a');
+    const img = new Image();
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = game.cover;
+    link.href = game.url;
+    link.append(img,element('strong','',game.title));
+    list.append(link);
+  }
 }
 
 export function loadDigest() {
-  const list = document.querySelector('.latest-list');
-  readIndex('posts.json').then(posts => {
-    posts.sort((a,b) => b.date.localeCompare(a.date));
-    if (posts.length) list.replaceChildren(...posts.slice(0,5).map(preview));
-  }).catch(console.warn).finally(() => list.setAttribute('aria-busy','false'));
+  const duel = document.querySelector('.duel');
+  const pair = duel.querySelector('.pair');
+  compare(duel).catch(() => {
+    pair.textContent = '暂时无法加载作品';
+    duel.querySelector('.compare-tools').hidden = true;
+  }).finally(() => pair.setAttribute('aria-busy','false'));
+  const list = document.querySelector('.play-list');
+  picks(list).catch(() => { list.textContent = '暂时无法加载游戏'; })
+    .finally(() => list.setAttribute('aria-busy','false'));
 
   const panel = document.querySelector('.bulletin');
   const news = panel.querySelector('ol');
@@ -60,7 +99,7 @@ export function loadDigest() {
     date.dateTime = issue.date;
     date.textContent = issue.date.replaceAll('-', '.');
     panel.querySelector('.issue-link').href = issuePath(issue.date);
-    for (const [i, story] of issue.items.slice(0,4).entries()) {
+    for (const [i, story] of issue.items.slice(0,5).entries()) {
       const item = element('li');
       const a = element('a', '', story.title);
       a.href = issuePath(issue.date) + '?item=' + (i+1);
