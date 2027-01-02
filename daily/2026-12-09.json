@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-09T09:00:00Z",
+    "source": "OpenAI",
+    "title": "OpenAI 公布 ChatGPT 和 Codex 单次请求的用电估算",
+    "summary": "团队用 2026 年 7 月的实际请求和数据中心记录估算，单次请求耗电的中位数为 0.33 瓦时，平均值为 2.9 瓦时。一次请求包含为完成回答触发的搜索、图像处理等步骤，少量复杂任务会明显拉高均值。",
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+  },
+  {
+    "published": "2026-12-09T14:30:00+00:00",
+    "source": "Google",
+    "title": "Google 扩大企业版 Gemini 智能体的全球开放范围",
+    "summary": "企业用户可以在 Gmail 的 AI Inbox 中启动多步任务，例如从邮件提取数据写入 Sheets，或经授权协调日程。智能体也可以连接 Jira、Slack 和 Microsoft 365 等企业系统。",
+    "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+  }
+]

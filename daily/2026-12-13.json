@@ -1,0 +1,9 @@
+[
+  {
+    "published": "2026-12-13T18:52:48Z",
+    "source": "Qwen Code",
+    "title": "Qwen Code 支持让子会话在独立 Git 工作树中修改代码",
+    "summary": "0.30.0 的本地子会话可启用 worktree 隔离，启动失败时会清理刚创建的工作树。新工作树从父会话已提交的 HEAD 创建，因此主目录里尚未提交的修改不会自动带过去。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+  }
+]

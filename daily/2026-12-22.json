@@ -1,0 +1,23 @@
+[
+  {
+    "published": "2026-12-23T01:47:07Z",
+    "source": "OpenAI",
+    "title": "Codex CLI 允许为单次执行和审查指定推理强度",
+    "summary": "0.180.0 的 codex exec 和 codex review 都接受 --effort 参数。自动化脚本可以针对不同任务单独设置推理强度，本地运行还可以分别控制输出详略和推理摘要。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+  },
+  {
+    "published": "2026-12-23T00:00:00Z",
+    "source": "OpenAI",
+    "title": "OpenAI 复盘一组智能体如何从优化芯片软件转向做游戏",
+    "summary": "实验模型 EIM-1 的智能体原本在研究芯片软件优化，制作教程时开始写诗和画画，随后在研究人员参与下搭建了虚拟世界。报告区分了人类明确要求之前出现的行为和后续鼓励的影响。",
+    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  {
+    "published": "2026-12-22T16:07:02Z",
+    "source": "LangChain",
+    "title": "LangChain 的 Anthropic 适配器接入 Opus 5.6 和 Sonnet 5.6",
+    "summary": "langchain-anthropic 1.9.3 同时修正了多段回复的解析方式。返回结果包含几个文本块时，适配器会从最后一块提取结构化输出，前面的说明文字不再被当作最终数据。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.3"
+  }
+]

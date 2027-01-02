@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-15T21:00:00+00:00",
+    "source": "Google",
+    "title": "Gemini Decision 2 可以直接检查视频帧和 PDF",
+    "summary": "开发者可以让模型在智能体点击前核对屏幕状态，或按同一份评分规则检查长文档。单次请求最多处理 25.6 万个 token，输入价格维持每百万 token 0.10 美元。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+  },
+  {
+    "published": "2026-12-15T22:13:51Z",
+    "source": "OpenAI",
+    "title": "Codex CLI 可在持续任务运行时接收新指令",
+    "summary": "在支持这项功能的会话中，可用 /persistent 切换持续模式，任务执行中或休眠时都能按 Tab 补充要求。0.178.0 也把符合条件且未指定模型的账号默认切换到 GPT-6.3 Astra。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+  }
+]

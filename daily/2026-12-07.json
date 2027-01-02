@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-07T22:09:17+00:00",
+    "source": "NVIDIA",
+    "title": "NVIDIA 展示按整块文本生成的 Nemotron-Labs-Sigma",
+    "summary": "这款约 80 亿参数的模型从噪声出发，反复修整一整块候选文本。NVIDIA 报告，在数学推理和编程任务中，它每轮能生成超过 16 个 token，实际耗时还取决于每轮计算量。",
+    "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+  },
+  {
+    "published": "2026-12-07T17:05:26Z",
+    "source": "Hugging Face",
+    "title": "Transformers 5.27 接入 Cohere ASR v2 语音识别模型",
+    "summary": "两个版本分别有 21.5 亿和 4.5 亿参数，支持 14 种语言。处理长录音时可以分段识别、生成逐词时间戳，还能在保留口语细节的逐字稿和整理过的文本之间选择。",
+    "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0"
+  }
+]

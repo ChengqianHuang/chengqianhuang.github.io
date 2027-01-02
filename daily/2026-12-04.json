@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-04T22:25:32Z",
+    "source": "SGLang",
+    "title": "SGLang 1.0 收紧服务启动和请求校验",
+    "summary": "升级时要清理 0.5 系列已弃用的选项，部分过去只会报警或被自动调整的配置现在会阻止服务启动。部分无效请求会在入口直接返回 4xx，方便区分客户端参数错误和后端故障。",
+    "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+  },
+  {
+    "published": "2026-12-04T13:43:10Z",
+    "source": "Hugging Face",
+    "title": "Hugging Face Hub 支持用命令行管理组织资源组",
+    "summary": "过去要进入网页设置才能调整的资源组，现在也能通过 hf resource-groups 和 Python API 管理。团队可以在创建仓库、合集或博客文章时，用脚本把资源分配给指定成员组。",
+    "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.6.0"
+  }
+]

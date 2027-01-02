@@ -1,0 +1,23 @@
+[
+  {
+    "published": "2026-12-17T12:00:06.000Z",
+    "source": "Mistral AI",
+    "title": "Mistral 发布两款 Mistral 5 开放权重预览模型",
+    "summary": "Nano 总参数量为 950 亿，每次激活约 70 亿，Flash 则是 4220 亿参数、每次激活约 240 亿。两款模型均处于预览阶段，Mistral 同时提供权重下载和 API 访问。",
+    "url": "https://mistral.ai/news/mistral-5/"
+  },
+  {
+    "published": "2026-12-17T22:05:01Z",
+    "source": "Ollama",
+    "title": "Ollama 支持在本地运行 MolmoWeb 2 浏览器智能体",
+    "summary": "0.40.24 接入 20 亿、40 亿、90 亿和 270 亿参数四个版本，模型通过截图判断网页当前状态。下载权重后还需要配置 Ai2 的 Chrome 扩展，才能把网页画面和操作接到模型上。",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24"
+  },
+  {
+    "published": "2026-12-17T18:35:15Z",
+    "source": "Anthropic",
+    "title": "Claude Code 可以一次审查多层依赖分支",
+    "summary": "在上一个 PR 尚未合并就继续开发的项目里，/code-review --stack 能沿依赖关系审查多个分支，并按分支整理发现。加上 --comment 后，意见会分别写入对应的 PR。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+  }
+]

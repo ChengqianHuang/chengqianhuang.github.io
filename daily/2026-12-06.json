@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-06T15:11:43Z",
+    "source": "Qwen Code",
+    "title": "Qwen Code 让多次 JavaScript 工具调用共享会话状态",
+    "summary": "0.29.5 的 JavaScript REPL 工具模式在同一个活动会话内复用 QuickJS 运行时。智能体可以先读入数据，再分几次计算和检查中间结果，省去反复加载同一份数据的步骤。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5"
+  },
+  {
+    "published": "2026-12-07T02:05:32Z",
+    "source": "LangChain",
+    "title": "LangChain 修复异步请求取消后运行记录未结束的问题",
+    "summary": "应用调用聊天模型时，如果在等待 ainvoke 返回期间取消任务，旧版可能让这次调用一直显示为运行中。langchain-core 1.9.2 会同步结束这条记录，便于排查超时和用户主动中断的请求。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2"
+  }
+]

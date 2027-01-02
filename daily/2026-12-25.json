@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-25T10:21:27Z",
+    "source": "vLLM",
+    "title": "vLLM 0.36 扩展 Qwen4 混合专家模型的硬件支持",
+    "summary": "本版列出了 NVIDIA、AMD ROCm 和 Intel XPU 三条 Qwen4 MoE 部署路径，并提供 DGX Spark 等环境的运行示例。Amazon Ergo 也增加了 NVIDIA 和 AMD MI350X、MI355X 上的推理支持。",
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+  },
+  {
+    "published": "2026-12-26T07:10:05Z",
+    "source": "Qwen Code",
+    "title": "Qwen Code 0.32 改为从安装目录直接运行技能",
+    "summary": "Serve 不再每轮复制技能文件，脚本可以按安装时的目录结构查找相对依赖。技能发现、权限检查和钩子仍然生效，依赖临时副本路径的扩展需要留意这项变化。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+  }
+]

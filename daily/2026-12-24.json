@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-24T09:12:52Z",
+    "source": "Hugging Face",
+    "title": "smolagents 将 Gradio 界面的智能体按浏览器会话隔离",
+    "summary": "每个浏览器会话各自持有记忆、执行器和上传目录，1.26.2 还把公开分享的默认值改为关闭。使用远程沙箱或自定义执行器时，需要传入创建智能体的函数，让 GradioUI 为各会话分别创建实例。",
+    "url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.2"
+  },
+  {
+    "published": "2026-12-24T08:30:07Z",
+    "source": "OpenAI",
+    "title": "OpenAI Agents SDK 支持在智能体交接前补充输入",
+    "summary": "Python 版 0.30.0 支持在等待交接时调用 RunState.add_input。任务暂停期间收到的新要求可以先写回运行状态，再把工作交给下一个智能体。",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+  }
+]

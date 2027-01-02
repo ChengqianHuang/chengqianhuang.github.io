@@ -1,0 +1,23 @@
+[
+  {
+    "published": "2026-12-01T09:52:24-08:00",
+    "source": "AWS",
+    "title": "亚马逊在 Bedrock 上正式提供开放权重模型 Ergo",
+    "summary": "Ergo 面向软件工程和需要连续调用工具的任务。AWS 同时公布了 Greenlight，让团队能给智能体划定操作范围，例如限定它能在哪些系统里执行哪些动作。",
+    "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+  },
+  {
+    "published": "2026-12-02T00:00:00Z",
+    "source": "OpenAI",
+    "title": "ChatGPT Plus 向全球用户开放主动助手 Dots",
+    "summary": "用户可以把需要持续跟进的事交给 Dots，例如跨网站追踪符合预算的房源，或在日程冲突时帮忙重新协调时间。这次扩展也覆盖欧洲经济区、英国和瑞士。",
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+  },
+  {
+    "published": "2026-12-01T22:12:28Z",
+    "source": "Anthropic",
+    "title": "Claude Code 在 Windows Arm 设备上加入桌面端入口",
+    "summary": "在 Arm 版 Windows 上，可以从终端用 /desktop 或 claude --desktop 打开桌面端。2.1.334 还给模型菜单加了搜索框，候选超过 25 个时，可按显示名称或模型 ID 查找。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+  }
+]

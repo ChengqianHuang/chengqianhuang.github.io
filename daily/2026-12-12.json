@@ -1,0 +1,9 @@
+[
+  {
+    "published": "2026-12-12",
+    "source": "NVIDIA",
+    "title": "NVIDIA 为 Qwen3.8-27B 发布 SoloSpec 推测解码适配器",
+    "summary": "生成草稿时，LoRA 让模型同时提出多个候选词，LiteTree 负责筛选，随后由原模型验证。两个阶段共享基础权重和前缀缓存，部署时需要匹配的 Qwen3.8-27B 基座，主要面向小批量请求。",
+    "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec"
+  }
+]
