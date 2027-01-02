@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>斗地主 - Chengqian Huang</title>
+  <meta name="description" content="斗地主：和两位电脑对家叫分抢地主，炸弹火箭翻倍，先出完手牌的一方获胜。">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/doudizhu.css?v=16">
+</head>
+<body class="doudizhu-page">
+  <header class="site-header">
+    <a href="/#arcade">← 全部游戏</a>
+    <a href="/" class="brand">Chengqian Huang</a>
+    <div><span>斗地主</span><button id="theme-toggle" aria-label="切换主题" type="button"></button></div>
+  </header>
+  <main>
+    <h1 class="sr-only">斗地主</h1>
+    <section class="dd-main" aria-label="斗地主牌桌">
+      <div class="dd-table-wrap">
+        <div class="dd-table" id="dd-stage">
+          <!-- 桌面顶部信息条 -->
+          <div class="dd-table-top">
+            <div class="dd-stats">
+              <span class="dd-pill" id="dd-round">第 1 局</span>
+              <span class="dd-pill">底分 <b id="dd-base">–</b></span>
+              <span class="dd-pill dd-pill-gold">倍数 <b id="dd-multiplier">×1</b></span>
+              <span class="dd-pill">你 <b id="dd-score-0">0</b></span>
+              <span class="dd-pill">东 <b id="dd-score-1">0</b></span>
+              <span class="dd-pill">西 <b id="dd-score-2">0</b></span>
+            </div>
+            <div class="dd-tools">
+              <button id="dd-sound" type="button" aria-pressed="true" title="声音开关">声音：开</button>
+              <button id="dd-pause" type="button" title="暂停/继续">暂停</button>
+              <button id="dd-fullscreen" type="button" aria-pressed="false" title="全屏（F 键）">全屏</button>
+              <button id="dd-restart" type="button" title="重开一整场">重开</button>
+            </div>
+          </div>
+
+          <!-- 共享头像渐变定义 -->
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="ddg-face" cx="50%" cy="40%" r="75%">
+                <stop offset="0%" stop-color="#ffe9c6"/>
+                <stop offset="100%" stop-color="#f2b980"/>
+              </radialGradient>
+              <linearGradient id="ddg-lord" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e8752a"/>
+                <stop offset="100%" stop-color="#a83508"/>
+              </linearGradient>
+              <linearGradient id="ddg-straw" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2d894"/>
+                <stop offset="100%" stop-color="#c39c4e"/>
+              </linearGradient>
+              <radialGradient id="ddg-bg-farmer" cx="50%" cy="32%" r="80%">
+                <stop offset="0%" stop-color="#37ab74"/>
+                <stop offset="100%" stop-color="#146f41"/>
+              </radialGradient>
+              <radialGradient id="ddg-bg-lord" cx="50%" cy="32%" r="80%">
+                <stop offset="0%" stop-color="#d86024"/>
+                <stop offset="100%" stop-color="#8f2d08"/>
+              </radialGradient>
+            </defs>
+          </svg>
+
+          <!-- 电脑·西：草帽姑娘小芳 -->
+          <div class="dd-seat dd-seat-w" id="dd-seat-2">
+            <div class="dd-avatar" id="dd-avatar-2">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <circle class="dd-face-bg dd-face-bg-farmer" cx="48" cy="48" r="48" fill="url(#ddg-bg-farmer)"/>
+                <circle class="dd-face-bg dd-face-bg-lord" cx="48" cy="48" r="48" fill="url(#ddg-bg-lord)"/>
+                <!-- 双马尾 -->
+                <circle cx="15" cy="52" r="11" fill="#8a5a2b"/>
+                <circle cx="81" cy="52" r="11" fill="#8a5a2b"/>
+                <circle cx="15" cy="52" r="5" fill="#6e441e" opacity=".55"/>
+                <circle cx="81" cy="52" r="5" fill="#6e441e" opacity=".55"/>
+                <!-- 肩膀与衣领 -->
+                <path d="M14 96 Q48 72 82 96 Z" fill="#4a7fc1"/>
+                <path d="M40 96 Q48 84 56 96 Z" fill="#ffe9c6"/>
+                <!-- 耳朵 -->
+                <circle cx="23" cy="56" r="5.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1"/>
+                <circle cx="73" cy="56" r="5.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1"/>
+                <!-- 脸 -->
+                <ellipse cx="48" cy="53" rx="25" ry="23.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1.4"/>
+                <!-- 齐刘海 -->
+                <path d="M24 46 Q27 30 48 29 Q69 30 72 46 Q60 38 48 39 Q36 38 24 46 Z" fill="#8a5a2b"/>
+                <!-- 眉眼 -->
+                <g class="dd-eyes">
+                  <ellipse cx="39" cy="52" rx="5" ry="6.2" fill="#fff"/>
+                  <circle cx="39.6" cy="53" r="2.9" fill="#3d2c17"/>
+                  <circle cx="38.4" cy="50.8" r="1.1" fill="#fff"/>
+                  <ellipse cx="57" cy="52" rx="5" ry="6.2" fill="#fff"/>
+                  <circle cx="57.6" cy="53" r="2.9" fill="#3d2c17"/>
+                  <circle cx="56.4" cy="50.8" r="1.1" fill="#fff"/>
+                </g>
+                <path d="M33.5 44.5 Q39 41 44.5 44.5" class="dd-brow" stroke="#6e441e"/>
+                <path d="M51.5 44.5 Q57 41 62.5 44.5" class="dd-brow" stroke="#6e441e"/>
+                <!-- 腮红与嘴 -->
+                <circle cx="31" cy="60" r="4" fill="#ef9d84" opacity=".55"/>
+                <circle cx="65" cy="60" r="4" fill="#ef9d84" opacity=".55"/>
+                <path d="M41 61.5 Q48 69 55 61.5 Q48 65 41 61.5 Z" fill="#a8432b"/>
+                <path d="M42.5 61.5 Q48 64.5 53.5 61.5 Q48 63 42.5 61.5 Z" fill="#fff"/>
+                <!-- 草帽 -->
+                <ellipse cx="48" cy="34" rx="30" ry="7.5" fill="url(#ddg-straw)" stroke="#a97f36" stroke-width="1.4"/>
+                <path d="M30 33.5 Q48 14 66 33.5 Q48 26 30 33.5 Z" fill="url(#ddg-straw)" stroke="#a97f36" stroke-width="1.2"/>
+                <path d="M32 30 Q48 20 64 30" fill="none" stroke="#c0392b" stroke-width="2.6"/>
+                <!-- 地主官帽徽章 -->
+                <g class="dd-lord-badge">
+                  <path d="M35 12 Q48 2 61 12 L61 18 L35 18 Z" fill="url(#ddg-lord)" stroke="#8f2d0a" stroke-width="1.2"/>
+                  <rect x="33" y="17" width="30" height="4.5" rx="2.2" fill="#8f2d0a"/>
+                  <circle cx="48" cy="4.5" r="2.6" fill="#fde047" stroke="#d97706" stroke-width=".8"/>
+                </g>
+              </svg>
+              <span class="dd-bubble" id="dd-bubble-2"></span>
+            </div>
+            <div class="dd-seat-info">
+              <strong>电脑·西</strong>
+              <span class="dd-role" id="dd-role-2">农民</span>
+              <span class="dd-count">剩 <b id="dd-count-2">17</b> 张</span>
+            </div>
+            <div class="dd-backs" id="dd-backs-2" aria-hidden="true"></div>
+            <div class="dd-pile" id="dd-pile-2" aria-label="电脑西的出牌"></div>
+          </div>
+
+          <!-- 中央 -->
+          <div class="dd-center">
+            <div class="dd-bottom-row">
+              <span class="dd-bottom-label" id="dd-bottom-label">底牌（未翻）</span>
+              <div class="dd-bottom" id="dd-bottom"></div>
+            </div>
+            <span class="dd-mult-badge" id="dd-mult-badge">倍数 <b id="dd-multiplier">×1</b></span>
+            <p class="dd-center-note" id="dd-center-note">点击「开始对局」发牌。</p>
+          </div>
+
+          <!-- 电脑·东：毛巾头巾大叔大壮 -->
+          <div class="dd-seat dd-seat-e" id="dd-seat-1">
+            <div class="dd-avatar" id="dd-avatar-1">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <circle class="dd-face-bg dd-face-bg-farmer" cx="48" cy="48" r="48" fill="url(#ddg-bg-farmer)"/>
+                <circle class="dd-face-bg dd-face-bg-lord" cx="48" cy="48" r="48" fill="url(#ddg-bg-lord)"/>
+                <!-- 肩膀与马甲 -->
+                <path d="M14 96 Q48 72 82 96 Z" fill="#5e8c4a"/>
+                <path d="M40 96 Q48 84 56 96 Z" fill="#ffe9c6"/>
+                <!-- 耳朵 -->
+                <circle cx="23" cy="58" r="5.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1"/>
+                <circle cx="73" cy="58" r="5.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1"/>
+                <!-- 圆脸 -->
+                <ellipse cx="48" cy="55" rx="26" ry="24" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1.4"/>
+                <!-- 白毛巾头巾 -->
+                <path d="M22 40 Q24 24 48 23 Q72 24 74 40 Q74 46 70 45 Q66 33 48 32 Q30 33 26 45 Q22 46 22 40 Z" fill="#f4f4f4" stroke="#c9c9c9" stroke-width="1.2"/>
+                <path d="M70 38 L82 30 L84 36 L73 43 Z" fill="#f4f4f4" stroke="#c9c9c9" stroke-width="1.2"/>
+                <!-- 浓眉 -->
+                <g class="dd-eyes">
+                  <ellipse cx="38.5" cy="53" rx="5.2" ry="6" fill="#fff"/>
+                  <circle cx="39.1" cy="54" r="2.9" fill="#3d2c17"/>
+                  <circle cx="37.9" cy="51.8" r="1.1" fill="#fff"/>
+                  <ellipse cx="57.5" cy="53" rx="5.2" ry="6" fill="#fff"/>
+                  <circle cx="58.1" cy="54" r="2.9" fill="#3d2c17"/>
+                  <circle cx="56.9" cy="51.8" r="1.1" fill="#fff"/>
+                </g>
+                <path d="M32 46.5 Q38.5 41.5 45 46.5" class="dd-brow dd-brow-thick" stroke="#3d2c17"/>
+                <path d="M51 46.5 Q57.5 41.5 64 46.5" class="dd-brow dd-brow-thick" stroke="#3d2c17"/>
+                <!-- 胡渣 -->
+                <circle cx="33" cy="66" r="1" fill="#6b5138" opacity=".6"/>
+                <circle cx="38" cy="69" r="1" fill="#6b5138" opacity=".6"/>
+                <circle cx="58" cy="69" r="1" fill="#6b5138" opacity=".6"/>
+                <circle cx="63" cy="66" r="1" fill="#6b5138" opacity=".6"/>
+                <!-- 嘴 -->
+                <path d="M41 62.5 Q48 69.5 55 62.5 Q48 66 41 62.5 Z" fill="#a8432b"/>
+                <path d="M42.5 62.5 Q48 65 53.5 62.5 Q48 64 42.5 62.5 Z" fill="#fff"/>
+                <!-- 地主官帽徽章 -->
+                <g class="dd-lord-badge">
+                  <path d="M35 12 Q48 2 61 12 L61 18 L35 18 Z" fill="url(#ddg-lord)" stroke="#8f2d0a" stroke-width="1.2"/>
+                  <rect x="33" y="17" width="30" height="4.5" rx="2.2" fill="#8f2d0a"/>
+                  <circle cx="48" cy="4.5" r="2.6" fill="#fde047" stroke="#d97706" stroke-width=".8"/>
+                </g>
+              </svg>
+              <span class="dd-bubble" id="dd-bubble-1"></span>
+            </div>
+            <div class="dd-seat-info">
+              <strong>电脑·东</strong>
+              <span class="dd-role" id="dd-role-1">农民</span>
+              <span class="dd-count">剩 <b id="dd-count-1">17</b> 张</span>
+            </div>
+            <div class="dd-backs" id="dd-backs-1" aria-hidden="true"></div>
+            <div class="dd-pile" id="dd-pile-1" aria-label="电脑东的出牌"></div>
+          </div>
+
+          <!-- 我的区域：头像左下角，出牌居中，按钮在牌上方 -->
+          <div class="dd-me-zone">
+            <div class="dd-me-row" id="dd-seat-0">
+              <div class="dd-avatar dd-avatar-me" id="dd-avatar-0">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <circle class="dd-face-bg dd-face-bg-farmer" cx="48" cy="48" r="48" fill="url(#ddg-bg-farmer)"/>
+                <circle class="dd-face-bg dd-face-bg-lord" cx="48" cy="48" r="48" fill="url(#ddg-bg-lord)"/>
+                <!-- 肩膀与橙 T 恤 -->
+                <path d="M14 96 Q48 72 82 96 Z" fill="#e07b39"/>
+                <path d="M40 96 Q48 84 56 96 Z" fill="#ffe9c6"/>
+                <!-- 耳朵 -->
+                <circle cx="23" cy="57" r="5.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1"/>
+                <circle cx="73" cy="57" r="5.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1"/>
+                <!-- 脸 -->
+                <ellipse cx="48" cy="54" rx="25" ry="23.5" fill="url(#ddg-face)" stroke="#d99a5b" stroke-width="1.4"/>
+                <!-- 锅盖头 -->
+                <path d="M23 46 Q24 25 48 24 Q72 25 73 46 Q72 50 69 47 Q66 34 48 33 Q30 34 27 47 Q24 50 23 46 Z" fill="#2f2a26"/>
+                <path d="M27 44 Q30 32 48 31 Q66 32 69 44 Q60 37 48 37.5 Q36 37 27 44 Z" fill="#2f2a26"/>
+                <!-- 眉眼 -->
+                <g class="dd-eyes">
+                  <ellipse cx="38.5" cy="52.5" rx="5.2" ry="6.2" fill="#fff"/>
+                  <circle cx="39.1" cy="53.5" r="2.9" fill="#3d2c17"/>
+                  <circle cx="37.9" cy="51.3" r="1.1" fill="#fff"/>
+                  <ellipse cx="57.5" cy="52.5" rx="5.2" ry="6.2" fill="#fff"/>
+                  <circle cx="58.1" cy="53.5" r="2.9" fill="#3d2c17"/>
+                  <circle cx="56.9" cy="51.3" r="1.1" fill="#fff"/>
+                </g>
+                <path d="M32.5 45.5 Q38.5 42 44.5 45.5" class="dd-brow" stroke="#2f2a26"/>
+                <path d="M51.5 45.5 Q57.5 42 63.5 45.5" class="dd-brow" stroke="#2f2a26"/>
+                <!-- 腮红与嘴 -->
+                <circle cx="30.5" cy="60.5" r="4" fill="#ef9d84" opacity=".55"/>
+                <circle cx="65.5" cy="60.5" r="4" fill="#ef9d84" opacity=".55"/>
+                <path d="M41 62 Q48 69.5 55 62 Q48 65.5 41 62 Z" fill="#a8432b"/>
+                <path d="M42.5 62 Q48 64.8 53.5 62 Q48 63.8 42.5 62 Z" fill="#fff"/>
+                <!-- 地主官帽徽章 -->
+                <g class="dd-lord-badge">
+                  <path d="M35 12 Q48 2 61 12 L61 18 L35 18 Z" fill="url(#ddg-lord)" stroke="#8f2d0a" stroke-width="1.2"/>
+                  <rect x="33" y="17" width="30" height="4.5" rx="2.2" fill="#8f2d0a"/>
+                  <circle cx="48" cy="4.5" r="2.6" fill="#fde047" stroke="#d97706" stroke-width=".8"/>
+                </g>
+              </svg>
+              <span class="dd-bubble" id="dd-bubble-0"></span>
+            </div>
+              <div class="dd-me-info">
+                <span class="dd-me-name"><strong>你</strong><span class="dd-role" id="dd-role-0">农民</span></span>
+                <span class="dd-count" id="dd-hand-count">剩 17 张</span>
+              </div>
+            </div>
+            <div class="dd-pile dd-pile-me" id="dd-pile-0" aria-label="你的出牌"></div>
+            <div class="dd-actions">
+              <div id="dd-bid-bar" hidden>
+                <button id="dd-bid-0" type="button">不叫</button>
+                <button id="dd-bid-1" type="button">1 分</button>
+                <button id="dd-bid-2" type="button">2 分</button>
+                <button id="dd-bid-3" type="button">3 分</button>
+              </div>
+              <div id="dd-play-bar" hidden>
+                <button id="dd-hint" type="button" title="给出能大过对方的组合">提示</button>
+                <button id="dd-pass" type="button" title="本轮不要">不要</button>
+                <button id="dd-play-cards" type="button" class="dd-primary" title="出掉选中的牌">出牌</button>
+              </div>
+            </div>
+            <div class="dd-hand" id="dd-hand" aria-label="你的手牌，点击或滑动选牌"></div>
+          </div>
+
+          <div class="dd-overlay" id="dd-overlay">
+            <div class="dd-overlay-card">
+              <h2 id="dd-overlay-title">斗地主</h2>
+              <p id="dd-overlay-text">叫分定地主，先出完手牌的一方获胜。点牌选中，出牌或不要。</p>
+              <p id="dd-overlay-hint">Enter 出牌 · H 提示 · Backspace 不要 · Esc 暂停选牌</p>
+              <button id="dd-overlay-button" type="button">开始对局</button>
+            </div>
+          </div>
+
+          <p class="dd-toast" id="dd-toast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p id="dd-status" class="sr-only" role="status" aria-live="polite"></p>
+      <noscript><p>游戏需要 JavaScript。<a href="/games.html">返回全部游戏</a></p></noscript>
+    </section>
+    <details class="dd-details">
+      <summary>操作说明与规则</summary>
+      <p>点牌或按住拖动选牌，点「出牌」或按 Enter；「提示」或 H 给出能压过上家的组合；「不要」或 Backspace 本轮不出。F 键全屏。</p>
+      <p>叫分定地主（1–3 分，叫 3 立即成为地主，全不叫重发），地主拿 3 张底牌先出。炸弹和火箭各使倍数翻倍，春天与反春再翻倍。农民两人合作为一方，任一农民先出完则农民胜。</p>
+    </details>
+  </main>
+  <script src="/theme.js"></script>
+  <script type="module" src="/doudizhu.js?v=15"></script>
+  <script type="module" src="/game-history.js" data-game-id="doudizhu"></script>
+</body>
+</html>

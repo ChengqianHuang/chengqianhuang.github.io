@@ -2,9 +2,9 @@ name: Validate arcade collection
 on:
   push:
     branches: [main]
-    paths: ['game*', 'games/**', 'index.html', 'windisle/**', 'chronostasis*', 'night-cable*', 'gomoku*', 'bomber*', 'assault*', 'scripts/test_arcade.mjs', 'scripts/test_2048.mjs', 'scripts/test_gomoku.mjs', 'scripts/test_bomber.mjs', 'scripts/test_assault.mjs', 'scripts/test_windisle.mjs', 'scripts/test_chronostasis.mjs', 'scripts/test_night-cable.mjs', '.github/workflows/validate-arcade.yml']
+    paths: ['game*', 'games/**', 'index.html', 'windisle/**', 'chronostasis*', 'night-cable*', 'doudizhu*', 'gomoku*', 'bomber*', 'assault*', 'scripts/test_arcade.mjs', 'scripts/test_2048.mjs', 'scripts/test_gomoku.mjs', 'scripts/test_bomber.mjs', 'scripts/test_assault.mjs', 'scripts/test_windisle.mjs', 'scripts/test_chronostasis.mjs', 'scripts/test_night-cable.mjs', 'scripts/test_doudizhu.mjs', 'scripts/bench_doudizhu.mjs', 'scripts/bench_doudizhu_bid.mjs', 'scripts/calibrate_doudizhu_bid.mjs', '.github/workflows/validate-arcade.yml']
   pull_request:
-    paths: ['game*', 'games/**', 'index.html', 'windisle/**', 'chronostasis*', 'night-cable*', 'gomoku*', 'bomber*', 'assault*', 'scripts/test_arcade.mjs', 'scripts/test_2048.mjs', 'scripts/test_gomoku.mjs', 'scripts/test_bomber.mjs', 'scripts/test_assault.mjs', 'scripts/test_windisle.mjs', 'scripts/test_chronostasis.mjs', 'scripts/test_night-cable.mjs', '.github/workflows/validate-arcade.yml']
+    paths: ['game*', 'games/**', 'index.html', 'windisle/**', 'chronostasis*', 'night-cable*', 'doudizhu*', 'gomoku*', 'bomber*', 'assault*', 'scripts/test_arcade.mjs', 'scripts/test_2048.mjs', 'scripts/test_gomoku.mjs', 'scripts/test_bomber.mjs', 'scripts/test_assault.mjs', 'scripts/test_windisle.mjs', 'scripts/test_chronostasis.mjs', 'scripts/test_night-cable.mjs', 'scripts/test_doudizhu.mjs', 'scripts/bench_doudizhu.mjs', 'scripts/bench_doudizhu_bid.mjs', 'scripts/calibrate_doudizhu_bid.mjs', '.github/workflows/validate-arcade.yml']
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: ['2048', 'gomoku', 'bomber', 'assault', 'windisle', 'chronostasis', 'night-cable']
+        game: ['2048', 'gomoku', 'bomber', 'assault', 'windisle', 'chronostasis', 'night-cable', 'doudizhu']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
