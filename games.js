@@ -1,60 +1,101 @@
-// The homepage and collection share the catalog, but choose their own presentation.
-(async () => {
-  const catalogs=document.querySelectorAll('[data-game-catalog]');
-  if(!catalogs.length)return;
-  try{
-    const [{homeGames,gameGroups,GROUPS,recentIds,RECENT_KEY},{gameStore},response]=await Promise.all([
-      import('./game-catalog.mjs?v=2'),import('./game-storage.mjs'),fetch('/games.json',{cache:'no-cache'})
-    ]);
-    if(!response.ok)throw Error(`HTTP ${response.status}`);
-    const games=await response.json();if(!Array.isArray(games))throw Error('Invalid game catalog');
-    const categories = new Map(GROUPS);
-    function card(game, compact = false){
-      const a=document.createElement('a');a.className='game-card';a.href=game.url;a.setAttribute('aria-label',`玩${game.title}`);
-      const picture=document.createElement('div');picture.className='game-cover';
-      const image=document.createElement('img');Object.assign(image,{alt:'',width:720,height:440,loading:'lazy',decoding:'async',src:game.cover});picture.append(image);
-      const body=document.createElement('div');body.className='game-card-body';
-      const name=document.createElement('h3');name.textContent=game.title;
-      if (compact) {
-        const category = document.createElement('p');
-        category.textContent = categories.get(game.category) || '更多游戏';
-        a.title = game.description;
-        body.append(name, category);
-        a.append(picture, body);
-        return a;
-      }
-      const description=document.createElement('p');description.className='game-description';description.textContent=game.description;
-      const controls=document.createElement('p');controls.className='game-controls';controls.textContent=game.controls;
-      const play=document.createElement('span');play.className='game-play';play.textContent='开始玩 →';
-      body.append(name,description,controls,play);a.append(picture,body);return a;
+import { homeGames, gameGroups, GROUPS, recentIds, RECENT_KEY } from './game-catalog.mjs?v=2';
+import { gameStore } from './game-storage.mjs';
+import { element, readIndex } from './collections.js?v=7';
+
+const categories = new Map(GROUPS);
+
+function gameTile(game) {
+  const tile = element('div', 'game-tile');
+  const play = element('a', 'game-card');
+  play.href = game.url;
+  play.setAttribute('aria-label', '玩' + game.title);
+  const picture = element('div', 'game-cover');
+  const image = new Image(720, 440);
+  Object.assign(image, { alt: '', loading: 'lazy', decoding: 'async', src: game.cover });
+  picture.append(image);
+  const body = element('div', 'game-card-body');
+  body.append(element('h3', '', game.title), element('p', '', categories.get(game.category) || '更多游戏'));
+  play.append(picture, body);
+
+  // Keep the disclosure outside the play link so taps never launch a game by mistake.
+  const help = element('details', 'game-help');
+  const summary = element('summary', '', '玩法');
+  summary.setAttribute('aria-label', game.title + '玩法');
+  help.append(summary, element('p', '', game.description), element('p', '', game.controls));
+  tile.append(play, help);
+  return tile;
+}
+
+export async function initGames() {
+  const grid = document.querySelector('[data-game-catalog]');
+  const bar = document.querySelector('.arcade-bar');
+  const filters = bar.querySelector('.game-filters');
+  const clear = bar.querySelector('#clear-recent');
+  const games = homeGames(await readIndex('/games.json'));
+  const tiles = new Map(games.map(game => [game.id, gameTile(game)]));
+  const groups = [
+    { id: '', title: '全部', games },
+    ...gameGroups(games),
+    { id: 'recent', title: '最近玩过', games: [] }
+  ];
+  const recent = groups.at(-1);
+  for (const group of groups) {
+    const button = element('button');
+    button.type = 'button';
+    button.dataset.category = group.id;
+    button.setAttribute('aria-label', group.title);
+    const label = element('span', '', group.title.replace('与', ''));
+    if (group === recent) {
+      label.textContent = '最近';
+      label.append(element('span', 'recent-suffix', '玩过'));
     }
-    for(const catalog of catalogs){
-      if(catalog.dataset.gameCatalog==='collection'){
-        catalog.classList.remove('games-grid');const groups=gameGroups(games),nav=document.createElement('nav');nav.className='game-group-nav';nav.setAttribute('aria-label','游戏分类');
-        const sections=groups.map(group=>{
-          const section=document.createElement('section');section.className='game-group';section.id=`group-${group.id}`;
-          const h=document.createElement('h2');h.textContent=group.title;section.setAttribute('aria-labelledby',h.id=`title-${group.id}`);
-          const count=document.createElement('span');count.textContent=`${group.games.length} 款`;h.append(count);
-          const grid=document.createElement('div');grid.className='games-grid';grid.append(...group.games.map(g=>card(g)));section.append(h,grid);
-          const link=document.createElement('a');link.href=`#${section.id}`;link.textContent=group.title;nav.append(link);return section;
-        });catalog.replaceChildren(nav,...sections);
-      }else{
-        catalog.replaceChildren(...homeGames(games).map(game => card(game, true)));
-      }
-      catalog.setAttribute('aria-busy','false');
-    }
-    const recent=document.getElementById('recent-games');
-    if(recent){
-      function renderRecent(){
-        const ids=recentIds(gameStore.get(RECENT_KEY)),list=document.getElementById('recent-links');
-        const known=ids.map(id=>games.find(g=>g.id===id)).filter(Boolean);
-        list.replaceChildren(...known.map(g=>{const a=document.createElement('a');a.href=g.url;a.textContent=`${g.title} ↗`;return a;}));recent.hidden=!known.length;
-      }
-      document.getElementById('clear-recent').onclick=()=>{gameStore.set(RECENT_KEY,'[]');renderRecent();};
-      renderRecent();addEventListener('pageshow',renderRecent);addEventListener('storage',renderRecent);
-    }
-  }catch(error){
-    for(const catalog of catalogs){const a=document.createElement('a');a.href='/games/breakout.html';a.textContent='游戏列表暂时加载失败，先玩打砖块 →';catalog.replaceChildren(a);catalog.setAttribute('aria-busy','false');}
-    console.error('Game catalog:',error);
+    const count = element('small', '', String(group.games.length));
+    button.append(label, count);
+    button.addEventListener('click', () => select(group));
+    filters.append(button);
+    group.button = button;
   }
-})();
+
+  function select(group) {
+    // Switching filters should not add a stack of back-button stops.
+    const hash = group.id ? '#arcade?category=' + group.id : '#arcade';
+    history.replaceState(history.state, '', hash);
+    show(hash);
+  }
+
+  function show(hash) {
+    const [section, query] = hash.split('?');
+    if (section !== '#arcade') return;
+    const category = new URLSearchParams(query).get('category');
+    const group = groups.find(item => item.id === category && item.games.length) || groups[0];
+    for (const item of groups) item.button.setAttribute('aria-pressed', String(item === group));
+    clear.hidden = group !== recent;
+    grid.replaceChildren(...group.games.map(game => tiles.get(game.id)));
+  }
+
+  function refreshRecent() {
+    recent.games = recentIds(gameStore.get(RECENT_KEY))
+      .map(id => games.find(game => game.id === id)).filter(Boolean);
+    recent.button.hidden = !recent.games.length;
+    recent.button.querySelector('small').textContent = String(recent.games.length);
+  }
+
+  clear.addEventListener('click', () => {
+    gameStore.set(RECENT_KEY, '[]');
+    refreshRecent();
+    select(groups[0]);
+    groups[0].button.focus({ preventScroll: true });
+  });
+  function syncHistory() {
+    refreshRecent();
+    show(location.hash);
+  }
+  window.addEventListener('pageshow', syncHistory);
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === RECENT_KEY) syncHistory();
+  });
+  refreshRecent();
+  bar.hidden = false;
+  grid.setAttribute('aria-busy', 'false');
+  return show;
+}

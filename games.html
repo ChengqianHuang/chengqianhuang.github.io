@@ -4,50 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>小游戏 - Chengqian Huang</title>
-  <link rel="icon" href="/pelican-icon.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://chengqianhuang.github.io/#arcade">
   <script>
-    // 主题在第一帧绘制前确定。禁用本地存储时跟随系统。
-    let preferredTheme;
-    try { preferredTheme = localStorage.getItem('theme'); } catch {}
-    document.documentElement.dataset.theme = preferredTheme ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const group = /^#group-([a-z0-9-]+)$/.exec(location.hash);
+    location.replace('/#arcade' + (group ? '?category=' + group[1] : ''));
   </script>
-  <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/games.css?v=3">
-  
-  <link rel="stylesheet" href="/section.css?v=1">
-  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Chengqian Huang · 笔记">
 </head>
-<body class="home games-page">
-  <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="/">Chengqian Huang</a>
-      <nav class="site-nav">
-        <a href="/#ai-news">AI 日报</a>
-        <a href="/pelican.html">鹈鹕测试</a>
-        <a href="/#notes">笔记</a>
-        <a href="/games.html" aria-current="page">小游戏</a>
-        <a href="/about.html">关于</a>
-        <a href="https://github.com/ChengqianHuang" target="_blank" rel="noopener">GitHub</a>
-        <button type="button" id="theme-toggle" aria-label="切换明暗主题">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
-        <path class="moon" d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/>
-      </svg>
-    </button>
-      </nav>
-    </div>
-  </header>
-  <main class="container games-main">
-    <a class="games-back" href="/">← 返回首页</a>
-    <div class="games-page-heading"><h1>小游戏</h1></div>
-    <section id="recent-games" class="recent-games" hidden aria-labelledby="recent-title"><div><h2 id="recent-title">最近打开</h2><button id="clear-recent" type="button">清除记录</button></div><nav id="recent-links" aria-label="最近打开的游戏"></nav></section>
-    <div data-game-catalog="collection" aria-busy="true"><p class="games-loading">加载中…</p></div>
-    <noscript><p><a href="/games/breakout.html">玩打砖块 →</a></p></noscript>
-  </main>
-  <footer class="site-footer"><div class="container"><p><a href="/writing/">笔记存档</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/ChengqianHuang/chengqianhuang.github.io" target="_blank" rel="noopener">本站源码</a></p></div></footer>
-  <script src="/theme.js"></script>
-  <script src="/games.js?v=4"></script>
-</body>
+<body><a href="/#arcade">小游戏</a></body>
 </html>
