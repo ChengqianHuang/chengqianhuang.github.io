@@ -1,6 +1,6 @@
 import { homeGames, gameGroups, GROUPS, recentIds, RECENT_KEY } from './game-catalog.mjs?v=2';
 import { gameStore } from './game-storage.mjs';
-import { element, readIndex } from './collections.js?v=7';
+import { element, readIndex } from './collections.js?v=8';
 
 const categories = new Map(GROUPS);
 
