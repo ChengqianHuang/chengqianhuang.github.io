@@ -1,0 +1,30 @@
+[
+  {
+    "published": "2026-12-21T05:44:00Z",
+    "source": "OpenAI",
+    "title": "OpenAI 展示用 GPT‑Ada 制作的两款游戏原型",
+    "summary": "一组开发者用动画电影 CRITTERZ 的片段和概念图搭出可玩的场景。另一组在虚幻引擎里试了数十个原型，让玩家可以拆开数百个独立建模的物体。",
+    "url": "https://openai.com/index/next-generation-game-development/"
+  },
+  {
+    "published": "2026-12-20T18:54:24Z",
+    "source": "Qwen Code",
+    "title": "Qwen Code 为网页预览加入点选元素和控制台诊断",
+    "summary": "0.30.9 在 Web Shell 和桌面端的实时预览中加入可选的元素检查。开启后，开发者可以直接点选有问题的页面组件，并通过临时的本机回环代理收集控制台诊断信息。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9"
+  },
+  {
+    "published": "2026-12-21T06:00:00Z",
+    "source": "OpenAI",
+    "title": "两篇物理学预印本披露 GPT‑Ada 参与理论建模的过程",
+    "summary": "一篇论文研究加速膨胀的宇宙，另一篇讨论如何排除粒子模拟中多余粒子造成的干扰。团队介绍了 GPT‑Ada 如何协助组合已有理论、简化模型，两项结果都还处于预印本阶段。",
+    "url": "https://openai.com/index/gpt-ada-physics/"
+  },
+  {
+    "published": "2026-12-21T06:50:01Z",
+    "source": "LangChain",
+    "title": "LangChain 扩大对用户消息中个人信息的检查范围",
+    "summary": "1.7.1 更新了 PIIMiddleware，新增和编辑过的用户消息都会进入检查流程，并补上 IPv6 地址识别。使用该中间件的应用可以用修改历史消息后重新提交的场景做回归测试。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1"
+  }
+]

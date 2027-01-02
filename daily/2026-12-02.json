@@ -1,0 +1,23 @@
+[
+  {
+    "published": "2026-12-02T17:00:00+00:00",
+    "source": "Google",
+    "title": "Google 发布 Gemini 4 Live 和实时语音翻译模型",
+    "summary": "开发者可以通过 Google AI Studio 和 Gemini Live API 试用这两款模型。Live 面向语音与画面的实时交互，Live Translate 负责语音翻译，覆盖 70 多种语言。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+  },
+  {
+    "published": "2026-12-02",
+    "source": "Ai2",
+    "title": "Ai2 开放 MolmoWeb 2 浏览器智能体的权重和训练数据",
+    "summary": "MolmoWeb 2 根据屏幕画面选择网页上的操作，可以在多个网站之间查找和比较信息。首批公开的三个版本从 40 亿到 270 亿参数，团队也可以用自己的网页和操作流程继续训练。",
+    "url": "https://allenai.org/blog/MolmoWeb2"
+  },
+  {
+    "published": "2026-12-03T00:17:36Z",
+    "source": "Anthropic",
+    "title": "Claude Code 可从终端把远程 MCP 服务添加到 Claude 账号",
+    "summary": "付费用户可以用 claude mcp add --web 把远程服务登记为 claude.ai 连接器。2.1.335 还为 /model、/effort 和 /mcp 等命令的参数增加了 Tab 补全。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+  }
+]

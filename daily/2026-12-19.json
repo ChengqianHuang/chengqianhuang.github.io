@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-19T09:09:59Z",
+    "source": "Ollama",
+    "title": "Ollama 0.40.25 支持导入 Mistral 5 量化权重",
+    "summary": "MLX 运行器增加了 Mistral 5 系列的量化主干导入支持。新版还调整了分词逻辑，普通消息里恰好拼出控制标记的文字会按正文处理。",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+  },
+  {
+    "published": "2026-12-19T14:25:25Z",
+    "source": "llama.cpp",
+    "title": "llama.cpp 预览版修正模型列表里的可用上下文长度",
+    "summary": "路由模式下，/v1/models 曾把模型训练时的最大窗口告诉客户端，即使运行实例只分配了更短的上下文。b13515 对已加载模型改报实例实际分配的长度，客户端据此裁剪历史对话会更准确。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13515"
+  }
+]

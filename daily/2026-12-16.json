@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-16T20:00:00+00:00",
+    "source": "Google",
+    "title": "Gemini Live Duplex 1 能边说话边听用户补充",
+    "summary": "用户打断回答或把镜头移向别处时，模型可以同时接收声音和画面。Google AI Studio 和 Live Interactions API 开放了 Live 1 与 Duplex 1，手机端 Gemini 应用首批接入的是 Live 1。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  },
+  {
+    "published": "2026-12-16T18:15:07Z",
+    "source": "Anthropic",
+    "title": "Claude Code 开始测试订阅 MCP 服务器事件",
+    "summary": "Pro、Max 和 Ultra 用户可主动开启事件订阅测试，让服务器向会话发送更新。2.1.349 还加入 Claude Platform 插件，在交互式终端中编写代码时可以检索 Claude API 文档。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+  }
+]

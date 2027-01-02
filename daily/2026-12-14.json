@@ -1,0 +1,30 @@
+[
+  {
+    "published": "2026-12-14",
+    "source": "DeepSeek",
+    "title": "DeepSeek 更新 V4.1 Flash，支持并行调用工具",
+    "summary": "1214 版已在网页、应用和 API 上线，原有 API 调用方式保持不变。模型可以同时发起多次互不依赖的工具调用，减少长任务逐步等待的时间。",
+    "url": "https://api-docs.deepseek.com/news/news261214/"
+  },
+  {
+    "published": "2026-12-14",
+    "source": "字节跳动 Seed",
+    "title": "Seed3D 3.0 支持多视角建模和局部精修",
+    "summary": "用户可以上传 1 至 6 张参考图补足不同视角，选择五档几何精度以及 4K 或 8K 纹理。制作游戏道具时，可以先用较低精度看轮廓，再单独修整某个部件。",
+    "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+  },
+  {
+    "published": "2026-12-14T18:00:00Z",
+    "source": "OpenAI",
+    "title": "ChatGPT 的 Mac 客户端推出桌面操作功能 Skydive",
+    "summary": "用户可以用语音或文字下达任务，看着 ChatGPT 在桌面应用里点击、输入，过程中也能随时改方向。首批开放给全球 Business Premium 用户，以及欧洲经济区、英国和瑞士以外的 Pro 用户。",
+    "url": "https://openai.com/index/meet-skydive/"
+  },
+  {
+    "published": "2026-12-14T19:55:28Z",
+    "source": "Anthropic",
+    "title": "Claude Code 可用历史 PR 检验代码审查规则",
+    "summary": "付费计划开始测试 /eval-builder。团队可以选取过去的拉取请求，对比改动 REVIEW.md 前后，/code-review 能否找出原来关心的问题，再决定是否采用新规则。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-10T22:04:55Z",
+    "source": "Anthropic",
+    "title": "Claude Code 支持从中断处恢复工作流",
+    "summary": "在 /workflows 中选中失败或手动停止的任务，按 p 就能恢复运行。已经完成工作的子智能体不会再跑一次，适合排查某一步出错、前面多步都已完成的长任务。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+  },
+  {
+    "published": "2026-12-11T00:32:06Z",
+    "source": "OpenAI",
+    "title": "Codex 允许切换会话时保留实时输出和编辑状态",
+    "summary": "0.177.0 支持在主对话、侧边对话和指挥中心任务之间切换，回来时可以接着查看输出或编辑草稿。云端会话还可以用 /plugins 搜索已安装的 ChatGPT 插件并补全引用。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+  }
+]

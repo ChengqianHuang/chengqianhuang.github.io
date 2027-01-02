@@ -1,0 +1,16 @@
+[
+  {
+    "published": "2026-12-26T09:30:16Z",
+    "source": "vLLM-Omni",
+    "title": "vLLM-Omni 候选版支持在服务重启后续跑长视频生成",
+    "summary": "0.36.0rc1 还在实时视频接口加入两个模型。TaoMate-R1 可以由参考图生成同步音视频流，Invoker-Render 1.0 则把实时输入的简化画面、参考图和提示词组合成视频。",
+    "url": "https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0rc1"
+  },
+  {
+    "published": "2026-12-27T06:10:55Z",
+    "source": "llama.cpp",
+    "title": "llama.cpp 预览版为多种低比特权重增加 Vulkan 计算内核",
+    "summary": "b13729 覆盖多种 IQ2、IQ3 和 IQ4 量化格式。开发者在 Radeon RX 6800 XT 上发现，部分单 token 解码任务换用新内核反而变慢，因此 AMD 上的 IQ2 和 IQ3 单 token 路径仍沿用原实现。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13729"
+  }
+]

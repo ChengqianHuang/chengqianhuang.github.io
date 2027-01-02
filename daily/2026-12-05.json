@@ -1,0 +1,9 @@
+[
+  {
+    "published": "2026-12-05T16:41:42Z",
+    "source": "Ollama",
+    "title": "Ollama 的 MLX 运行时可把闲置对话暂存到磁盘",
+    "summary": "切换模型或重启 Ollama 后，长对话可以从最近的检查点接着算，省去重新处理整段提示词的开销。0.40.22 默认让闲置记录在 24 小时后过期，磁盘用量上限为文件系统容量的 10%，并至少保留 5% 空间。",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22"
+  }
+]

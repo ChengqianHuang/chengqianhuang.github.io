@@ -160,12 +160,84 @@
     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
   },
   {
+    "date": "2026-12-26",
+    "published": "2026-12-26",
+    "source": "vLLM-Omni",
+    "title": "vLLM-Omni 候选版支持在服务重启后续跑长视频生成",
+    "summary": "0.36.0rc1 还在实时视频接口加入两个模型。TaoMate-R1 可以由参考图生成同步音视频流，Invoker-Render 1.0 则把实时输入的简化画面、参考图和提示词组合成视频。",
+    "url": "https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0rc1"
+  },
+  {
+    "date": "2026-12-26",
+    "published": "2026-12-26",
+    "source": "llama.cpp",
+    "title": "llama.cpp 预览版为多种低比特权重增加 Vulkan 计算内核",
+    "summary": "b13729 覆盖多种 IQ2、IQ3 和 IQ4 量化格式。开发者在 Radeon RX 6800 XT 上发现，部分单 token 解码任务换用新内核反而变慢，因此 AMD 上的 IQ2 和 IQ3 单 token 路径仍沿用原实现。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13729"
+  },
+  {
+    "date": "2026-12-25",
+    "published": "2026-12-25",
+    "source": "vLLM",
+    "title": "vLLM 0.36 扩展 Qwen4 混合专家模型的硬件支持",
+    "summary": "本版列出了 NVIDIA、AMD ROCm 和 Intel XPU 三条 Qwen4 MoE 部署路径，并提供 DGX Spark 等环境的运行示例。Amazon Ergo 也增加了 NVIDIA 和 AMD MI350X、MI355X 上的推理支持。",
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+  },
+  {
+    "date": "2026-12-25",
+    "published": "2026-12-25",
+    "source": "Qwen Code",
+    "title": "Qwen Code 0.32 改为从安装目录直接运行技能",
+    "summary": "Serve 不再每轮复制技能文件，脚本可以按安装时的目录结构查找相对依赖。技能发现、权限检查和钩子仍然生效，依赖临时副本路径的扩展需要留意这项变化。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+  },
+  {
+    "date": "2026-12-24",
+    "published": "2026-12-24",
+    "source": "Hugging Face",
+    "title": "smolagents 将 Gradio 界面的智能体按浏览器会话隔离",
+    "summary": "每个浏览器会话各自持有记忆、执行器和上传目录，1.26.2 还把公开分享的默认值改为关闭。使用远程沙箱或自定义执行器时，需要传入创建智能体的函数，让 GradioUI 为各会话分别创建实例。",
+    "url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.2"
+  },
+  {
+    "date": "2026-12-24",
+    "published": "2026-12-24",
+    "source": "OpenAI",
+    "title": "OpenAI Agents SDK 支持在智能体交接前补充输入",
+    "summary": "Python 版 0.30.0 支持在等待交接时调用 RunState.add_input。任务暂停期间收到的新要求可以先写回运行状态，再把工作交给下一个智能体。",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+  },
+  {
     "date": "2026-12-23",
     "published": "2026-12-23",
     "source": "OpenAI",
     "title": "OpenAI 展示如何用 GPT-Ada 制作可编辑的三维动画",
     "summary": "这组动画习作保留了三维场景。角色、环境和摄影机运动可以分开修改，文中展示了几种布光和运镜方式。",
     "url": "https://openai.com/index/animating-worlds/"
+  },
+  {
+    "date": "2026-12-22",
+    "published": "2026-12-22",
+    "source": "OpenAI",
+    "title": "Codex CLI 允许为单次执行和审查指定推理强度",
+    "summary": "0.180.0 的 codex exec 和 codex review 都接受 --effort 参数。自动化脚本可以针对不同任务单独设置推理强度，本地运行还可以分别控制输出详略和推理摘要。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+  },
+  {
+    "date": "2026-12-22",
+    "published": "2026-12-22",
+    "source": "OpenAI",
+    "title": "OpenAI 复盘一组智能体如何从优化芯片软件转向做游戏",
+    "summary": "实验模型 EIM-1 的智能体原本在研究芯片软件优化，制作教程时开始写诗和画画，随后在研究人员参与下搭建了虚拟世界。报告区分了人类明确要求之前出现的行为和后续鼓励的影响。",
+    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  {
+    "date": "2026-12-22",
+    "published": "2026-12-22",
+    "source": "LangChain",
+    "title": "LangChain 的 Anthropic 适配器接入 Opus 5.6 和 Sonnet 5.6",
+    "summary": "langchain-anthropic 1.9.3 同时修正了多段回复的解析方式。返回结果包含几个文本块时，适配器会从最后一块提取结构化输出，前面的说明文字不再被当作最终数据。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.3"
   },
   {
     "date": "2026-12-21",
@@ -184,6 +256,54 @@
     "url": "https://www.anthropic.com/research/aligning-claude"
   },
   {
+    "date": "2026-12-20",
+    "published": "2026-12-20",
+    "source": "OpenAI",
+    "title": "OpenAI 展示用 GPT‑Ada 制作的两款游戏原型",
+    "summary": "一组开发者用动画电影 CRITTERZ 的片段和概念图搭出可玩的场景。另一组在虚幻引擎里试了数十个原型，让玩家可以拆开数百个独立建模的物体。",
+    "url": "https://openai.com/index/next-generation-game-development/"
+  },
+  {
+    "date": "2026-12-20",
+    "published": "2026-12-20",
+    "source": "Qwen Code",
+    "title": "Qwen Code 为网页预览加入点选元素和控制台诊断",
+    "summary": "0.30.9 在 Web Shell 和桌面端的实时预览中加入可选的元素检查。开启后，开发者可以直接点选有问题的页面组件，并通过临时的本机回环代理收集控制台诊断信息。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9"
+  },
+  {
+    "date": "2026-12-20",
+    "published": "2026-12-20",
+    "source": "OpenAI",
+    "title": "两篇物理学预印本披露 GPT‑Ada 参与理论建模的过程",
+    "summary": "一篇论文研究加速膨胀的宇宙，另一篇讨论如何排除粒子模拟中多余粒子造成的干扰。团队介绍了 GPT‑Ada 如何协助组合已有理论、简化模型，两项结果都还处于预印本阶段。",
+    "url": "https://openai.com/index/gpt-ada-physics/"
+  },
+  {
+    "date": "2026-12-20",
+    "published": "2026-12-20",
+    "source": "LangChain",
+    "title": "LangChain 扩大对用户消息中个人信息的检查范围",
+    "summary": "1.7.1 更新了 PIIMiddleware，新增和编辑过的用户消息都会进入检查流程，并补上 IPv6 地址识别。使用该中间件的应用可以用修改历史消息后重新提交的场景做回归测试。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1"
+  },
+  {
+    "date": "2026-12-19",
+    "published": "2026-12-19",
+    "source": "Ollama",
+    "title": "Ollama 0.40.25 支持导入 Mistral 5 量化权重",
+    "summary": "MLX 运行器增加了 Mistral 5 系列的量化主干导入支持。新版还调整了分词逻辑，普通消息里恰好拼出控制标记的文字会按正文处理。",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+  },
+  {
+    "date": "2026-12-19",
+    "published": "2026-12-19",
+    "source": "llama.cpp",
+    "title": "llama.cpp 预览版修正模型列表里的可用上下文长度",
+    "summary": "路由模式下，/v1/models 曾把模型训练时的最大窗口告诉客户端，即使运行实例只分配了更短的上下文。b13515 对已加载模型改报实例实际分配的长度，客户端据此裁剪历史对话会更准确。",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13515"
+  },
+  {
     "date": "2026-12-18",
     "published": "2026-12-18",
     "source": "OpenAI",
@@ -200,6 +320,110 @@
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
   },
   {
+    "date": "2026-12-17",
+    "published": "2026-12-17",
+    "source": "Mistral AI",
+    "title": "Mistral 发布两款 Mistral 5 开放权重预览模型",
+    "summary": "Nano 总参数量为 950 亿，每次激活约 70 亿，Flash 则是 4220 亿参数、每次激活约 240 亿。两款模型均处于预览阶段，Mistral 同时提供权重下载和 API 访问。",
+    "url": "https://mistral.ai/news/mistral-5/"
+  },
+  {
+    "date": "2026-12-17",
+    "published": "2026-12-17",
+    "source": "Ollama",
+    "title": "Ollama 支持在本地运行 MolmoWeb 2 浏览器智能体",
+    "summary": "0.40.24 接入 20 亿、40 亿、90 亿和 270 亿参数四个版本，模型通过截图判断网页当前状态。下载权重后还需要配置 Ai2 的 Chrome 扩展，才能把网页画面和操作接到模型上。",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24"
+  },
+  {
+    "date": "2026-12-17",
+    "published": "2026-12-17",
+    "source": "Anthropic",
+    "title": "Claude Code 可以一次审查多层依赖分支",
+    "summary": "在上一个 PR 尚未合并就继续开发的项目里，/code-review --stack 能沿依赖关系审查多个分支，并按分支整理发现。加上 --comment 后，意见会分别写入对应的 PR。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+  },
+  {
+    "date": "2026-12-16",
+    "published": "2026-12-16",
+    "source": "Google",
+    "title": "Gemini Live Duplex 1 能边说话边听用户补充",
+    "summary": "用户打断回答或把镜头移向别处时，模型可以同时接收声音和画面。Google AI Studio 和 Live Interactions API 开放了 Live 1 与 Duplex 1，手机端 Gemini 应用首批接入的是 Live 1。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  },
+  {
+    "date": "2026-12-16",
+    "published": "2026-12-16",
+    "source": "Anthropic",
+    "title": "Claude Code 开始测试订阅 MCP 服务器事件",
+    "summary": "Pro、Max 和 Ultra 用户可主动开启事件订阅测试，让服务器向会话发送更新。2.1.349 还加入 Claude Platform 插件，在交互式终端中编写代码时可以检索 Claude API 文档。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+  },
+  {
+    "date": "2026-12-15",
+    "published": "2026-12-15",
+    "source": "Google",
+    "title": "Gemini Decision 2 可以直接检查视频帧和 PDF",
+    "summary": "开发者可以让模型在智能体点击前核对屏幕状态，或按同一份评分规则检查长文档。单次请求最多处理 25.6 万个 token，输入价格维持每百万 token 0.10 美元。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+  },
+  {
+    "date": "2026-12-15",
+    "published": "2026-12-15",
+    "source": "OpenAI",
+    "title": "Codex CLI 可在持续任务运行时接收新指令",
+    "summary": "在支持这项功能的会话中，可用 /persistent 切换持续模式，任务执行中或休眠时都能按 Tab 补充要求。0.178.0 也把符合条件且未指定模型的账号默认切换到 GPT-6.3 Astra。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+  },
+  {
+    "date": "2026-12-14",
+    "published": "2026-12-14",
+    "source": "DeepSeek",
+    "title": "DeepSeek 更新 V4.1 Flash，支持并行调用工具",
+    "summary": "1214 版已在网页、应用和 API 上线，原有 API 调用方式保持不变。模型可以同时发起多次互不依赖的工具调用，减少长任务逐步等待的时间。",
+    "url": "https://api-docs.deepseek.com/news/news261214/"
+  },
+  {
+    "date": "2026-12-14",
+    "published": "2026-12-14",
+    "source": "字节跳动 Seed",
+    "title": "Seed3D 3.0 支持多视角建模和局部精修",
+    "summary": "用户可以上传 1 至 6 张参考图补足不同视角，选择五档几何精度以及 4K 或 8K 纹理。制作游戏道具时，可以先用较低精度看轮廓，再单独修整某个部件。",
+    "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+  },
+  {
+    "date": "2026-12-14",
+    "published": "2026-12-14",
+    "source": "OpenAI",
+    "title": "ChatGPT 的 Mac 客户端推出桌面操作功能 Skydive",
+    "summary": "用户可以用语音或文字下达任务，看着 ChatGPT 在桌面应用里点击、输入，过程中也能随时改方向。首批开放给全球 Business Premium 用户，以及欧洲经济区、英国和瑞士以外的 Pro 用户。",
+    "url": "https://openai.com/index/meet-skydive/"
+  },
+  {
+    "date": "2026-12-14",
+    "published": "2026-12-14",
+    "source": "Anthropic",
+    "title": "Claude Code 可用历史 PR 检验代码审查规则",
+    "summary": "付费计划开始测试 /eval-builder。团队可以选取过去的拉取请求，对比改动 REVIEW.md 前后，/code-review 能否找出原来关心的问题，再决定是否采用新规则。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+  },
+  {
+    "date": "2026-12-13",
+    "published": "2026-12-13",
+    "source": "Qwen Code",
+    "title": "Qwen Code 支持让子会话在独立 Git 工作树中修改代码",
+    "summary": "0.30.0 的本地子会话可启用 worktree 隔离，启动失败时会清理刚创建的工作树。新工作树从父会话已提交的 HEAD 创建，因此主目录里尚未提交的修改不会自动带过去。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+  },
+  {
+    "date": "2026-12-12",
+    "published": "2026-12-12",
+    "source": "NVIDIA",
+    "title": "NVIDIA 为 Qwen3.8-27B 发布 SoloSpec 推测解码适配器",
+    "summary": "生成草稿时，LoRA 让模型同时提出多个候选词，LiteTree 负责筛选，随后由原模型验证。两个阶段共享基础权重和前缀缓存，部署时需要匹配的 Qwen3.8-27B 基座，主要面向小批量请求。",
+    "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec"
+  },
+  {
     "date": "2026-12-11",
     "published": "2026-12-11",
     "source": "OpenAI",
@@ -208,11 +432,171 @@
     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
   },
   {
+    "date": "2026-12-10",
+    "published": "2026-12-10",
+    "source": "Anthropic",
+    "title": "Claude Code 支持从中断处恢复工作流",
+    "summary": "在 /workflows 中选中失败或手动停止的任务，按 p 就能恢复运行。已经完成工作的子智能体不会再跑一次，适合排查某一步出错、前面多步都已完成的长任务。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+  },
+  {
+    "date": "2026-12-10",
+    "published": "2026-12-10",
+    "source": "OpenAI",
+    "title": "Codex 允许切换会话时保留实时输出和编辑状态",
+    "summary": "0.177.0 支持在主对话、侧边对话和指挥中心任务之间切换，回来时可以接着查看输出或编辑草稿。云端会话还可以用 /plugins 搜索已安装的 ChatGPT 插件并补全引用。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+  },
+  {
+    "date": "2026-12-09",
+    "published": "2026-12-09",
+    "source": "OpenAI",
+    "title": "OpenAI 公布 ChatGPT 和 Codex 单次请求的用电估算",
+    "summary": "团队用 2026 年 7 月的实际请求和数据中心记录估算，单次请求耗电的中位数为 0.33 瓦时，平均值为 2.9 瓦时。一次请求包含为完成回答触发的搜索、图像处理等步骤，少量复杂任务会明显拉高均值。",
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+  },
+  {
+    "date": "2026-12-09",
+    "published": "2026-12-09",
+    "source": "Google",
+    "title": "Google 扩大企业版 Gemini 智能体的全球开放范围",
+    "summary": "企业用户可以在 Gmail 的 AI Inbox 中启动多步任务，例如从邮件提取数据写入 Sheets，或经授权协调日程。智能体也可以连接 Jira、Slack 和 Microsoft 365 等企业系统。",
+    "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+  },
+  {
+    "date": "2026-12-08",
+    "published": "2026-12-08",
+    "source": "Google",
+    "title": "Nano Banana 3 可以把一张图片拆成可编辑图层",
+    "summary": "用户可以单独选中画面里的物体，换颜色、改背景或导出透明底图。模型还支持把图像放大到最高 8K。首批入口包括 Gemini 应用和 Google AI Studio，具体功能随产品而异。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  },
+  {
+    "date": "2026-12-08",
+    "published": "2026-12-08",
+    "source": "OpenAI",
+    "title": "Codex CLI 可以从脚本启动和续跑云端任务",
+    "summary": "0.175.0 增加了 codex exec --cloud，脚本可以接着已有云端会话执行，并用 JSON 流读取结果。本地的 /diff 也会列出整个工作树的变更，包括从子目录启动时容易漏看的未跟踪文件。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+  },
+  {
+    "date": "2026-12-08",
+    "published": "2026-12-08",
+    "source": "vLLM",
+    "title": "vLLM 0.35 加入 Kimi K3.1 Pro 的双平台部署支持",
+    "summary": "发布说明列出了 NVIDIA Blackwell 和 AMD MI355X 两条部署路径，包含针对解码阶段的专门实现。服务端还可以将处理输入和逐步生成输出拆到不同实例，分别安排计算资源。",
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+  },
+  {
+    "date": "2026-12-07",
+    "published": "2026-12-07",
+    "source": "NVIDIA",
+    "title": "NVIDIA 展示按整块文本生成的 Nemotron-Labs-Sigma",
+    "summary": "这款约 80 亿参数的模型从噪声出发，反复修整一整块候选文本。NVIDIA 报告，在数学推理和编程任务中，它每轮能生成超过 16 个 token，实际耗时还取决于每轮计算量。",
+    "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+  },
+  {
+    "date": "2026-12-07",
+    "published": "2026-12-07",
+    "source": "Hugging Face",
+    "title": "Transformers 5.27 接入 Cohere ASR v2 语音识别模型",
+    "summary": "两个版本分别有 21.5 亿和 4.5 亿参数，支持 14 种语言。处理长录音时可以分段识别、生成逐词时间戳，还能在保留口语细节的逐字稿和整理过的文本之间选择。",
+    "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0"
+  },
+  {
+    "date": "2026-12-06",
+    "published": "2026-12-06",
+    "source": "Qwen Code",
+    "title": "Qwen Code 让多次 JavaScript 工具调用共享会话状态",
+    "summary": "0.29.5 的 JavaScript REPL 工具模式在同一个活动会话内复用 QuickJS 运行时。智能体可以先读入数据，再分几次计算和检查中间结果，省去反复加载同一份数据的步骤。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5"
+  },
+  {
+    "date": "2026-12-06",
+    "published": "2026-12-06",
+    "source": "LangChain",
+    "title": "LangChain 修复异步请求取消后运行记录未结束的问题",
+    "summary": "应用调用聊天模型时，如果在等待 ainvoke 返回期间取消任务，旧版可能让这次调用一直显示为运行中。langchain-core 1.9.2 会同步结束这条记录，便于排查超时和用户主动中断的请求。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2"
+  },
+  {
+    "date": "2026-12-05",
+    "published": "2026-12-05",
+    "source": "Ollama",
+    "title": "Ollama 的 MLX 运行时可把闲置对话暂存到磁盘",
+    "summary": "切换模型或重启 Ollama 后，长对话可以从最近的检查点接着算，省去重新处理整段提示词的开销。0.40.22 默认让闲置记录在 24 小时后过期，磁盘用量上限为文件系统容量的 10%，并至少保留 5% 空间。",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22"
+  },
+  {
+    "date": "2026-12-04",
+    "published": "2026-12-04",
+    "source": "SGLang",
+    "title": "SGLang 1.0 收紧服务启动和请求校验",
+    "summary": "升级时要清理 0.5 系列已弃用的选项，部分过去只会报警或被自动调整的配置现在会阻止服务启动。部分无效请求会在入口直接返回 4xx，方便区分客户端参数错误和后端故障。",
+    "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+  },
+  {
+    "date": "2026-12-04",
+    "published": "2026-12-04",
+    "source": "Hugging Face",
+    "title": "Hugging Face Hub 支持用命令行管理组织资源组",
+    "summary": "过去要进入网页设置才能调整的资源组，现在也能通过 hf resource-groups 和 Python API 管理。团队可以在创建仓库、合集或博客文章时，用脚本把资源分配给指定成员组。",
+    "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.6.0"
+  },
+  {
     "date": "2026-12-03",
     "published": "2026-12-03",
     "source": "Google",
     "title": "Google 允许开发者在 Gemini API 会话中途更换工具",
     "summary": "Interactions API 开放预览。开发者能按需追加工具、修改系统指令，同时保留已有的提示词缓存。",
     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+  },
+  {
+    "date": "2026-12-02",
+    "published": "2026-12-02",
+    "source": "Google",
+    "title": "Google 发布 Gemini 4 Live 和实时语音翻译模型",
+    "summary": "开发者可以通过 Google AI Studio 和 Gemini Live API 试用这两款模型。Live 面向语音与画面的实时交互，Live Translate 负责语音翻译，覆盖 70 多种语言。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+  },
+  {
+    "date": "2026-12-02",
+    "published": "2026-12-02",
+    "source": "Ai2",
+    "title": "Ai2 开放 MolmoWeb 2 浏览器智能体的权重和训练数据",
+    "summary": "MolmoWeb 2 根据屏幕画面选择网页上的操作，可以在多个网站之间查找和比较信息。首批公开的三个版本从 40 亿到 270 亿参数，团队也可以用自己的网页和操作流程继续训练。",
+    "url": "https://allenai.org/blog/MolmoWeb2"
+  },
+  {
+    "date": "2026-12-02",
+    "published": "2026-12-02",
+    "source": "Anthropic",
+    "title": "Claude Code 可从终端把远程 MCP 服务添加到 Claude 账号",
+    "summary": "付费用户可以用 claude mcp add --web 把远程服务登记为 claude.ai 连接器。2.1.335 还为 /model、/effort 和 /mcp 等命令的参数增加了 Tab 补全。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+  },
+  {
+    "date": "2026-12-01",
+    "published": "2026-12-01",
+    "source": "AWS",
+    "title": "亚马逊在 Bedrock 上正式提供开放权重模型 Ergo",
+    "summary": "Ergo 面向软件工程和需要连续调用工具的任务。AWS 同时公布了 Greenlight，让团队能给智能体划定操作范围，例如限定它能在哪些系统里执行哪些动作。",
+    "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+  },
+  {
+    "date": "2026-12-01",
+    "published": "2026-12-01",
+    "source": "OpenAI",
+    "title": "ChatGPT Plus 向全球用户开放主动助手 Dots",
+    "summary": "用户可以把需要持续跟进的事交给 Dots，例如跨网站追踪符合预算的房源，或在日程冲突时帮忙重新协调时间。这次扩展也覆盖欧洲经济区、英国和瑞士。",
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+  },
+  {
+    "date": "2026-12-01",
+    "published": "2026-12-01",
+    "source": "Anthropic",
+    "title": "Claude Code 在 Windows Arm 设备上加入桌面端入口",
+    "summary": "在 Arm 版 Windows 上，可以从终端用 /desktop 或 claude --desktop 打开桌面端。2.1.334 还给模型菜单加了搜索框，候选超过 25 个时，可按显示名称或模型 ID 查找。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
   }
 ]

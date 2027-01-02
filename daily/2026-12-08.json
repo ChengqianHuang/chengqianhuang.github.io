@@ -1,0 +1,23 @@
+[
+  {
+    "published": "2026-12-08T17:00:00+00:00",
+    "source": "Google",
+    "title": "Nano Banana 3 可以把一张图片拆成可编辑图层",
+    "summary": "用户可以单独选中画面里的物体，换颜色、改背景或导出透明底图。模型还支持把图像放大到最高 8K。首批入口包括 Gemini 应用和 Google AI Studio，具体功能随产品而异。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  },
+  {
+    "published": "2026-12-09T01:53:45Z",
+    "source": "OpenAI",
+    "title": "Codex CLI 可以从脚本启动和续跑云端任务",
+    "summary": "0.175.0 增加了 codex exec --cloud，脚本可以接着已有云端会话执行，并用 JSON 流读取结果。本地的 /diff 也会列出整个工作树的变更，包括从子目录启动时容易漏看的未跟踪文件。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+  },
+  {
+    "published": "2026-12-08T11:07:57Z",
+    "source": "vLLM",
+    "title": "vLLM 0.35 加入 Kimi K3.1 Pro 的双平台部署支持",
+    "summary": "发布说明列出了 NVIDIA Blackwell 和 AMD MI355X 两条部署路径，包含针对解码阶段的专门实现。服务端还可以将处理输入和逐步生成输出拆到不同实例，分别安排计算资源。",
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+  }
+]
