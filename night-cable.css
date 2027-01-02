@@ -1,0 +1,120 @@
+/* 夜缆 / Night Cable — 独立游戏页。只给舞台和 HUD 写样式，页头页脚沿用站内。 */
+.night-main { max-width: 1160px; padding-top: 20px; padding-bottom: 34px; }
+.night-heading {
+  display: flex; align-items: end; justify-content: space-between; gap: 20px;
+  max-width: calc(clamp(300px, calc(100svh - 320px), 540px) * 16 / 9);
+  margin: 0 auto 16px;
+}
+.night-heading > div { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.night-heading h1 { margin: 0; font-size: 28px; line-height: 1.25; letter-spacing: -.05em; white-space: nowrap; }
+.night-heading p { margin: 5px 0 0; color: var(--fg-muted); font-size: 12px; }
+.night-tag { color: #9a633b; font: 600 11px/1.5 ui-monospace, Menlo, monospace; letter-spacing: .12em; white-space: nowrap; }
+:root[data-theme="dark"] .night-tag { color: #e7b680; }
+
+.night-machine {
+  position: relative;
+  max-width: calc(clamp(300px, calc(100svh - 320px), 540px) * 16 / 9);
+  margin: 0 auto;
+  background: #071420;
+  color: #e7f2fb;
+  border: 1px solid #1e3850;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 50px #0a1a2a1f;
+  scroll-margin-top: 76px;
+}
+.night-machine [hidden] { display: none !important; }
+.night-machine button:focus-visible, #night-canvas:focus-visible { outline: 2px solid #ffc978; outline-offset: -3px; }
+
+.night-hud {
+  display: flex; align-items: center; gap: clamp(10px, 2vw, 26px);
+  padding: 8px 16px; min-height: 62px;
+  background: #0a1b2c; border-bottom: 1px solid #ffffff10;
+}
+.night-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.night-stat > span { color: #7fa0b8; font-size: 10px; letter-spacing: .08em; }
+.night-stat strong { font: 600 20px/1.25 ui-monospace, Menlo, Consolas, monospace; color: #ffe2a8; font-variant-numeric: tabular-nums; }
+.night-stat small { color: #7fa0b8; font-size: 10px; }
+.night-stat .night-sub { flex-basis: 100%; font-size: 10px; color: #7fa0b8; }
+.night-combo strong { color: #fff3c4; text-shadow: 0 0 12px #ffd27a88; }
+.night-combo span { color: #ffd27a; }
+.night-stat .night-sub b { color: #cfe4f3; font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.night-tools { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; }
+.night-tools button {
+  min-height: 32px; padding: 5px 10px;
+  background: #10283c; color: #d8e8f4; border: 1px solid #29506d; border-radius: 6px;
+  font: inherit; font-size: 11px; cursor: pointer;
+}
+.night-tools button:hover:enabled { border-color: #ffc978; }
+.night-tools button:disabled { opacity: .45; cursor: default; }
+
+.night-stage { position: relative; background: #030812; isolation: isolate; }
+#night-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; touch-action: none; cursor: pointer; }
+
+.night-overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 20px;
+  background: linear-gradient(180deg, #04101c66, #04101cd0 45%, #04101ceb);
+}
+.night-card { max-width: 430px; text-align: center; }
+.night-kicker { margin: 0 0 8px; font: 600 10px/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .22em; color: #ffc978; }
+.night-card h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.04em; color: #f2f8ff; }
+.night-card p { margin: 0 0 14px; font-size: 12px; line-height: 1.85; color: #b6cbdc; }
+.night-card .night-keys { font-size: 10px; color: #8ea9bd; }
+#night-start {
+  min-height: 44px; min-width: 152px; padding: 11px 24px;
+  background: #ffc978; border: 0; border-radius: 8px; color: #2a1c09;
+  font: 700 14px/1.5 system-ui, sans-serif; cursor: pointer;
+}
+#night-start:hover { background: #ffd99b; }
+.night-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 14px auto 16px; max-width: 360px; background: #ffffff22; }
+.night-result > div { background: #071726; padding: 10px 8px; }
+.night-result span { display: block; font-size: 10px; color: #7fa0b8; }
+.night-result b { display: block; margin-top: 3px; font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #ffdca0; }
+
+#night-hold-hint {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  margin: 0; padding: 6px 12px;
+  font-size: 11px; color: #cfe4f3; white-space: nowrap;
+  background: #071726cc; border: 1px solid #ffffff1f; border-radius: 999px;
+  pointer-events: none;
+}
+
+.night-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.night-machine:fullscreen, .night-machine.is-expanded {
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: none; margin: 0; border: 0; border-radius: 0; width: 100%; height: 100%;
+}
+.night-machine.is-expanded { position: fixed; inset: 0; z-index: 60; }
+body.night-expanded { overflow: hidden; }
+.night-machine:fullscreen .night-stage, .night-machine.is-expanded .night-stage { display: grid; place-items: center; min-height: 0; }
+.night-machine:fullscreen #night-canvas, .night-machine.is-expanded #night-canvas { width: min(100%, calc((100dvh - 96px) * 16 / 9)); height: auto; }
+
+@media (max-width: 800px) {
+  .night-heading, .night-machine { max-width: 100%; }
+  /* 竖屏时画布只有 16:9 那么高，菜单放不进画面里，就让它排在画布下面。 */
+  .night-overlay { position: static; padding: 16px 14px 20px; }
+  .night-card { max-width: none; }
+  .night-card h2 { font-size: 24px; margin-bottom: 8px; }
+  .night-card p { font-size: 12px; margin-bottom: 10px; }
+  .night-heading { align-items: start; flex-direction: column; gap: 4px; }
+  .night-hud { gap: 12px; padding: 7px 12px; min-height: 56px; }
+  .night-stat strong { font-size: 16px; }
+  .night-speed { display: none; }
+  .night-combo strong { font-size: 16px; }
+  .night-tools button { font-size: 10px; padding: 4px 8px; min-height: 30px; }
+}
+@media (max-width: 520px) {
+  .night-heading h1 { font-size: 22px; }
+  .night-heading p { font-size: 11px; }
+  .night-stat small { display: none; }
+  .night-card h2 { font-size: 26px; }
+  .night-card p { font-size: 11px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .night-heading { display: none; }
+  .night-machine { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #night-start, .night-tools button { transition: none; }
+}
