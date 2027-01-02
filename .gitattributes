@@ -7,3 +7,8 @@ periapsis/dist/* linguist-generated=true -whitespace
 
 # Preserve the submitted poster bytes for its recorded checksum.
 pelican-assets/iceman-free-opencode-2027-01-01-animated-01-poster.svg -text
+
+# Preserve the submitted MiniMax M4 bytes for their recorded checksums.
+pelican-assets/minimax-m4-mcode-2027-01-02-animated-01.svg -text
+pelican-assets/minimax-m4-mcode-2027-01-02-animated-01-source.svg -text
+pelican-assets/minimax-m4-mcode-2027-01-02-animated-01-poster.svg -text
