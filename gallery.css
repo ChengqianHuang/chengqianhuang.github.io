@@ -4,7 +4,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
-.gallery-grid :is(.game-card, .pelican-card) {
+.gallery-grid :is(.game-tile, .pelican-card) {
   min-width: 0;
   display: block;
   color: var(--fg);
@@ -15,7 +15,7 @@
   overflow: hidden;
   transition: border-color .2s, transform .2s;
 }
-.gallery-grid :is(.game-card, .pelican-card):hover { border-color: var(--accent); transform: translateY(-3px); }
+.gallery-grid :is(.game-tile, .pelican-card):hover { border-color: var(--accent); transform: translateY(-3px); }
 .gallery-grid a:hover h3 { color: var(--accent); }
 .gallery-grid a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .gallery-grid img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -29,5 +29,5 @@
   .gallery-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery-grid :is(.game-card, .pelican-card):hover { transform: none; }
+  .gallery-grid :is(.game-tile, .pelican-card):hover { transform: none; }
 }

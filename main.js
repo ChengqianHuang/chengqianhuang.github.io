@@ -10,6 +10,7 @@ const landing = document.querySelector('.landing');
 const brand = document.querySelector('.brand');
 let active = null;
 let notesReady;
+let showGames;
 let initialized = false;
 let fromComparison = false;
 let returnTarget;
@@ -25,7 +26,11 @@ landing.addEventListener('click', event => {
 const loaders = new Map([
   ['#notes', loadNotes],
   ['#ai-news', loadNews],
-  ['#arcade', () => import('./games.js?v=4')],
+  ['#arcade', async () => {
+    const { initGames } = await import('./games.js?v=5');
+    showGames = await initGames();
+    showGames(location.hash);
+  }],
   ['#pelican-preview', () => import('./pelican.js?v=1.1.7')],
 ]);
 
@@ -85,6 +90,7 @@ function showSection() {
   }
   if (section === '#notes') showNotes(hash);
   if (section === '#ai-news') showNews(hash);
+  if (section === '#arcade') showGames?.(hash);
 }
 
 function navigate(hash) {

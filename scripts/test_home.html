@@ -210,6 +210,28 @@
       card.getAttribute('href') === game.url && card.querySelector('img').getAttribute('src') === game.cover &&
       card.querySelector('h3').textContent === game.title)), '游戏入口、封面或名称不完整');
     checkGallery(gameCards, '游戏', 1/2);
+    assert(!find('#arcade a[href*="games.html"]'), '游戏栏目仍跳转二级列表');
+    const category = id => find(`.game-filters [data-category="${id}"]`);
+    const previousLength = frame.contentWindow.history.length;
+    for (const id of new Set(games.map(game => game.category))) {
+      const filter = category(id) || category('more');
+      filter.click();
+      const filtered = all('#arcade .game-card');
+      const expected = games.filter(game => (category(game.category) || category('more')) === filter);
+      assert(filter.getAttribute('aria-pressed') === 'true' && filtered.length === expected.length &&
+        expected.every(game => filtered.some(card => card.getAttribute('href') === game.url)), '分类筛选错误');
+      checkWidths('游戏分类');
+    }
+    category('').click();
+    assert(frame.contentWindow.history.length === previousLength && all('#arcade .game-card').length === games.length,
+      '切换游戏分类不应增加返回步骤或遗漏游戏');
+    const help = find('#arcade .game-help');
+    help.querySelector('summary').click();
+    const firstGame = games.find(game => game.url === gameCards[0].getAttribute('href'));
+    assert(help.open && help.textContent.includes(firstGame.description) && help.textContent.includes(firstGame.controls),
+      '玩法未在卡片内展开');
+    help.querySelector('summary').click();
+    checkSection('arcade');
     tab('pelican-preview').click();
     checkSection('pelican-preview');
     await until(() => find('.pelican-card img'), '鹈鹕预览加载失败');
@@ -247,6 +269,9 @@
     await until(() => find('.note-series [aria-current]'), '分享的搜索结果没有加载');
     checkSection('notes');
     assert(find('.note-series [aria-current]').dataset.series === series && all('.note-row:not([hidden])').length === 1, '没有恢复专题和搜索');
+    await load('/games.html#group-physics');
+    await until(() => category('physics')?.getAttribute('aria-pressed') === 'true', '旧游戏分类链接没有定位到原分类');
+    checkSection('arcade');
     await load('/?legacy-test#projects');
     await until(() => find('.note-series [aria-current]'), '旧项目链接没有加载笔记');
     checkSection('notes');
@@ -298,7 +323,7 @@
     await until(() => find('#ownership-experiment') && frame.contentDocument.readyState === 'complete', '旧长文链接无法跳转');
     assert(frame.contentWindow.location.hash === '#ownership-experiment', '旧长文锚点丢失');
     checkWidths('飞书长文');
-    result.textContent = '通过 · 存档与独立正文、 深圳湾四时段、鹈鹕对比、游戏精选与日报摘要、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
+    result.textContent = '通过 · 存档与独立正文、 深圳湾四时段、鹈鹕对比、游戏精选与日报摘要、首屏布局、键盘导航、五个栏目、旧项目链接、日报分期与翻页、专题目录、搜索及重置、旧文章地址、最新笔记、游戏筛选、玩法、旧分类链接、全部游戏与鹈鹕大卡片、首尾切换、动画复用、分享链接';
   } catch (error) {
     result.textContent = '失败 · ' + error.message;
     throw error;

@@ -91,4 +91,4 @@ npm run check --prefix scripts/publish
 
 ## 小游戏
 
-游戏列表见 [games.html](games.html)。新增游戏与首页排版约定见 [GAMES.md](GAMES.md)，首页和完整列表共用 `games.json`。
+游戏列表见 [小游戏](https://chengqianhuang.github.io/#arcade)。新增游戏与首页排版约定见 [GAMES.md](GAMES.md)，首页和分类筛选共用 `games.json`。
