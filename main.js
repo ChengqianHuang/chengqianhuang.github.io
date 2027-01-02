@@ -62,6 +62,10 @@ function showSection() {
       tab.setAttribute('aria-expanded', String(tab === active));
       document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== active;
     });
+    if (active) {
+      const header = document.querySelector(section + ' .vista');
+      import('./bay/sections.js?v=1').then(({ mountVista }) => mountVista(header));
+    }
     document.title = (active ? active.textContent + ' - ' : '') + 'Chengqian Huang';
     const restoreY = !active && history.state?.landingY;
     window.scrollTo(0, restoreY || 0);
