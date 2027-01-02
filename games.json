@@ -1,5 +1,14 @@
 [
   {
+    "id": "doudizhu",
+    "title": "斗地主",
+    "description": "和两位电脑对家叫分抢地主。单张、顺子、飞机、炸弹样样能出，先出完手牌的一方获胜。",
+    "controls": "点牌选中 · Enter 出牌 · H 提示 · 炸弹火箭翻倍",
+    "url": "/games/doudizhu.html",
+    "cover": "/game-assets/doudizhu.svg",
+    "category": "board"
+  },
+  {
     "id": "night-cable",
     "title": "夜缆",
     "description": "按住喷缆挂在灯柱上摆荡，松开腾空，飞越深圳湾的夜海；掉进海里就结束。",

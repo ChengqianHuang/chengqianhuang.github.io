@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440">
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="38%" r="85%">
+      <stop offset="0%" stop-color="#1d7a4f"/>
+      <stop offset="55%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#0b3b20"/>
+    </radialGradient>
+    <linearGradient id="cardface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffef7"/>
+      <stop offset="100%" stop-color="#f1efe2"/>
+    </linearGradient>
+    <linearGradient id="cardback" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="440" fill="url(#felt)"/>
+  <!-- 桌沿 -->
+  <rect x="0" y="0" width="720" height="440" fill="none" stroke="#052e16" stroke-width="14" opacity="0.8"/>
+  <rect x="10" y="10" width="700" height="420" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.18" rx="18"/>
+
+  <!-- 中央高光 -->
+  <ellipse cx="360" cy="240" rx="230" ry="120" fill="#ffffff" opacity="0.04"/>
+
+  <!-- 地主帽徽 -->
+  <g transform="translate(360 96)" filter="url(#soft)">
+    <path d="M -44 14 L -30 -22 L -14 2 L 0 -30 L 14 2 L 30 -22 L 44 14 Z" fill="url(#crown)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-50" y="14" width="100" height="14" rx="6" fill="#c2410c" stroke="#7c2d12" stroke-width="3"/>
+    <circle cx="0" cy="-30" r="5" fill="#fde68a"/>
+  </g>
+
+  <!-- 三张扇形牌：黑桃A / 红桃K / 王牌 -->
+  <g transform="translate(360 262)">
+    <g transform="rotate(-18) translate(-88 6)" filter="url(#soft)">
+      <rect x="-52" y="-72" width="104" height="144" rx="10" fill="url(#cardface)" stroke="#3f3f2f" stroke-width="2"/>
+      <text x="0" y="-26" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#1a1a1a" text-anchor="middle">A</text>
+      <text x="0" y="34" font-family="Georgia, serif" font-size="40" fill="#1a1a1a" text-anchor="middle">♠</text>
+    </g>
+    <g filter="url(#soft)">
+      <rect x="-52" y="-78" width="104" height="144" rx="10" fill="url(#cardface)" stroke="#3f3f2f" stroke-width="2"/>
+      <text x="0" y="-32" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#c0392b" text-anchor="middle">K</text>
+      <text x="0" y="30" font-family="Georgia, serif" font-size="40" fill="#c0392b" text-anchor="middle">♥</text>
+    </g>
+    <g transform="rotate(18) translate(88 6)" filter="url(#soft)">
+      <rect x="-52" y="-72" width="104" height="144" rx="10" fill="url(#cardface)" stroke="#3f3f2f" stroke-width="2"/>
+      <text x="0" y="-24" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="30" font-weight="700" fill="#c0392b" text-anchor="middle">大王</text>
+      <text x="0" y="36" font-family="Georgia, serif" font-size="34" fill="#c0392b" text-anchor="middle">☀</text>
+    </g>
+  </g>
+
+  <!-- 炸弹引信点缀 -->
+  <g transform="translate(128 96)" opacity="0.9">
+    <circle cx="0" cy="0" r="16" fill="#1f2937" stroke="#111827" stroke-width="3"/>
+    <circle cx="-5" cy="-5" r="4" fill="#4b5563"/>
+    <path d="M 12 -10 Q 24 -22 18 -34" fill="none" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 16 -36 q 4 -6 10 -4 q -2 6 -10 4" fill="#f97316"/>
+  </g>
+  <g transform="translate(588 344)" opacity="0.9">
+    <circle cx="0" cy="0" r="16" fill="#1f2937" stroke="#111827" stroke-width="3"/>
+    <circle cx="-5" cy="-5" r="4" fill="#4b5563"/>
+    <path d="M 12 -10 Q 24 -22 18 -34" fill="none" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 16 -36 q 4 -6 10 -4 q -2 6 -10 4" fill="#f97316"/>
+  </g>
+</svg>
