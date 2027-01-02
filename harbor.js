@@ -1,4 +1,4 @@
-import { element, readIndex } from './collections.js?v=7';
+import { element, readIndex } from './collections.js?v=8';
 import { dailyIssues, issuePath } from './ai-daily.mjs?v=3';
 import { homeGames } from './game-catalog.mjs';
 import { galleryEntries } from './bay/entries.js';

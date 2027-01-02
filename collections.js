@@ -74,18 +74,70 @@ function storyLink(story) {
   return item;
 }
 
+const monthTitle = dates.querySelector('strong');
+const [earlier, later] = dates.querySelectorAll('button');
+const days = dates.querySelector('.issue-days');
+const counts = new Map();
+let months = [];
+
 function buildDates() {
-  dates.replaceChildren();
-  dayPicker.replaceChildren();
   for (const {date, items} of issues) {
-    const link = element('a');
-    link.href = issuePath(date);
-    const time = element('time', '', date.replaceAll('-', '.'));
-    time.dateTime = date;
-    link.append(time, element('small', '', items.length + ' 条'));
-    dates.append(link);
+    counts.set(date, items.length);
     dayPicker.add(new Option(date.replaceAll('-', '.') + ' · ' + items.length + ' 条', date));
   }
+  // Skip months without a published issue. Browsing leaves the article in place.
+  months = [...new Set(issues.map(issue => issue.date.slice(0, 7)))];
+  function browse(step) {
+    showMonth(months[months.indexOf(days.dataset.month) + step]);
+    const button = step > 0 ? earlier : later;
+    if (button.disabled) (step > 0 ? later : earlier).focus({preventScroll: true});
+  }
+  earlier.onclick = () => browse(1);
+  later.onclick = () => browse(-1);
+  // An adjacent day can link to the already open issue, without a hashchange.
+  days.addEventListener('click', event => {
+    const link = event.target.closest('a.adjacent');
+    if (link?.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showNews(location.hash);
+  });
+}
+
+function showMonth(month) {
+  if (days.dataset.month !== month) {
+    const [year, number] = month.split('-').map(Number);
+    monthTitle.textContent = year + ' 年 ' + number + ' 月';
+    earlier.disabled = month === months.at(-1);
+    later.disabled = month === months[0];
+    days.dataset.month = month;
+    days.replaceChildren();
+
+    // Monday first. Use UTC throughout so the grid never shifts with local time.
+    const first = new Date(Date.UTC(year, number - 1, 1));
+    const offset = (first.getUTCDay() + 6) % 7;
+    const last = new Date(Date.UTC(year, number, 0)).getUTCDate();
+    const cells = Math.ceil((offset + last) / 7) * 7;
+    for (let i = 0; i < cells; i++) {
+      const day = new Date(Date.UTC(year, number - 1, 1 + i - offset));
+      const date = day.toISOString().slice(0, 10);
+      const label = String(day.getUTCDate());
+      const count = counts.get(date);
+      if (!count) {
+        days.append(element('span', '', date.startsWith(month) ? label : ''));
+        continue;
+      }
+      const link = element('a', date.startsWith(month) ? '' : 'adjacent');
+      link.href = issuePath(date);
+      link.title = date.replaceAll('-', '.') + ' · ' + count + ' 条';
+      link.setAttribute('aria-label', link.title);
+      const time = element('time', '', label);
+      time.dateTime = date;
+      link.append(time);
+      days.append(link);
+    }
+  }
+  days.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  days.querySelector('time[datetime="' + dayPicker.value + '"]')?.parentElement.setAttribute('aria-current', 'date');
 }
 
 export function showNews(hash) {
@@ -94,13 +146,9 @@ export function showNews(hash) {
   const index = issueIndex(issues, path);
   const {date, items} = issues[index];
   dayPicker.value = date;
-  dates.querySelector('[aria-current]')?.removeAttribute('aria-current');
-  const active = dates.children[index];
-  active.setAttribute('aria-current', 'date');
-  if (dates.clientHeight && (active.offsetTop < dates.scrollTop ||
-      active.offsetTop + active.offsetHeight > dates.scrollTop + dates.clientHeight)) {
-    dates.scrollTop = active.offsetTop;
-  }
+  const wasFocused = days.contains(document.activeElement);
+  showMonth(date.slice(0, 7));
+  if (wasFocused) days.querySelector('[aria-current]').focus({ preventScroll: true });
 
   const heading = element('h2', 'issue-heading');
   const permalink = element('a');

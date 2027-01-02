@@ -161,10 +161,27 @@
     const currentLinks = () => all('.story').map(link => link.href).join();
     const expected = day => news.filter(s => s.date === day).map(s => s.url).join();
     assert(currentDay() === days[0] && !find('.issue-pager [rel=next]'), '首次打开没有显示最新一期');
-    assert(all('.issue-dates a').length === days.length, '日期目录有遗漏或重复');
+    assert(all('.issue-picker option').map(option => option.value).join() === days.join(), '日期目录有遗漏或重复');
+    frame.width = 1280;
+    frame.height = 720;
+    const months = [...new Set(days.map(day => day.slice(0, 7)))];
+    const [earlier, later] = all('.issue-month button');
+    for (const [index, month] of months.entries()) {
+      if (index) earlier.click();
+      const archive = all('.issue-days time').map(t => t.dateTime).filter(day => day.startsWith(month));
+      assert(archive.reverse().join() === days.filter(day => day.startsWith(month)).join(), '月历日期有遗漏或重复');
+      assert(currentDay() === days[0] && earlier.disabled === (index === months.length - 1) &&
+        later.disabled === (index === 0), '翻月改变了正文或超出存档范围');
+    }
+    for (let i = 1; i < months.length; i++) later.click();
     for (const [i, day] of days.entries()) {
       if (i) find('.issue-pager [rel=prev]').click();
       await until(() => currentDay() === day, '上一期链接错误');
+      const dates = find('.issue-dates').getBoundingClientRect();
+      const selected = find('.issue-dates [aria-current]').getBoundingClientRect();
+      assert(dates.height > 0 && dates.bottom <= frame.contentWindow.innerHeight &&
+        dates.height <= find('.news-list').getBoundingClientRect().height + 1, '日期栏超出首屏或正文');
+      assert(selected.top >= dates.top - 1 && selected.bottom <= dates.bottom + 1, '所选日期未完整显示');
       assert(find('.issue-heading').textContent === issueName(day), '日报标题格式错误');
       const stories = news.filter(item => item.date === day);
       const links = all('ol.issue-stories > li > a.story');
@@ -178,6 +195,8 @@
     assert(!find('.issue-pager [rel=prev]'), '最早一期仍有上一期链接');
     find('.issue-pager [rel=next]').click();
     await until(() => currentDay() === days.at(-2), '下一期链接错误');
+    frame.width = 390;
+    frame.height = 844;
     const picker = find('.issue-picker');
     assert(all('.issue-controls select').length === 1, '日报只需日期选择器');
     const sharedDay = days[1];

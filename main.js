@@ -1,7 +1,7 @@
 import { initHero } from './hero.js?v=4';
-import { loadDigest } from './harbor.js?v=6';
-import { loadNews, showNews } from './collections.js?v=7';
-import { loadNotes, showNotes } from './notes.js?v=11';
+import { loadDigest } from './harbor.js?v=7';
+import { loadNews, showNews } from './collections.js?v=8';
+import { loadNotes, showNotes } from './notes.js?v=12';
 
 const nav = document.querySelector('.sections');
 const tabs = [...nav.querySelectorAll('[aria-controls]')];
@@ -27,7 +27,7 @@ const loaders = new Map([
   ['#notes', loadNotes],
   ['#ai-news', loadNews],
   ['#arcade', async () => {
-    const { initGames } = await import('./games.js?v=5');
+    const { initGames } = await import('./games.js?v=6');
     showGames = await initGames();
     showGames(location.hash);
   }],
