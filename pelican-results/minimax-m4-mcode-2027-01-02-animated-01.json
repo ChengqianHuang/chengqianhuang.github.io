@@ -1,0 +1,60 @@
+{
+  "$schema": "../schemas/pelican-result.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "minimax-m4-mcode-2027-01-02-animated-01",
+  "testId": "pelican-riding-bicycle-animated-svg-v1",
+  "model": {
+    "provider": "MiniMax",
+    "name": "MiniMax-M4",
+    "id": null,
+    "identitySource": "system-reported"
+  },
+  "harness": {
+    "name": "MiniMax Code",
+    "version": null,
+    "mode": "agent",
+    "context": "fresh",
+    "tools": [
+      "write",
+      "bash",
+      "node",
+      "read",
+      "headless Chrome"
+    ]
+  },
+  "run": {
+    "generatedAt": "2027-01-02T20:49:04+08:00",
+    "prompt": "Draw an animated SVG of a pelican riding a bicycle. Make the wheels turn and the pelican pedal. Respect prefers-reduced-motion.",
+    "attempt": 1,
+    "totalAttempts": 1,
+    "selection": "first",
+    "parameters": {},
+    "postProcessing": "edited",
+    "notes": "模型身份：运行环境的系统提示声明本会话模型为 MiniMax-M4，本轮用户也明确说明「你是 Minimax M4」；没有 API 返回的模型 ID，故 model.id 为 null，provider 填 MiniMax，两者都未与服务端标识独立核实。\n运行环境：MiniMax Code（MCode）agent 模式，版本未能读取，填 null。固定动画提示词是本会话第一条用户消息，没有既有对话历史，context 记为 fresh；系统提示只注入了运行环境信息，没有注入跨会话记忆。生成时未参考本仓库已有的任何提交。\n生成方式：未使用外部绘图工具。SVG 由本轮编写的 Node.js 脚本（v24.14.0）直接输出文本：脚本计算两段逆运动学（髋固定在 (415,262)，中轴 (445,420)，曲柄半径 34，大腿、小腿各 100，膝盖朝前），每圈 40 个相位采样写入 CSS @keyframes；踏板组以曲柄速率反向旋转保持水平；脚掌是独立关键帧组，位置跟随踏板并带 ±10° 俯仰。车轮 1.5s、曲柄 2.4s，路面虚线每 0.418s 左移 140px（约 335px/s），与轮周长 2π·80/1.5s 匹配。\n次数与选择：本轮只生成 1 次（attempt 1，first）。渲染检查后做过一处修改：首版渲染发现围巾飘带大半被身体挡住，于是在飘带组上增加 rotate(20) 让它抬到身体上方，其余字节不变。因此 postProcessing 记为 edited，source 保存首版。首版文件当时被生成器就地覆盖、没有另存；提交前按生成器回退这一处 11 字节的修改得到 source，字节数与首版记录的 24863 一致，但没有用首版哈希做过比对，如实说明。\n绘制机制：900x620 纯 CSS 动画 SVG，无脚本、外部资源或嵌入图片。后轮与前轮各 1.5 秒一周顺时针旋转；曲柄 2.4 秒一周；远近两条腿共用同一组关键帧，远侧腿延迟半个周期；身体绕车座轻微起伏，头部点动，喉囊缩放，围巾飘带摆动，眼睛每 4.6 秒眨一次；云、海浪、路面虚线和石子按视差左移。@media (prefers-reduced-motion: reduce) 对全部元素设置 animation: none !important。poster 由 artifact 移除整个 style 块生成（该块只含动画声明），保留静态初始姿态且不含动画声明；artifact 字节未改。\n验证与限制：SVG XML 解析通过；headless Chrome 159 经 CDP 在 0/600/1200/1800ms 定格截图核对四个踏板相位；一个踏板周期内 25 个采样点上踝关节与脚掌最大偏差 0.18px，踏板保持水平；用 Emulation.setEmulatedMedia 模拟 reduce 时 document.getAnimations() 为 0，前后两张截图哈希一致。已知限制（如实记录，未修正）：身体起伏是装饰性的，髋点固定，与腿部逆运动学无关；远侧腿仅颜色更深并置于车架之后；车座大部分被身体遮挡；关键帧为线性插值；直接打开 SVG 时已验证减少动态效果，未测试以 <img> 嵌入时 SVG 内部媒体查询是否生效，该场景依赖页面切换暂停图。"
+  },
+  "artifact": {
+    "path": "pelican-assets/minimax-m4-mcode-2027-01-02-animated-01.svg",
+    "mediaType": "image/svg+xml",
+    "width": 900,
+    "height": 620,
+    "sha256": "0a49823b5726f43e47b1628915ccd564c2eba72d7a47b8fe6d48b238da2ddf38"
+  },
+  "source": {
+    "path": "pelican-assets/minimax-m4-mcode-2027-01-02-animated-01-source.svg",
+    "mediaType": "image/svg+xml",
+    "width": 900,
+    "height": 620,
+    "sha256": "df82493544d07b4cec3ab55c258f40cf1e2d89a20411d167e503b913b1f34b7d"
+  },
+  "animation": {
+    "mechanism": "css",
+    "respectsReducedMotion": true
+  },
+  "poster": {
+    "path": "pelican-assets/minimax-m4-mcode-2027-01-02-animated-01-poster.svg",
+    "mediaType": "image/svg+xml",
+    "width": 900,
+    "height": 620,
+    "sha256": "742fb606bfc2796748fab10574112609fc3b5a6ad0e9ef46fca35d2886350949"
+  }
+}
