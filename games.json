@@ -1,5 +1,14 @@
 [
   {
+    "id": "night-cable",
+    "title": "夜缆",
+    "description": "按住喷缆挂在灯柱上摆荡，松开腾空，飞越深圳湾的夜海；掉进海里就结束。",
+    "controls": "按住空格 / 鼠标 / 屏幕 喷缆 · 松开脱缆 · Esc 暂停",
+    "url": "/games/night-cable.html",
+    "cover": "/game-assets/night-cable.svg",
+    "category": "physics"
+  },
+  {
     "id": "chronostasis",
     "title": "时滞行动",
     "description": "你静止时全世界静止，子弹悬在半空；移动的瞬间时间才流动。十个关卡，一击即死。",

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夜缆 - Chengqian Huang</title>
+  <meta name="description" content="夜缆：按住喷缆挂在灯柱上摆荡，松开腾空飞越深圳湾夜海的一键街机。">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/games.css?v=2">
+  <link rel="stylesheet" href="/night-cable.css?v=1">
+</head>
+<body class="home game-page night-cable-page">
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="/">Chengqian Huang</a>
+      <nav>
+        <a href="/#arcade" aria-current="location">小游戏</a>
+        <a href="/#notes">笔记</a>
+        <a href="/pelican.html">鹈鹕测试</a>
+        <a href="/about.html">关于</a>
+        <a href="https://github.com/ChengqianHuang" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" type="button"></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="game-breadcrumb container"><a href="/#arcade">← 全部游戏</a><span>夜缆</span></div>
+    <section class="night-main container" aria-labelledby="night-title">
+      <div class="night-heading">
+        <div>
+          <h1 id="night-title">夜缆</h1>
+          <p>按住摆荡，白缆松手。</p>
+        </div>
+        <span class="night-tag">NIGHT CABLE</span>
+      </div>
+
+      <div class="night-machine" id="night-machine">
+        <div class="night-hud" aria-label="游戏状态">
+          <div class="night-stat">
+            <span>距离</span><strong id="night-distance">0</strong><small>米</small>
+            <span class="night-sub">最佳 <b id="night-best">0</b></span>
+          </div>
+          <div class="night-stat">
+            <span>光点</span><strong id="night-lights">0</strong><small>盏</small>
+          </div>
+          <div class="night-stat night-speed">
+            <span>时速</span><strong id="night-speed">0</strong><small>km/h</small>
+          </div>
+          <div class="night-stat night-combo" id="night-stat-combo" hidden>
+            <span>连破</span><strong id="night-combo">×0</strong>
+          </div>
+          <div class="night-tools">
+            <button id="night-sound" type="button" aria-pressed="true">声音：开</button>
+            <button id="night-pause" type="button" disabled>暂停</button>
+            <button id="night-fullscreen" type="button">全屏</button>
+          </div>
+        </div>
+
+        <div class="night-stage" id="night-stage">
+          <canvas id="night-canvas" width="1600" height="900" tabindex="0" aria-label="夜缆游戏画面。按住空格或屏幕喷缆，松开脱缆。" aria-describedby="night-help">游戏需要支持 Canvas 的浏览器。</canvas>
+          <p id="night-hold-hint" hidden>按住 · 松开</p>
+          <div class="night-overlay" id="night-overlay">
+            <div class="night-card">
+              <p class="night-kicker">SHENZHEN BAY · NIGHT RUN</p>
+              <h2 id="night-overlay-title">夜缆</h2>
+              <p id="night-overlay-text">按住喷缆，白缆变亮时松手。</p>
+              <p class="night-keys" id="night-overlay-hint">空格 / 鼠标 / 屏幕 按住 · Esc 暂停</p>
+              <div class="night-result" id="night-result" hidden>
+                <div><span>距离</span><b id="night-result-distance">0 米</b></div>
+                <div><span>光点</span><b id="night-result-lights">0 盏</b></div>
+                <div><span>最高时速</span><b id="night-result-speed">0 km/h</b></div>
+              </div>
+              <button id="night-start" type="button">开始摆荡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="night-help" class="night-sr-only">按住空格或屏幕喷缆，挂上灯柱摆荡；缆索变白时松手。</p>
+      <p id="night-status" class="night-sr-only" role="status" aria-live="polite"></p>
+      <noscript><p>游戏需要 JavaScript。<a href="/#arcade">返回全部游戏</a></p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 Chengqian Huang · <a href="https://github.com/ChengqianHuang/chengqianhuang.github.io" target="_blank" rel="noopener">本站源码</a></p></div>
+  </footer>
+  <script src="/theme.js"></script>
+  <script type="module" src="/night-cable.js?v=1"></script>
+  <script type="module" src="/game-history.js" data-game-id="night-cable"></script>
+</body>
+</html>
