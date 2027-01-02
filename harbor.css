@@ -67,8 +67,98 @@ a:hover { color: var(--accent); }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 .sun { color: #ffcc74; }
 
-footer { border-top: 1px solid var(--border); color: var(--fg-muted); gap: 20px; font-size: 13px; padding: 24px 0 32px; margin-top: 38px; }
-footer .hint { margin-left: auto; letter-spacing: .1em; }
+footer {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(8px, 2.2vw, 30px);
+  margin-top: 38px;
+  padding: 20px 0 23px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 5px;
+  gap: 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+footer svg, #back-to-top svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.konami {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--fg-muted);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.konami::before {
+  content: "";
+  height: 18px;
+  width: 1px;
+  background: var(--border);
+  margin-right: clamp(8px, 2.2vw, 30px);
+}
+.konami kbd {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--panel) 80%, var(--bg));
+  border: 1px solid color-mix(in srgb, currentColor 20%, var(--bg));
+  box-shadow: 0 2px 0 color-mix(in srgb, currentColor 26%, var(--bg));
+  font: bold 13px/1 Consolas, monospace;
+  transition: transform .12s, color .12s, background .12s, box-shadow .12s;
+}
+.konami kbd:nth-child(-n+8) { font-size: 0; }
+.konami kbd:nth-child(-n+8)::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 13V3M3.5 7.5 8 3l4.5 4.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.konami :is(:nth-child(3), :nth-child(4))::before { transform: rotate(180deg); }
+.konami :is(:nth-child(5), :nth-child(7))::before { transform: rotate(-90deg); }
+.konami :is(:nth-child(6), :nth-child(8))::before { transform: rotate(90deg); }
+.konami kbd:nth-child(9) {
+  margin-left: 4px;
+  color: light-dark(#6251b5, #bdb3ff);
+  background: color-mix(in srgb, currentColor 10%, var(--bg));
+}
+.konami kbd:last-child {
+  color: light-dark(#bb4158, #ff9eac);
+  background: color-mix(in srgb, currentColor 10%, var(--bg));
+}
+.konami:hover { color: var(--accent); }
+.konami:active kbd, .konami kbd.pressed {
+  transform: translateY(2px);
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: none;
+}
+@media (max-width: 740px) {
+  .konami { order: -1; flex-basis: 100%; justify-content: center; }
+  .konami::before { display: none; }
+}
+#back-to-top { display: grid; place-items: center; padding: 0; }
+#back-to-top svg { width: 20px; height: 20px; }
 .issue-stories li { scroll-margin-top: 18px; }
 .page-title { margin: 0 0 22px; letter-spacing: -.04em; font-size: 32px; }
 main > section { padding-top: 35px; min-height: 70vh; }
@@ -132,9 +222,12 @@ main > section { padding-top: 35px; min-height: 70vh; }
   .sections a { font-size: clamp(12px,3.55vw,15px); }
   .page-title { font-size: 25px; margin-bottom: 15px; }
   main > section { padding-top: 12px; }
-  footer .hint { display: none; }
+  #back-to-top { right: 12px; }
+  footer { margin-top: 24px; }
 }
 @media (max-width: 390px) {
+  footer a:last-of-type { margin-right: clamp(0px, 380px - 100vw, 48px); }
+  footer a { gap: 5px; padding-inline: 3px; }
   .brand { font-size: 16px; gap: 4px; }
   .brand img { width: 30px; }
   .tools > :is(button,a), #theme-toggle { width: 36px; }

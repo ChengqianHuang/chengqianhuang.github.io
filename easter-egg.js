@@ -2,12 +2,31 @@
 (() => {
   const SEQ = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
                'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  const hint = document.querySelector('.konami');
   let pos = 0;
+  let resetLights;
+  function highlight(n) {
+    if (!hint) return;
+    clearTimeout(resetLights);
+    Array.from(hint.children).forEach((key, i) => key.classList.toggle('pressed', i < n));
+    // Let the keycaps settle without imposing a time limit on the sequence.
+    if (n) resetLights = setTimeout(() => highlight(0), 1800);
+  }
+
+  function play() {
+    pos = 0;
+    highlight(0);
+    matrixRain();
+  }
+  hint?.addEventListener('click', play);
 
   addEventListener('keydown', e => {
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    pos = (key === SEQ[pos]) ? pos + 1 : (key === SEQ[0] ? 1 : 0);
-    if (pos === SEQ.length) { pos = 0; matrixRain(); }
+    if (e.target === hint && key.startsWith('Arrow')) e.preventDefault();
+    if (!pos && key !== SEQ[0]) return;
+    pos = key === SEQ[pos] ? pos + 1 : Number(key === SEQ[0]);
+    if (pos === SEQ.length) play();
+    else highlight(pos);
   });
 
   function matrixRain() {

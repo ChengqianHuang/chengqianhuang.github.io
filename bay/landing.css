@@ -62,7 +62,6 @@ body:not(.entered) main { width: 100%; }
 .play-list img { object-fit:cover; transition:transform .3s; }
 .play-list a:hover img { transform: scale(1.055); }
 .play-list strong { position:absolute; inset:auto 0 0; padding: 44px 20px 17px; color:white; font-size:19px; background:linear-gradient(transparent,#040e25e6); }
-.play-list strong::after { content:'↗'; float:right; }
 @media(max-width:840px) {
   .digest { grid-template-columns: minmax(0,1fr); padding:38px 0; gap:40px; }
   .section-heading { margin-bottom:16px; }
